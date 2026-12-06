@@ -32,7 +32,7 @@ function StillMark() {
 export function Hero() {
   const root = useRef<HTMLElement>(null);
   const reduced = prefersReducedMotion();
-  const signal = useRef<HeroSignal>({ form: reduced ? 1 : 0, morph: 0, scatter: 0 }).current;
+  const signal = useRef<HeroSignal>({ intro: reduced ? 1 : 0, scroll: 0 }).current;
   const [active, setActive] = useState(true);
   const [ready, setReady] = useState(false);
   const [webgl] = useState(hasWebGL);
@@ -61,7 +61,7 @@ export function Hero() {
       const el = root.current;
       if (!el || !contextSafe || !motionOn()) return;
 
-      // Scroll: pin, the copy steps aside, and the logo's points re-form as a giant "81".
+      // Scroll: pin, the copy steps aside, the glass turns to centre stage under a sweeping light.
       gsap
         .timeline({
           defaults: { ease: 'none' },
@@ -69,7 +69,7 @@ export function Hero() {
         })
         .to('.hero__title', { xPercent: -8, yPercent: -10, opacity: 0, filter: 'blur(10px)', ease: 'power2.in', duration: 0.32 }, 0)
         .to('.hero__top, .hero__bottom', { opacity: 0, y: -30, ease: 'power1.in', duration: 0.24 }, 0)
-        .to(signal, { morph: 1, ease: 'power1.inOut', duration: 0.62 }, 0.14)
+        .to(signal, { scroll: 1, ease: 'none', duration: 0.8 }, 0.08)
         .fromTo('.hero__end', { opacity: 0, y: 20 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.16 }, 0.8)
         .to({}, { duration: 0.04 }, 0.96);
 
@@ -88,17 +88,17 @@ export function Hero() {
     { scope: root },
   );
 
-  // The dust gathers into the logo once the canvas has drawn and the page is on stage.
+  // The glass rises into the light once the canvas has drawn and the page is on stage.
   useEffect(() => {
     if (!ready) return;
     ScrollTrigger.refresh();
     if (reduced) {
-      signal.form = 1;
+      signal.intro = 1;
       return;
     }
     let tw: gsap.core.Tween | undefined;
     const cancel = whenVisible(() => {
-      tw = gsap.to(signal, { form: 1, duration: 3, ease: 'power3.inOut', delay: 0.15 });
+      tw = gsap.to(signal, { intro: 1, duration: 2.6, ease: 'power2.out', delay: 0.1 });
     });
     return () => {
       cancel();
@@ -127,7 +127,7 @@ export function Hero() {
           <span className="hero__top-mid" data-placeholder>
             Draft headline · awaiting approval
           </span>
-          <span>Move the pointer · scroll</span>
+          <span>Scroll</span>
         </div>
 
         <h1 id="hero-title" className="hero__title" data-placeholder>

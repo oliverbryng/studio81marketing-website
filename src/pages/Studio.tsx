@@ -6,7 +6,6 @@ import { PageHead } from '../components/sections/PageHead';
 import { Approach, ContactCta } from '../components/sections/HomeSections';
 import { Eyebrow, PlaceholderArt } from '../components/ui/Primitives';
 import { Mark3D } from '../components/three/Mark3D';
-import { Marquee } from '../components/sections/Marquee';
 import '../styles/home.css';
 import '../styles/pages.css';
 
@@ -72,7 +71,6 @@ export function Studio() {
         </div>
       </section>
 
-      <Marquee words={['Clarity', 'craft', 'honesty', 'attention']} />
 
       <section className="team section theme-dark" data-theme="dark" aria-labelledby="team-title">
         <div className="container">

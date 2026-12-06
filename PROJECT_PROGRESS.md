@@ -3,7 +3,7 @@
 Resume point for any interrupted session. Update this file at every milestone.
 
 ## Stack (v3)
-React 19 + TypeScript + Vite 8 · React Three Fiber 9 + three 0.187 (custom particle shader; drei removed) · GSAP 3.15 (ScrollTrigger, SplitText, @gsap/react useGSAP) · Lenis smooth scroll · React Router 7 · plain modern CSS (tokens + per-area files). Fonts self-hosted via @fontsource-variable (Fraunces, Geist, Geist Mono).
+React 19 + TypeScript + Vite 8 · React Three Fiber 9 + three 0.187 (glass transmission + custom shaders; no drei) · GSAP 3.15 (ScrollTrigger, SplitText, @gsap/react useGSAP) · Lenis smooth scroll · React Router 7 · plain modern CSS (tokens + per-area files). Fonts self-hosted via @fontsource-variable (Fraunces, Geist, Geist Mono).
 
 Preview: `npm run dev` → http://localhost:5181 · Build: `npm run build` · Serve build: `npm run preview` → http://localhost:5182
 
@@ -15,6 +15,7 @@ Preview: `npm run dev` → http://localhost:5181 · Build: `npm run build` · Se
 - [x] 3D hero v4: GPU particle system (`src/components/three/particles/`) — dust → real logo → scroll morph to giant "81", pointer repel, one draw call, DPR ≤ 1.5 with adaptive drop, renders only on screen, still-logo fallback without WebGL, static formed frame for reduced motion
 - [x] Particle words (`Mark3D`) on Studio ("81"), Contact ("hello.") and 404 ("404"); 404 copy now "Nothing here."
 - [x] Placeholder art redrawn as an empty lit photo studio (no lines, no numerals)
+- [x] v5 ("wow"): marquee ticker removed everywhere; particles replaced by a glass "81" (`src/components/three/glass/`): Fraunces outline traced from canvas → extruded + bevelled geometry, MeshPhysicalMaterial transmission, baked softbox environment, light-bar backdrop the glass refracts, dust, pointer lean, scroll swing + light sweep. Same glass for inner-page words (`Mark3D`). Adaptive DPR + transmission resolution; renders only on screen
 - [x] Home: hero, marquee (velocity skew), statement word-fill, services accordion (+/−, hover fill, floating preview), pinned horizontal work rail, approach, contact CTA
 - [x] Pages: Services (sticky index + detail blocks), Work (filters + asymmetric grid), Case study template `/work/:slug` (+ next case), Studio, Contact (validated form → mailto), 404
 - [x] QA pass 1: all routes render; transitions; menu; accordion; form validation; no horizontal overflow at 375px on any page; reduced motion (`?reduced`); production build; three.js lazy-loaded
@@ -24,8 +25,8 @@ Preview: `npm run dev` → http://localhost:5181 · Build: `npm run build` · Se
 ## Known issues
 - Console shows `THREE.Clock: This module has been deprecated` — a warning from inside React Three Fiber 9.8, not our code. No errors.
 - Dev server is slow on first load of a route (module compile); the production build is fast.
-- Particle chunk (three + R3F) is ~246 KB gzip, lazy-loaded only on pages with 3D; initial JS ~152 KB gzip.
-- FPS measured only in the hidden in-app browser pane (capped ~30 fps for every page); the particle hero holds that cap with no drops. Re-check on a real 60/120 Hz screen and a mid-range phone.
+- 3D chunk (three + R3F) is ~248 KB gzip, lazy-loaded only on pages with 3D; initial JS ~152 KB gzip.
+- FPS measured only in the hidden in-app browser pane (capped ~30 fps for every page); the glass hero holds that cap with no drops. Re-check on a real 60/120 Hz screen and a mid-range phone.
 
 ## Rules that never change
 - Monochrome only. Real logo only (`public/brand/`, original `5.png` untouched).
