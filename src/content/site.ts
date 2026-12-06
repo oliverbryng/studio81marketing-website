@@ -68,7 +68,7 @@ export const draft = {
   contactLead:
     "Tell us where your brand is today and where you want it to go. We'll come back with an honest view of how we can help.",
   servicesIntro:
-    'Every engagement starts with the problem, not the deliverable. Open a service to see what it solves, what is included and what you walk away with.',
+    'Every engagement starts with the problem, not the deliverable. Here is what each service solves, what is included and what you walk away with.',
   workIntro:
     'A selection of projects. Every result shown here is verified with the client before it is published.',
   studioIntro:

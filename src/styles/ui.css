@@ -19,11 +19,14 @@
     scale var(--t-instant) var(--ease-ui);
 }
 .pill:active { scale: 0.98; }
-.pill--solid { background: currentColor; }
-.pill--solid > * { color: var(--ink); }
-.nav--light .pill--solid > * { color: var(--paper); }
-.theme-light .pill--solid > *, .theme-paper .pill--solid > * { color: var(--paper); }
-.theme-dark .pill--solid > * { color: var(--ink); }
+.pill--solid { background: var(--fg, var(--paper)); color: var(--bg, var(--ink)); border-color: var(--fg, var(--paper)); }
+.nav .pill--solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.nav--light .pill--solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+@media (hover: hover) {
+  .pill--solid:hover { background: transparent; color: var(--fg, var(--paper)); }
+  .nav .pill--solid:hover { background: transparent; color: var(--paper); }
+  .nav--light .pill--solid:hover { background: transparent; color: var(--ink); }
+}
 .pill--lg { height: 56px; padding: 0 28px; font-size: 1rem; }
 @media (hover: hover) {
   .pill--ghost:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }

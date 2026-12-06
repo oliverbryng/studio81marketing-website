@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 const mq = (q: string) => (typeof window !== 'undefined' ? window.matchMedia(q) : null);
 
 /** True when the visitor asked for reduced motion. Read once per call. */
-export const prefersReducedMotion = () => !!mq('(prefers-reduced-motion: reduce)')?.matches;
+export const prefersReducedMotion = () =>
+  !!mq('(prefers-reduced-motion: reduce)')?.matches || /[?&]reduced/.test(window.location.search);
 
 /** Mouse/trackpad users only: cursor, magnetism and tilt are skipped on touch. */
 export const hasFinePointer = () => !!mq('(hover: hover) and (pointer: fine)')?.matches;

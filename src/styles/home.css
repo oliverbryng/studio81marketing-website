@@ -37,6 +37,7 @@ html.review .hero__top-mid { display: inline; }
   line-height: 0.84;
   letter-spacing: -0.05em;
   transform-origin: 50% 45%;
+  word-spacing: 0.08em;
   will-change: transform, opacity;
 }
 .js-motion .hero__title { visibility: hidden; }

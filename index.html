@@ -20,7 +20,8 @@
       // Motion + loader flags before first paint. Failsafe: reveal everything after 4s if the app never starts.
       (function () {
         var d = document.documentElement;
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        // ?reduced simulates prefers-reduced-motion for QA.
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]reduced/.test(location.search)) return;
         d.classList.add('js-motion');
         try { if (!sessionStorage.getItem('s81-seen') && location.pathname === '/') d.classList.add('has-loader'); } catch (e) {}
         setTimeout(function () { if (!window.__s81Ready) d.classList.remove('js-motion', 'has-loader'); }, 4000);

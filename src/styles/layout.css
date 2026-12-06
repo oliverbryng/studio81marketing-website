@@ -91,7 +91,7 @@
 .nav.is-open .nav__burger span:last-child { top: 5.25px; transform: rotate(-45deg); }
 
 @media (max-width: 959px) {
-  .nav__links, .nav__cta { display: none; }
+  .nav .nav__links, .nav .nav__cta { display: none; }
   .nav__toggle { display: inline-flex; }
   .nav__inner { grid-template-columns: 1fr auto; }
   .nav__logo img { height: 32px; }

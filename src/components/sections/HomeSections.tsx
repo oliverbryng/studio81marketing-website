@@ -104,7 +104,7 @@ export function Approach({ index = '04' }: { index?: string }) {
 }
 
 /** "Let's talk." scales up with scroll; 168px round magnetic CTA. */
-export function ContactCta() {
+export function ContactCta({ index = '05' }: { index?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(
     () => {
@@ -125,7 +125,7 @@ export function ContactCta() {
   return (
     <section ref={root} className="cta section theme-light" data-theme="light" aria-labelledby="cta-title">
       <div className="container">
-        <Eyebrow index="05">Contact</Eyebrow>
+        <Eyebrow index={index}>Contact</Eyebrow>
         <h2 id="cta-title" className="cta__title">
           Let’s <em>talk.</em>
         </h2>
