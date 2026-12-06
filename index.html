@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio81 Marketing</title>
+    <!-- DRAFT: replace with the client's approved description -->
+    <meta name="description" content="Studio81 Marketing is a marketing studio for brands that want to be noticed for the right reasons." />
+    <meta name="theme-color" content="#0A0A0A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Studio81 Marketing" />
+    <meta property="og:description" content="A marketing studio for brands that want to be noticed for the right reasons." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/brand/studio81-logo-white-640.png" as="image" />
+    <script>
+      // Set motion + loader flags before first paint. Failsafe: reveal everything after 4s if the app never starts.
+      (function () {
+        var d = document.documentElement;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('js-motion');
+        try { if (!sessionStorage.getItem('s81-seen')) d.classList.add('has-loader'); } catch (e) {}
+        setTimeout(function () { if (!window.__s81Ready) d.classList.remove('js-motion', 'has-loader'); }, 4000);
+      })();
+    </script>
+    <script type="application/ld+json">
+      { "@context": "https://schema.org", "@type": "Organization", "name": "Studio81 Marketing", "logo": "/brand/studio81-logo-white.png" }
+    </script>
+  </head>
+  <body>
+    <!-- Loader: counts to 81 (first visit per session only) -->
+    <div class="loader" data-loader aria-hidden="true">
+      <div class="loader__top container label">
+        <span>Studio81 Marketing</span>
+        <span>Loading the studio</span>
+      </div>
+      <img class="loader__logo" src="/brand/studio81-logo-white-640.png" alt="" width="640" height="305" />
+      <div class="loader__count" data-loader-count>00</div>
+    </div>
+
+    <!-- Custom cursor (fine pointers only) -->
+    <div class="cursor" data-cursor aria-hidden="true">
+      <span class="cursor__ring"><span class="cursor__label" data-cursor-label></span></span>
+      <span class="cursor__dot"></span>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ───────────── Navigation ───────────── -->
+    <header class="nav" data-nav>
+      <div class="nav__inner container">
+        <a class="nav__logo" href="#top" aria-label="Studio81 Marketing — back to top">
+          <img src="/brand/studio81-logo-white-640.png" alt="Studio81 Marketing" width="640" height="305" />
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a href="#studio" data-nav-link><span class="nav__num">01</span>Studio</a>
+          <a href="#services" data-nav-link><span class="nav__num">02</span>Services</a>
+          <a href="#work" data-nav-link><span class="nav__num">03</span>Work</a>
+          <a href="#contact" data-nav-link><span class="nav__num">04</span>Contact</a>
+        </nav>
+        <a class="btn btn--pill nav__cta" href="#contact" data-magnetic>
+          <span class="btn__label">Start a project</span>
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+          <span class="sr-only">Open menu</span>
+          <span class="nav__toggle-bar" aria-hidden="true"></span>
+          <span class="nav__toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" data-menu hidden>
+      <nav class="menu__inner container" aria-label="Mobile">
+        <ol class="menu__list">
+          <li><a href="#studio" data-menu-link><span class="menu__num">01</span>Studio</a></li>
+          <li><a href="#services" data-menu-link><span class="menu__num">02</span>Services</a></li>
+          <li><a href="#work" data-menu-link><span class="menu__num">03</span>Work</a></li>
+          <li><a href="#contact" data-menu-link><span class="menu__num">04</span>Contact</a></li>
+        </ol>
+        <a class="btn btn--pill btn--light menu__cta" href="#contact" data-menu-link>
+          <span class="btn__label">Start a project</span>
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </div>
+
+    <main id="main">
+      <!-- ───────────── Hero: fly through the frame ───────────── -->
+      <section class="hero theme-dark" id="top" data-theme="dark" aria-labelledby="hero-title">
+        <div class="hero__stage" data-hero-stage>
+          <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+          <div class="hero__vignette" aria-hidden="true"></div>
+
+          <div class="hero__content container">
+            <div class="hero__top label" data-hero-fade>
+              <span>Studio81 Marketing</span>
+              <span class="hero__top-mid">Marketing studio</span>
+              <span>(Scroll to enter)</span>
+            </div>
+
+            <h1 class="hero__title" id="hero-title" data-hero-title data-placeholder="draft">
+              <span class="hero__line">Marketing</span>
+              <span class="hero__line hero__line--indent">that earns</span>
+              <span class="hero__line hero__line--italic"><em>attention.</em></span>
+            </h1>
+
+            <div class="hero__foot">
+              <p class="hero__lead" data-hero-fade data-placeholder="draft">
+                Strategy, content and campaigns for brands that want to be noticed for the right reasons — and remembered after.
+              </p>
+              <div class="hero__actions" data-hero-fade>
+                <a class="btn btn--pill btn--light" href="#contact" data-magnetic>
+                  <span class="btn__label">Start a project</span>
+                  <span class="btn__arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="btn btn--ghost" href="#work"><span class="btn__label">See the work</span></a>
+              </div>
+              <a class="hero__scroll label" href="#studio" data-hero-fade aria-label="Scroll to the studio section">
+                <span class="hero__scroll-ring" aria-hidden="true"><span>↓</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── Marquee (brand words only) ───────────── -->
+      <div class="marquee theme-dark" data-marquee aria-hidden="true">
+        <div class="marquee__track" data-marquee-track>
+          <span class="marquee__item">studio</span><span class="marquee__sep">—</span>
+          <span class="marquee__item marquee__item--outline"><em>eighty one</em></span><span class="marquee__sep">—</span>
+          <span class="marquee__item">studio</span><span class="marquee__sep">—</span>
+          <span class="marquee__item marquee__item--outline"><em>eighty one</em></span><span class="marquee__sep">—</span>
+          <span class="marquee__item">studio</span><span class="marquee__sep">—</span>
+          <span class="marquee__item marquee__item--outline"><em>eighty one</em></span><span class="marquee__sep">—</span>
+          <span class="marquee__item">studio</span><span class="marquee__sep">—</span>
+          <span class="marquee__item marquee__item--outline"><em>eighty one</em></span><span class="marquee__sep">—</span>
+        </div>
+      </div>
+
+      <!-- ───────────── 01 Studio ───────────── -->
+      <section class="studio theme-light section" id="studio" data-theme="light" aria-labelledby="studio-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow label"><span class="eyebrow__num">01</span> Studio</p>
+            <h2 class="sr-only" id="studio-title">About Studio81 Marketing</h2>
+          </header>
+
+          <p class="statement" data-fill data-placeholder="draft">
+            Studio81 is a marketing studio built on a simple idea: <em>attention is earned,</em> not bought. We pair clear strategy with considered craft, so every campaign, post and page looks the part — and does the work.
+          </p>
+
+          <div class="studio__grid">
+            <div class="studio__media-wrap" data-tilt>
+              <figure class="studio__media ph-art" data-reveal-image data-placeholder="content">
+                <div class="ph-art__inner" data-parallax>
+                  <span class="ph-art__num" aria-hidden="true"><em>81</em></span>
+                  <span class="ph-art__label label">Studio image — team or workspace</span>
+                </div>
+              </figure>
+            </div>
+            <div class="studio__copy" data-reveal>
+              <p class="label studio__kicker">About the studio</p>
+              <p class="body-lg" data-placeholder="content">
+                A short paragraph about Studio81: who is behind it, how the studio started, and what makes working together different. Two to four sentences in the client's own words.
+              </p>
+              <a class="link-arrow" href="#services">
+                <span>What we do</span>
+                <span class="link-arrow__icon" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── 02 Services ───────────── -->
+      <section class="services theme-light section section--flush-top" id="services" data-theme="light" aria-labelledby="services-title">
+        <div class="container">
+          <header class="services__head">
+            <p class="eyebrow label"><span class="eyebrow__num">02</span> Services</p>
+            <h2 class="h2" id="services-title" data-split>What we <em>do</em></h2>
+            <p class="body services__intro" data-reveal data-placeholder="content">
+              One or two sentences that frame the services as a whole — how they fit together and who they are for.
+            </p>
+          </header>
+
+          <ol class="accordion" data-accordion="single">
+            <!-- Each service: replace the placeholder text, keep the structure. -->
+            <li class="acc" data-reveal>
+              <h3 class="acc__heading">
+                <button class="acc__trigger" type="button" aria-expanded="false" aria-controls="svc-1" id="svc-1-btn" data-preview="01">
+                  <span class="acc__num">01</span>
+                  <span class="acc__titles">
+                    <span class="acc__title" data-placeholder="content">Service one</span>
+                    <span class="acc__teaser">One sentence on what this service does for the customer.</span>
+                  </span>
+                  <span class="acc__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc__panel" id="svc-1" role="region" aria-labelledby="svc-1-btn">
+                <div class="acc__panel-inner">
+                  <div class="acc__body">
+                    <div class="acc__col">
+                      <p class="label acc__label">What's included</p>
+                      <ul class="acc__list"><li>Included item</li><li>Included item</li><li>Included item</li></ul>
+                    </div>
+                    <div class="acc__col">
+                      <p class="label acc__label">The problem it solves</p>
+                      <p class="body">The problem this service fixes, described the way the customer would say it.</p>
+                      <p class="label acc__label">What you receive</p>
+                      <p class="body">What the customer has in hand when the work is done.</p>
+                    </div>
+                  </div>
+                  <ul class="tags" aria-label="Deliverables"><li class="tag">Deliverable</li><li class="tag">Deliverable</li><li class="tag">Deliverable</li></ul>
+                </div>
+              </div>
+            </li>
+
+            <li class="acc" data-reveal>
+              <h3 class="acc__heading">
+                <button class="acc__trigger" type="button" aria-expanded="false" aria-controls="svc-2" id="svc-2-btn" data-preview="02">
+                  <span class="acc__num">02</span>
+                  <span class="acc__titles">
+                    <span class="acc__title" data-placeholder="content">Service two</span>
+                    <span class="acc__teaser">One sentence on what this service does for the customer.</span>
+                  </span>
+                  <span class="acc__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc__panel" id="svc-2" role="region" aria-labelledby="svc-2-btn">
+                <div class="acc__panel-inner">
+                  <div class="acc__body">
+                    <div class="acc__col">
+                      <p class="label acc__label">What's included</p>
+                      <ul class="acc__list"><li>Included item</li><li>Included item</li><li>Included item</li></ul>
+                    </div>
+                    <div class="acc__col">
+                      <p class="label acc__label">The problem it solves</p>
+                      <p class="body">The problem this service fixes, described the way the customer would say it.</p>
+                      <p class="label acc__label">What you receive</p>
+                      <p class="body">What the customer has in hand when the work is done.</p>
+                    </div>
+                  </div>
+                  <ul class="tags" aria-label="Deliverables"><li class="tag">Deliverable</li><li class="tag">Deliverable</li></ul>
+                </div>
+              </div>
+            </li>
+
+            <li class="acc" data-reveal>
+              <h3 class="acc__heading">
+                <button class="acc__trigger" type="button" aria-expanded="false" aria-controls="svc-3" id="svc-3-btn" data-preview="03">
+                  <span class="acc__num">03</span>
+                  <span class="acc__titles">
+                    <span class="acc__title" data-placeholder="content">Service three</span>
+                    <span class="acc__teaser">One sentence on what this service does for the customer.</span>
+                  </span>
+                  <span class="acc__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc__panel" id="svc-3" role="region" aria-labelledby="svc-3-btn">
+                <div class="acc__panel-inner">
+                  <div class="acc__body">
+                    <div class="acc__col">
+                      <p class="label acc__label">What's included</p>
+                      <ul class="acc__list"><li>Included item</li><li>Included item</li><li>Included item</li></ul>
+                    </div>
+                    <div class="acc__col">
+                      <p class="label acc__label">The problem it solves</p>
+                      <p class="body">The problem this service fixes, described the way the customer would say it.</p>
+                      <p class="label acc__label">What you receive</p>
+                      <p class="body">What the customer has in hand when the work is done.</p>
+                    </div>
+                  </div>
+                  <ul class="tags" aria-label="Deliverables"><li class="tag">Deliverable</li><li class="tag">Deliverable</li><li class="tag">Deliverable</li></ul>
+                </div>
+              </div>
+            </li>
+
+            <li class="acc" data-reveal>
+              <h3 class="acc__heading">
+                <button class="acc__trigger" type="button" aria-expanded="false" aria-controls="svc-4" id="svc-4-btn" data-preview="04">
+                  <span class="acc__num">04</span>
+                  <span class="acc__titles">
+                    <span class="acc__title" data-placeholder="content">Service four</span>
+                    <span class="acc__teaser">One sentence on what this service does for the customer.</span>
+                  </span>
+                  <span class="acc__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="acc__panel" id="svc-4" role="region" aria-labelledby="svc-4-btn">
+                <div class="acc__panel-inner">
+                  <div class="acc__body">
+                    <div class="acc__col">
+                      <p class="label acc__label">What's included</p>
+                      <ul class="acc__list"><li>Included item</li><li>Included item</li><li>Included item</li></ul>
+                    </div>
+                    <div class="acc__col">
+                      <p class="label acc__label">The problem it solves</p>
+                      <p class="body">The problem this service fixes, described the way the customer would say it.</p>
+                      <p class="label acc__label">What you receive</p>
+                      <p class="body">What the customer has in hand when the work is done.</p>
+                    </div>
+                  </div>
+                  <ul class="tags" aria-label="Deliverables"><li class="tag">Deliverable</li><li class="tag">Deliverable</li></ul>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Floating preview that follows the cursor over service rows (desktop) -->
+        <div class="svc-preview" data-svc-preview aria-hidden="true">
+          <div class="svc-preview__inner ph-art ph-art--dark">
+            <div class="ph-art__inner"><span class="ph-art__num"><em data-svc-preview-num>01</em></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── 03 Work: horizontal gallery ───────────── -->
+      <section class="work theme-dark" id="work" data-theme="dark" aria-labelledby="work-title">
+        <div class="work__pin" data-work-pin>
+          <div class="work__track" data-work-track>
+            <header class="work__intro-panel">
+              <p class="eyebrow label"><span class="eyebrow__num">03</span> Selected work</p>
+              <h2 class="h2" id="work-title" data-split>Work that <em>moved</em> the numbers</h2>
+              <p class="body work__intro" data-reveal data-placeholder="draft">
+                A few of the brands we've worked with — what they needed, what we did, and what changed.
+              </p>
+              <p class="work__hint label" aria-hidden="true"><span class="work__hint-line"></span> Scroll to browse</p>
+            </header>
+
+            <!-- Each case: client name, image, need, services, VERIFIED result only. -->
+            <article class="case" data-case aria-labelledby="case-1-name">
+              <div class="case__tilt" data-tilt>
+                <figure class="case__media ph-art ph-art--dark" data-placeholder="content">
+                  <div class="ph-art__inner" data-case-parallax><span class="ph-art__num" aria-hidden="true"><em>01</em></span><span class="ph-art__label label">Project image</span></div>
+                </figure>
+              </div>
+              <div class="case__body">
+                <div class="case__top">
+                  <h3 class="case__name" id="case-1-name" data-placeholder="content">Client name</h3>
+                  <span class="case__index label">01 / 04</span>
+                </div>
+                <ul class="case__tags label" aria-label="Services provided"><li>Service</li><li>Service</li><li>Service</li></ul>
+                <div class="case__result">
+                  <p class="case__metric" data-placeholder="content">—</p>
+                  <p class="case__metric-label label">Verified result · source and period</p>
+                </div>
+                <button class="case__open" type="button" data-case-open aria-haspopup="dialog">
+                  <span>View case</span><span class="case__open-icon" aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <div class="case__detail" data-case-detail hidden>
+                <p class="label">Client name · Service · Service · Service</p>
+                <p class="sheet__desc">One line on the project — what Studio81 set out to do for this client.</p>
+                <dl class="sheet__dl">
+                  <div><dt class="label">The need</dt><dd>What the client needed when they came to Studio81.</dd></div>
+                  <div><dt class="label">What we did</dt><dd>The services delivered and the approach taken.</dd></div>
+                  <div><dt class="label">The result</dt><dd>Verified outcomes, with the source and time period.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="case case--tall" data-case aria-labelledby="case-2-name">
+              <div class="case__tilt" data-tilt>
+                <figure class="case__media ph-art ph-art--dark" data-placeholder="content">
+                  <div class="ph-art__inner" data-case-parallax><span class="ph-art__num" aria-hidden="true"><em>02</em></span><span class="ph-art__label label">Project image</span></div>
+                </figure>
+              </div>
+              <div class="case__body">
+                <div class="case__top">
+                  <h3 class="case__name" id="case-2-name" data-placeholder="content">Client name</h3>
+                  <span class="case__index label">02 / 04</span>
+                </div>
+                <ul class="case__tags label" aria-label="Services provided"><li>Service</li><li>Service</li></ul>
+                <div class="case__result">
+                  <p class="case__metric" data-placeholder="content">—</p>
+                  <p class="case__metric-label label">Verified result · source and period</p>
+                </div>
+                <button class="case__open" type="button" data-case-open aria-haspopup="dialog">
+                  <span>View case</span><span class="case__open-icon" aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <div class="case__detail" data-case-detail hidden>
+                <p class="label">Client name · Service · Service</p>
+                <p class="sheet__desc">One line on the project — what Studio81 set out to do for this client.</p>
+                <dl class="sheet__dl">
+                  <div><dt class="label">The need</dt><dd>What the client needed when they came to Studio81.</dd></div>
+                  <div><dt class="label">What we did</dt><dd>The services delivered and the approach taken.</dd></div>
+                  <div><dt class="label">The result</dt><dd>Verified outcomes, with the source and time period.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="case" data-case aria-labelledby="case-3-name">
+              <div class="case__tilt" data-tilt>
+                <figure class="case__media ph-art ph-art--dark" data-placeholder="content">
+                  <div class="ph-art__inner" data-case-parallax><span class="ph-art__num" aria-hidden="true"><em>03</em></span><span class="ph-art__label label">Project image</span></div>
+                </figure>
+              </div>
+              <div class="case__body">
+                <div class="case__top">
+                  <h3 class="case__name" id="case-3-name" data-placeholder="content">Client name</h3>
+                  <span class="case__index label">03 / 04</span>
+                </div>
+                <ul class="case__tags label" aria-label="Services provided"><li>Service</li><li>Service</li><li>Service</li></ul>
+                <div class="case__result">
+                  <p class="case__metric" data-placeholder="content">—</p>
+                  <p class="case__metric-label label">Verified result · source and period</p>
+                </div>
+                <button class="case__open" type="button" data-case-open aria-haspopup="dialog">
+                  <span>View case</span><span class="case__open-icon" aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <div class="case__detail" data-case-detail hidden>
+                <p class="label">Client name · Service · Service · Service</p>
+                <p class="sheet__desc">One line on the project — what Studio81 set out to do for this client.</p>
+                <dl class="sheet__dl">
+                  <div><dt class="label">The need</dt><dd>What the client needed when they came to Studio81.</dd></div>
+                  <div><dt class="label">What we did</dt><dd>The services delivered and the approach taken.</dd></div>
+                  <div><dt class="label">The result</dt><dd>Verified outcomes, with the source and time period.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="case case--tall" data-case aria-labelledby="case-4-name">
+              <div class="case__tilt" data-tilt>
+                <figure class="case__media ph-art ph-art--dark" data-placeholder="content">
+                  <div class="ph-art__inner" data-case-parallax><span class="ph-art__num" aria-hidden="true"><em>04</em></span><span class="ph-art__label label">Project image</span></div>
+                </figure>
+              </div>
+              <div class="case__body">
+                <div class="case__top">
+                  <h3 class="case__name" id="case-4-name" data-placeholder="content">Client name</h3>
+                  <span class="case__index label">04 / 04</span>
+                </div>
+                <ul class="case__tags label" aria-label="Services provided"><li>Service</li><li>Service</li></ul>
+                <div class="case__result">
+                  <p class="case__metric" data-placeholder="content">—</p>
+                  <p class="case__metric-label label">Verified result · source and period</p>
+                </div>
+                <button class="case__open" type="button" data-case-open aria-haspopup="dialog">
+                  <span>View case</span><span class="case__open-icon" aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <div class="case__detail" data-case-detail hidden>
+                <p class="label">Client name · Service · Service</p>
+                <p class="sheet__desc">One line on the project — what Studio81 set out to do for this client.</p>
+                <dl class="sheet__dl">
+                  <div><dt class="label">The need</dt><dd>What the client needed when they came to Studio81.</dd></div>
+                  <div><dt class="label">What we did</dt><dd>The services delivered and the approach taken.</dd></div>
+                  <div><dt class="label">The result</dt><dd>Verified outcomes, with the source and time period.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <div class="work__end">
+              <p class="label">More work on request</p>
+              <a class="link-arrow" href="#contact"><span>Start a project</span><span class="link-arrow__icon" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="work__progress" aria-hidden="true"><span data-work-progress></span></div>
+        </div>
+      </section>
+
+      <!-- ───────────── 04 Contact ───────────── -->
+      <section class="contact theme-light section" id="contact" data-theme="light" aria-labelledby="contact-title">
+        <div class="container">
+          <p class="eyebrow label"><span class="eyebrow__num">04</span> Contact</p>
+          <div class="contact__hero">
+            <h2 class="contact__title" id="contact-title" data-contact-title>Let's <em>talk.</em></h2>
+            <a class="contact__cta" href="mailto:hello@example.com?subject=New%20project%20enquiry" data-magnetic data-cursor-label="Write" data-placeholder="content">
+              <span class="contact__cta-text">Start a<br />project</span>
+              <span class="contact__cta-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="contact__grid">
+            <p class="lead contact__lead" data-reveal data-placeholder="draft">
+              Tell us where your brand is today and where you want it to go. We'll come back with an honest view of how we can help.
+            </p>
+            <div class="contact__details" data-reveal>
+              <a class="contact__email" href="mailto:hello@example.com?subject=New%20project%20enquiry" data-placeholder="content">
+                <span class="contact__email-text">hello@<wbr />studio81.example</span>
+                <span class="contact__email-arrow" aria-hidden="true">↗</span>
+              </a>
+              <dl class="contact__list">
+                <div><dt class="label">Phone</dt><dd data-placeholder="content">Phone number</dd></div>
+                <div><dt class="label">Studio</dt><dd data-placeholder="content">Street address, city</dd></div>
+                <div><dt class="label">Social</dt><dd data-placeholder="content">Instagram · LinkedIn</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ───────────── Footer ───────────── -->
+    <footer class="footer theme-dark" data-theme="dark">
+      <div class="container">
+        <div class="footer__top">
+          <nav class="footer__nav" aria-label="Footer">
+            <p class="label footer__label">Navigate</p>
+            <a href="#studio">Studio</a>
+            <a href="#services">Services</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div class="footer__col">
+            <p class="label footer__label">Contact</p>
+            <a href="mailto:hello@example.com" data-placeholder="content">hello@studio81.example</a>
+            <span data-placeholder="content">Phone number</span>
+          </div>
+          <div class="footer__col">
+            <p class="label footer__label">Follow</p>
+            <span data-placeholder="content">Instagram</span>
+            <span data-placeholder="content">LinkedIn</span>
+          </div>
+          <a class="footer__top-link label" href="#top" data-magnetic>Back to top ↑</a>
+        </div>
+        <a class="footer__logo" href="#top" aria-label="Studio81 Marketing — back to top" data-footer-logo>
+          <img src="/brand/studio81-logo-white.png" alt="Studio81 Marketing" width="1400" height="667" loading="lazy" />
+        </a>
+        <div class="footer__bottom label">
+          <span>© <span data-year>2026</span> Studio81 Marketing</span>
+          <span>Website by OKD Web</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Case detail sheet (native dialog: focus trap + Esc built in) -->
+    <dialog class="sheet" data-sheet aria-labelledby="sheet-title">
+      <div class="sheet__panel" data-sheet-panel>
+        <div class="sheet__head">
+          <p class="label sheet__kicker">Case study</p>
+          <button class="sheet__close" type="button" data-sheet-close>
+            <span class="sr-only">Close case study</span><span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <h2 class="sheet__title" id="sheet-title" data-sheet-title>Client name</h2>
+        <div class="sheet__media ph-art ph-art--dark"><div class="ph-art__inner"><span class="ph-art__num"><em data-sheet-num>01</em></span><span class="ph-art__label label">Project image</span></div></div>
+        <div class="sheet__content" data-sheet-content></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
