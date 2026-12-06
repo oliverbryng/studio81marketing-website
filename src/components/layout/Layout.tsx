@@ -7,7 +7,7 @@ import { TransitionProvider } from './Transition';
 import { Nav } from './Nav';
 import { Menu } from './Menu';
 import { Footer } from './Footer';
-import { Cursor, Grain, Loader } from './Overlays';
+import { Grain, Loader } from './Overlays';
 
 export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -64,7 +64,6 @@ export function Layout() {
       </main>
       <Footer inert={menuOpen} />
       <Loader />
-      <Cursor />
       <Grain />
     </TransitionProvider>
   );

@@ -12,7 +12,7 @@ export function CaseCard({ c, index, detailed = false, ratio = '4 / 5' }: { c: C
   const ph = c.placeholder || undefined;
   const num = String(index + 1).padStart(2, '0');
   return (
-    <TLink to={`/work/${c.slug}`} ref={tilt} className="case-card" data-cursor="View">
+    <TLink to={`/work/${c.slug}`} ref={tilt} className="case-card">
       <div className="case-card__media">
         <PlaceholderArt label="Project image" index={num} variant={index} ratio={ratio} />
         <span className="case-card__sheen" aria-hidden="true" />

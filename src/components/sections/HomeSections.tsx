@@ -5,6 +5,7 @@ import { motionOn } from '../../lib/env';
 import { TLink } from '../layout/Transition';
 import { Eyebrow, Magnetic, PlaceholderArt, useTilt } from '../ui/Primitives';
 import { ServiceAccordion } from './ServiceAccordion';
+import { Roll } from '../ui/Roll';
 
 /** Studio statement — words fill in as you read (scrubbed), framed art tilts toward the pointer. */
 export function Statement() {
@@ -135,10 +136,10 @@ export function ContactCta({ index = '05' }: { index?: string }) {
           </p>
           <div className="cta__button" data-reveal>
             <Magnetic>
-              <TLink to="/contact" className="round-cta" data-cursor="Write">
-                <span className="round-cta__inner">
-                  Start a project
-                  <span aria-hidden="true">→</span>
+              <TLink to="/contact" className="pill pill--solid pill--xl">
+                <Roll>Start a project</Roll>
+                <span className="arrow" aria-hidden="true">
+                  →
                 </span>
               </TLink>
             </Magnetic>

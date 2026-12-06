@@ -3,25 +3,29 @@
 Resume point for any interrupted session. Update this file at every milestone.
 
 ## Stack (v3)
-React 19 + TypeScript + Vite 8 · React Three Fiber 9 + drei 10 (3D) · GSAP 3.15 (ScrollTrigger, SplitText, @gsap/react useGSAP) · Lenis smooth scroll · React Router 7 · plain modern CSS (tokens + per-area files). Fonts self-hosted via @fontsource-variable (Fraunces, Geist, Geist Mono).
+React 19 + TypeScript + Vite 8 · React Three Fiber 9 + three 0.187 (custom particle shader; drei removed) · GSAP 3.15 (ScrollTrigger, SplitText, @gsap/react useGSAP) · Lenis smooth scroll · React Router 7 · plain modern CSS (tokens + per-area files). Fonts self-hosted via @fontsource-variable (Fraunces, Geist, Geist Mono).
 
 Preview: `npm run dev` → http://localhost:5181 · Build: `npm run build` · Serve build: `npm run preview` → http://localhost:5182
 
 ## Status
 - [x] Git repository; v2 vanilla archived in `_archive/v2-vanilla/`
 - [x] React/TS toolchain (vite.config.ts, tsconfig.json, index.html entry)
-- [x] Core: router, Lenis, curtain page transitions, layout, nav (theme-aware, hides on scroll), mobile menu (focus trap, Esc, inert page), footer (logo reveal), cursor, first-visit loader (00→81), grain
-- [x] 3D hero: R3F frame corridor, pinned scroll dolly that lands on the real logo, pointer parallax, pauses off-screen, CSS fallback without WebGL, static render for reduced motion
-- [x] 3D still life (`Frame3D`) on Studio, Contact and 404
+- [x] Core: router, Lenis, curtain page transitions, layout, nav (theme-aware, hides on scroll), mobile menu (focus trap, Esc, inert page), footer (logo reveal), first-visit loader (00→81), grain
+- [x] v4 redesign ("less AI slop"): removed frame corridor/tunnels, custom cursor ring, round CTA disc, circled +/− toggles, scroll-cue line, outlined numerals/marquee words, eyebrow rules
+- [x] 3D hero v4: GPU particle system (`src/components/three/particles/`) — dust → real logo → scroll morph to giant "81", pointer repel, one draw call, DPR ≤ 1.5 with adaptive drop, renders only on screen, still-logo fallback without WebGL, static formed frame for reduced motion
+- [x] Particle words (`Mark3D`) on Studio ("81"), Contact ("hello.") and 404 ("404"); 404 copy now "Nothing here."
+- [x] Placeholder art redrawn as an empty lit photo studio (no lines, no numerals)
 - [x] Home: hero, marquee (velocity skew), statement word-fill, services accordion (+/−, hover fill, floating preview), pinned horizontal work rail, approach, contact CTA
 - [x] Pages: Services (sticky index + detail blocks), Work (filters + asymmetric grid), Case study template `/work/:slug` (+ next case), Studio, Contact (validated form → mailto), 404
 - [x] QA pass 1: all routes render; transitions; menu; accordion; form validation; no horizontal overflow at 375px on any page; reduced motion (`?reduced`); production build; three.js lazy-loaded
-- [x] QA pass 2: tablet 768 + 1024 layouts, keyboard (skip link, visible focus, menu trap), hover states (row fill, cursor label, preview card)
+- [x] QA pass 2: tablet 768 + 1024 layouts, keyboard (skip link, visible focus, menu trap), hover states (row fill, preview card)
 - [x] Polish + report (v3 delivered for review; next: real client content)
 
 ## Known issues
 - Console shows `THREE.Clock: This module has been deprecated` — a warning from inside React Three Fiber 9.8, not our code. No errors.
 - Dev server is slow on first load of a route (module compile); the production build is fast.
+- Particle chunk (three + R3F) is ~246 KB gzip, lazy-loaded only on pages with 3D; initial JS ~152 KB gzip.
+- FPS measured only in the hidden in-app browser pane (capped ~30 fps for every page); the particle hero holds that cap with no drops. Re-check on a real 60/120 Hz screen and a mid-range phone.
 
 ## Rules that never change
 - Monochrome only. Real logo only (`public/brand/`, original `5.png` untouched).

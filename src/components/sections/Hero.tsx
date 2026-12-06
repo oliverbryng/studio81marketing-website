@@ -3,7 +3,6 @@ import { draft } from '../../content/site';
 import { gsap, ScrollTrigger, SplitText, useGSAP } from '../../lib/gsap';
 import { hasWebGL, motionOn, prefersReducedMotion } from '../../lib/env';
 import { whenVisible } from '../../lib/stage';
-import { scrollToElement } from '../../lib/scroll';
 import { TLink } from '../layout/Transition';
 import { Magnetic } from '../ui/Primitives';
 import { Roll } from '../ui/Roll';
@@ -11,7 +10,7 @@ import type { HeroSignal } from '../three/HeroCanvas';
 
 const HeroCanvas = lazy(() => import('../three/HeroCanvas'));
 
-/** If WebGL fails for any reason, fall back to a CSS-only frame corridor. */
+/** If WebGL fails for any reason, show the logo as a still image instead. */
 class CanvasBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -22,36 +21,38 @@ class CanvasBoundary extends Component<{ children: ReactNode; fallback: ReactNod
   }
 }
 
-function CssCorridor() {
+function StillMark() {
   return (
     <div className="hero__fallback" aria-hidden="true">
-      {Array.from({ length: 7 }, (_, i) => (
-        <span key={i} style={{ transform: `translateZ(${-i * 260}px)`, opacity: 1 - i * 0.12 }} />
-      ))}
+      <img src="/brand/studio81-logo-white.png" alt="" width={900} height={360} />
     </div>
   );
 }
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
-  const signal = useRef<HeroSignal>({ progress: 0 }).current;
+  const reduced = prefersReducedMotion();
+  const signal = useRef<HeroSignal>({ form: reduced ? 1 : 0, morph: 0, scatter: 0 }).current;
   const [active, setActive] = useState(true);
   const [ready, setReady] = useState(false);
   const [webgl] = useState(hasWebGL);
-  const reduced = prefersReducedMotion();
   const [l1, l2, l3] = draft.heroLines;
 
-  // Only render the 3D scene while the hero is on screen.
+  // Only render the 3D scene while the hero is on screen and the tab is visible.
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const io = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting), { threshold: 0 });
+    let onScreen = true;
+    const update = () => setActive(onScreen && document.visibilityState === 'visible');
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      update();
+    });
     io.observe(el);
-    const onVis = () => setActive(document.visibilityState === 'visible' && el.getBoundingClientRect().bottom > 0);
-    document.addEventListener('visibilitychange', onVis);
+    document.addEventListener('visibilitychange', update);
     return () => {
       io.disconnect();
-      document.removeEventListener('visibilitychange', onVis);
+      document.removeEventListener('visibilitychange', update);
     };
   }, []);
 
@@ -60,34 +61,25 @@ export function Hero() {
       const el = root.current;
       if (!el || !contextSafe || !motionOn()) return;
 
-      // Scroll: pin for 130% of the viewport, dolly through the frames, headline rushes past.
+      // Scroll: pin, the copy steps aside, and the logo's points re-form as a giant "81".
       gsap
         .timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: {
-            trigger: el,
-            start: 'top top',
-            end: '+=130%',
-            pin: true,
-            scrub: true,
-            onUpdate: (self) => {
-              signal.progress = self.progress;
-            },
-          },
+          scrollTrigger: { trigger: el, start: 'top top', end: '+=150%', pin: true, scrub: 0.6 },
         })
-        .to('.hero__title', { scale: 1.75, yPercent: -6, opacity: 0, ease: 'power2.in', duration: 0.55 }, 0)
-        .to('.hero__top, .hero__bottom', { opacity: 0, y: -40, ease: 'power1.in', duration: 0.28 }, 0)
-        .fromTo('.hero__end', { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.2 }, 0.78)
-        .to({}, { duration: 0.02 }, 0.98);
+        .to('.hero__title', { xPercent: -8, yPercent: -10, opacity: 0, filter: 'blur(10px)', ease: 'power2.in', duration: 0.32 }, 0)
+        .to('.hero__top, .hero__bottom', { opacity: 0, y: -30, ease: 'power1.in', duration: 0.24 }, 0)
+        .to(signal, { morph: 1, ease: 'power1.inOut', duration: 0.62 }, 0.14)
+        .fromTo('.hero__end', { opacity: 0, y: 20 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.16 }, 0.8)
+        .to({}, { duration: 0.04 }, 0.96);
 
-      // Entrance, once the loader / curtain has gone.
+      // Copy entrance, once the loader / curtain has gone.
       const intro = contextSafe(() => {
         const split = SplitText.create('.hero__title', { type: 'words,chars', charsClass: 'hero__char' });
-        gsap.set('.hero__line', { perspective: 800 });
         gsap.set('.hero__title', { visibility: 'visible' });
         gsap
           .timeline({ defaults: { ease: 'expo.out' } })
-          .from(split.chars, { yPercent: 105, rotateX: -90, transformOrigin: '50% 100%', duration: 1.1, stagger: 0.018 }, 0.1)
+          .from(split.chars, { yPercent: 110, duration: 1.2, stagger: 0.016 }, 0.1)
           .from('.hero__top > *', { opacity: 0, y: 14, duration: 0.8, stagger: 0.06 }, 0.3)
           .from('.hero__bottom > *', { opacity: 0, y: 24, duration: 0.9, stagger: 0.08 }, 0.55);
       });
@@ -96,21 +88,35 @@ export function Hero() {
     { scope: root },
   );
 
+  // The dust gathers into the logo once the canvas has drawn and the page is on stage.
   useEffect(() => {
-    if (ready) ScrollTrigger.refresh();
-  }, [ready]);
+    if (!ready) return;
+    ScrollTrigger.refresh();
+    if (reduced) {
+      signal.form = 1;
+      return;
+    }
+    let tw: gsap.core.Tween | undefined;
+    const cancel = whenVisible(() => {
+      tw = gsap.to(signal, { form: 1, duration: 3, ease: 'power3.inOut', delay: 0.15 });
+    });
+    return () => {
+      cancel();
+      tw?.kill();
+    };
+  }, [ready, reduced, signal]);
 
   return (
     <section ref={root} className="hero theme-dark" data-theme="dark" aria-labelledby="hero-title">
       <div className={`hero__scene${ready || !webgl ? ' is-ready' : ''}`}>
         {webgl ? (
-          <CanvasBoundary fallback={<CssCorridor />}>
+          <CanvasBoundary fallback={<StillMark />}>
             <Suspense fallback={null}>
               <HeroCanvas signal={signal} active={active} reduced={reduced} onReady={() => setReady(true)} />
             </Suspense>
           </CanvasBoundary>
         ) : (
-          <CssCorridor />
+          <StillMark />
         )}
         <div className="hero__vignette" aria-hidden="true" />
       </div>
@@ -121,13 +127,13 @@ export function Hero() {
           <span className="hero__top-mid" data-placeholder>
             Draft headline · awaiting approval
           </span>
-          <span>Scroll to enter</span>
+          <span>Move the pointer · scroll</span>
         </div>
 
         <h1 id="hero-title" className="hero__title" data-placeholder>
-          <span className="hero__line hero__line--1">{l1}</span>
-          <span className="hero__line hero__line--2">{l2}</span>
-          <span className="hero__line hero__line--3">
+          <span className="hero__line">{l1}</span>
+          <span className="hero__line">{l2}</span>
+          <span className="hero__line">
             <em>{l3}</em>
           </span>
         </h1>
@@ -149,10 +155,6 @@ export function Hero() {
               See the work
             </TLink>
           </div>
-          <button type="button" className="hero__cue label" onClick={() => scrollToElement('#after-hero')}>
-            <span className="hero__cue-line" aria-hidden="true" />
-            Scroll
-          </button>
         </div>
 
         <p className="hero__end label" aria-hidden="true">

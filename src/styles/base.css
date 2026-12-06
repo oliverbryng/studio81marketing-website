@@ -95,7 +95,7 @@ em, .italic { font-style: italic; font-weight: 300; }
   color: var(--muted);
 }
 .eyebrow__index { color: var(--fg); }
-.eyebrow__rule { width: 2.5em; height: 1px; background: currentColor; opacity: 0.6; }
+.eyebrow__rule { display: none; }
 
 .rule { height: 1px; background: var(--line); border: 0; margin: 0; transform-origin: left center; }
 

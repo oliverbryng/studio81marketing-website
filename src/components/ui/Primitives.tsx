@@ -83,8 +83,9 @@ export function useTilt<T extends HTMLElement>(max = 6) {
 }
 
 /*
- * Designed placeholder art in the logo's frame language: nested frames receding into depth,
- * an outlined numeral and an "awaiting" label. Swap for real photography when supplied.
+ * Placeholder art: an empty, softly lit photo studio — a cyclorama wall curving into the floor
+ * with a pool of light — waiting for the real photograph. Monochrome, no lines, no numerals.
+ * Swap for real photography when supplied.
  */
 export function PlaceholderArt({
   label,
@@ -99,34 +100,20 @@ export function PlaceholderArt({
   variant?: number;
   className?: string;
 }) {
-  const frames = [0, 1, 2, 3, 4, 5];
-  const ox = [0, 6, -5, 4][variant % 4];
-  const oy = [0, -4, 3, 5][variant % 4];
   return (
     <div className={`ph-art ph-art--v${variant % 4} ${className}`} style={{ aspectRatio: ratio }} role="img" aria-label={`${label} (placeholder)`}>
       <div className="ph-art__inner" data-mask-inner>
-        <div className="ph-art__tunnel" aria-hidden="true">
-          {frames.map((i) => (
-            <span
-              key={i}
-              style={{
-                transform: `translate(${ox * i * 0.6}%, ${oy * i * 0.6}%) scale(${1 - i * 0.14})`,
-                opacity: 1 - i * 0.13,
-              }}
-            />
-          ))}
-        </div>
-        {index && (
-          <span className="ph-art__num" aria-hidden="true">
-            {index}
-          </span>
-        )}
+        <span className="ph-art__key" aria-hidden="true" />
+        <span className="ph-art__pool" aria-hidden="true" />
       </div>
       <span className="ph-art__label label" data-placeholder>
         {label} — awaiting client
       </span>
-      <span className="ph-art__tick ph-art__tick--tl" aria-hidden="true" />
-      <span className="ph-art__tick ph-art__tick--br" aria-hidden="true" />
+      {index && (
+        <span className="ph-art__idx label" aria-hidden="true">
+          No. {index}
+        </span>
+      )}
     </div>
   );
 }

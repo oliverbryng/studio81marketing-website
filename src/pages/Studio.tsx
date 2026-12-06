@@ -5,7 +5,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { PageHead } from '../components/sections/PageHead';
 import { Approach, ContactCta } from '../components/sections/HomeSections';
 import { Eyebrow, PlaceholderArt } from '../components/ui/Primitives';
-import { Frame3D } from '../components/three/Frame3D';
+import { Mark3D } from '../components/three/Mark3D';
 import { Marquee } from '../components/sections/Marquee';
 import '../styles/home.css';
 import '../styles/pages.css';
@@ -28,7 +28,7 @@ export function Studio() {
         }
         lead={draft.studioIntro}
         leadPlaceholder
-        art={<Frame3D />}
+        art={<Mark3D text="81" />}
       />
 
       <section className="studio-statement section theme-light" data-theme="light" aria-labelledby="studio-about">

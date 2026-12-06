@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
 import { gsap, useGSAP } from '../../lib/gsap';
-import { hasFinePointer, motionOn } from '../../lib/env';
 import { showStage } from '../../lib/stage';
 import { lockScroll } from '../../lib/scroll';
 
@@ -63,85 +62,6 @@ export function Loader() {
           00
         </span>
       </div>
-    </div>
-  );
-}
-
-/*
- * Cursor: 8px dot + 40px ring, mix-blend-mode difference. Grows over links;
- * shows a label over anything with data-cursor="View". Fine pointers only.
- */
-export function Cursor() {
-  const [enabled] = useState(() => hasFinePointer() && motionOn());
-  const root = useRef<HTMLDivElement>(null);
-  const label = useRef<HTMLSpanElement>(null);
-
-  useGSAP(
-    (_c, contextSafe) => {
-      if (!enabled || !contextSafe) return;
-      document.documentElement.classList.add('has-cursor');
-      const el = root.current!;
-      const dot = el.querySelector('.cursor__dot')!;
-      const ring = el.querySelector('.cursor__ring')!;
-      gsap.set([dot, ring], { xPercent: -50, yPercent: -50 });
-      const dx = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3.out' });
-      const dy = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3.out' });
-      const rx = gsap.quickTo(ring, 'x', { duration: 0.5, ease: 'power3.out' });
-      const ry = gsap.quickTo(ring, 'y', { duration: 0.5, ease: 'power3.out' });
-      let shown = false;
-
-      const move = contextSafe((e: PointerEvent) => {
-        if (e.pointerType !== 'mouse') return;
-        if (!shown) {
-          shown = true;
-          gsap.set([dot, ring], { x: e.clientX, y: e.clientY });
-          el.classList.add('is-visible');
-        }
-        dx(e.clientX);
-        dy(e.clientY);
-        rx(e.clientX);
-        ry(e.clientY);
-      });
-      const over = (e: PointerEvent) => {
-        const t = e.target as Element | null;
-        const labelled = t?.closest<HTMLElement>('[data-cursor]');
-        const link = t?.closest('a, button, [role="button"], label, select, summary');
-        const text = t?.closest('input, textarea');
-        el.classList.toggle('is-label', !!labelled);
-        el.classList.toggle('is-link', !labelled && !!link);
-        el.classList.toggle('is-text', !!text);
-        if (labelled && label.current) label.current.textContent = labelled.dataset.cursor || '';
-      };
-      const down = () => el.classList.add('is-down');
-      const up = () => el.classList.remove('is-down');
-      const leave = () => {
-        shown = false;
-        el.classList.remove('is-visible');
-      };
-      window.addEventListener('pointermove', move, { passive: true });
-      document.addEventListener('pointerover', over, { passive: true });
-      window.addEventListener('pointerdown', down);
-      window.addEventListener('pointerup', up);
-      document.documentElement.addEventListener('pointerleave', leave);
-      return () => {
-        document.documentElement.classList.remove('has-cursor');
-        window.removeEventListener('pointermove', move);
-        document.removeEventListener('pointerover', over);
-        window.removeEventListener('pointerdown', down);
-        window.removeEventListener('pointerup', up);
-        document.documentElement.removeEventListener('pointerleave', leave);
-      };
-    },
-    { scope: root },
-  );
-
-  if (!enabled) return null;
-  return (
-    <div className="cursor" ref={root} aria-hidden="true">
-      <div className="cursor__ring">
-        <span className="cursor__label label" ref={label} />
-      </div>
-      <div className="cursor__dot" />
     </div>
   );
 }

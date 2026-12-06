@@ -11,7 +11,7 @@ When you have finished, check your own frames against MOTION.md, fix what fails,
 ## Project notes
 - Client: Studio81 Marketing, built by OKD Web. Read brand.md for facts.
 - Never invent services, clients, results, statistics or testimonials. Every client fact lives in `src/content/site.ts`, flagged `placeholder: true` and shown with `data-placeholder` (dashed underline in dev or with `?review`). Fill those, don't add new ones.
-- Stack: React 19 + TypeScript + Vite 8, React Router 7, React Three Fiber + drei (3D), GSAP 3 (ScrollTrigger, SplitText, @gsap/react), Lenis, self-hosted fonts via @fontsource-variable. `npm run dev` (port 5181) to preview, `npm run build` to build, `npm run preview` (port 5182) to serve the build.
+- Stack: React 19 + TypeScript + Vite 8, React Router 7, React Three Fiber (3D, custom GPU particle shader — no drei), GSAP 3 (ScrollTrigger, SplitText, @gsap/react), Lenis, self-hosted fonts via @fontsource-variable. `npm run dev` (port 5181) to preview, `npm run build` to build, `npm run preview` (port 5182) to serve the build.
 - Structure: `src/content` (all copy), `src/lib` (motion helpers: gsap, scroll, stage, useReveals), `src/components/{layout,sections,ui,three}`, `src/pages`, `src/styles`. Resume notes: PROJECT_PROGRESS.md.
 - Never deploy or publish without the user's permission.
 - Original logo `5.png` stays untouched; the web copy lives in `public/brand/`.

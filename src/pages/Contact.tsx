@@ -4,7 +4,7 @@ import { draft, services, site } from '../content/site';
 import { useReveals } from '../lib/useReveals';
 import { usePageMeta } from '../lib/usePageMeta';
 import { PageHead } from '../components/sections/PageHead';
-import { Frame3D } from '../components/three/Frame3D';
+import { Mark3D } from '../components/three/Mark3D';
 import { Eyebrow, Socials } from '../components/ui/Primitives';
 import '../styles/pages.css';
 
@@ -107,7 +107,7 @@ export function Contact() {
         }
         lead={draft.contactLead}
         leadPlaceholder
-        art={<Frame3D />}
+        art={<Mark3D text="hello." />}
       />
 
       <section className="contact section theme-light" data-theme="light" aria-label="Contact form and details">

@@ -126,7 +126,7 @@ export function CaseStudyPage() {
         </div>
       </section>
 
-      <TLink to={`/work/${next.slug}`} className="next-case theme-light" data-theme="light" data-cursor="Next">
+      <TLink to={`/work/${next.slug}`} className="next-case theme-light" data-theme="light">
         <span className="container next-case__inner">
           <span className="label label--muted">Next case</span>
           <span className="next-case__title" data-placeholder={next.placeholder || undefined}>

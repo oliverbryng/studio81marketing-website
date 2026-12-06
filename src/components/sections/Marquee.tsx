@@ -3,7 +3,7 @@ import { gsap, ScrollTrigger, useGSAP } from '../../lib/gsap';
 import { motionOn } from '../../lib/env';
 
 /*
- * "studio — eighty one —" in giant Fraunces, filled and outlined alternating.
+ * "studio — eighty one —" in giant Fraunces, roman and italic alternating.
  * Base drift 40s per loop; scroll velocity speeds it up, flips its direction and skews it (max 8deg).
  */
 export function Marquee({ words = ['Studio', 'eighty one'] }: { words?: string[] }) {
@@ -44,10 +44,8 @@ export function Marquee({ words = ['Studio', 'eighty one'] }: { words?: string[]
       {[0, 1].map((rep) =>
         words.map((w, i) => (
           <span key={`${rep}-${i}`} className="marquee__item">
-            <span className={i % 2 ? 'marquee__word marquee__word--outline' : 'marquee__word'}>{w}</span>
-            <span className="marquee__dash" aria-hidden="true">
-              —
-            </span>
+            <span className={i % 2 ? 'marquee__word marquee__word--alt' : 'marquee__word'}>{w}</span>
+            <span className="marquee__dash" aria-hidden="true" />
           </span>
         )),
       )}

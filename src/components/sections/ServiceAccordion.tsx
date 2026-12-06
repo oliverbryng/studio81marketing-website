@@ -21,7 +21,6 @@ function Row({ s, open, onToggle, onHover }: { s: Service; open: boolean; onTogg
           onClick={onToggle}
           onPointerEnter={() => onHover(s.number)}
           onPointerLeave={() => onHover(null)}
-          data-cursor={open ? 'Close' : 'Open'}
         >
           <span className="svc__num label">{s.number}</span>
           <span className="svc__name" data-placeholder={s.placeholder || undefined}>

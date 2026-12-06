@@ -72,7 +72,7 @@ export function WorkRail({ index = '03' }: { index?: string }) {
             <CaseCard c={c} index={i} />
           </div>
         ))}
-        <TLink to="/work" className="work-rail__more" data-cursor="Open">
+        <TLink to="/work" className="work-rail__more">
           <span className="work-rail__more-label label">Archive</span>
           <span className="work-rail__more-title">
             See all <em>work</em>

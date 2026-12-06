@@ -3,7 +3,7 @@ import { nav } from '../content/site';
 import { useReveals } from '../lib/useReveals';
 import { usePageMeta } from '../lib/usePageMeta';
 import { TLink } from '../components/layout/Transition';
-import { Frame3D } from '../components/three/Frame3D';
+import { Mark3D } from '../components/three/Mark3D';
 import '../styles/pages.css';
 
 export function NotFound() {
@@ -13,12 +13,12 @@ export function NotFound() {
   return (
     <div ref={root} className="page page--404 theme-dark" data-theme="dark">
       <section className="nf container">
-        <Frame3D className="nf__art" variant="empty" />
+        <Mark3D className="nf__art" text="404" />
         <p className="label label--muted" data-reveal>
           Error 404
         </p>
         <h1 className="display nf__title" data-split="chars">
-          This frame is <em>empty.</em>
+          Nothing <em>here.</em>
         </h1>
         <p className="lead nf__lead" data-reveal>
           The page you were looking for has moved or never existed. Try one of these instead.

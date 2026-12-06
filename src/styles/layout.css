@@ -208,43 +208,6 @@
 }
 
 /* ======================= CURSOR ======================= */
-.cursor {
-  position: fixed;
-  inset: 0 auto auto 0;
-  z-index: var(--z-cursor);
-  pointer-events: none;
-  mix-blend-mode: difference;
-  opacity: 0;
-  transition: opacity 300ms var(--ease-ui);
-}
-.cursor.is-visible { opacity: 1; }
-.cursor__dot, .cursor__ring { position: fixed; top: 0; left: 0; border-radius: 50%; }
-.cursor__dot {
-  width: 8px; height: 8px;
-  background: var(--paper);
-  transition: scale 300ms var(--ease-out), opacity 200ms;
-}
-.cursor__ring {
-  width: 40px; height: 40px;
-  border: 1px solid var(--paper);
-  display: grid;
-  place-items: center;
-  transition:
-    width 500ms var(--ease-out),
-    height 500ms var(--ease-out),
-    background-color 300ms var(--ease-ui),
-    opacity 300ms;
-}
-.cursor__label { color: var(--ink); opacity: 0; transition: opacity 200ms; white-space: nowrap; }
-.cursor.is-link .cursor__ring { width: 64px; height: 64px; }
-.cursor.is-link .cursor__dot { scale: 0.5; }
-.cursor.is-label .cursor__ring { width: 96px; height: 96px; background: var(--paper); }
-.cursor.is-label .cursor__label { opacity: 1; }
-.cursor.is-label .cursor__dot { opacity: 0; }
-.cursor.is-down .cursor__ring { scale: 0.9; }
-.cursor.is-text { opacity: 0; }
-html.has-cursor, html.has-cursor * { cursor: none !important; }
-html.has-cursor :is(input, textarea) { cursor: text !important; }
 
 /* ======================= GRAIN ======================= */
 .grain {
