@@ -64,8 +64,8 @@ Entrances play once. Scrubbed motion (dolly, marquee velocity, word-fill, horizo
 
 ASK ME: the real hero headline, service names and case results (currently placeholders/drafts).
 
-## v7 landing () — approved by the user as the new base
-The user asked for the layout of their reference template, so the landing has its own palette, scoped to  in :
+## v7 landing (`/`) — approved by the user as the new base
+The user asked for the layout of their reference template, so the landing has its own palette, scoped to `.lp` in `landing.css`:
 white #ffffff, ink #141414 / #1c1a19, soft text #5f5a56, grey cards #f2f1ef, hairline #e6e3df, warm taupe #8e8279 / #a59a91.
 Type: Geist 500 with tight tracking (-0.045em) for titles, one Fraunces italic accent per title. Card radius clamp(16px, 1.6vw, 24px); pill buttons 46px.
 Motion: titles reveal by line (data-split="lines"), cards fade + rise (data-reveal), hero words rise in masks, the hero picture sinks on scroll. No marquees, no step grids, no invented numbers.
