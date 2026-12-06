@@ -10,12 +10,13 @@ export function Logo({ className = '' }: { className?: string }) {
   return (
     <img
       className={`lp-logo ${className}`}
-      src="/brand/studio81-logo-white-640.png"
-      srcSet="/brand/studio81-logo-white-640.png 640w, /brand/studio81-logo-white.png 1400w"
-      sizes="160px"
+      src="/brand/studio81-logo-white-960.png"
+      srcSet="/brand/studio81-logo-white-960.png 960w, /brand/studio81-logo-white-1868.png 1868w"
+      sizes="(min-width: 900px) 320px, 200px"
       alt="Studio 81 Marketing"
-      width={640}
-      height={256}
+      width={1868}
+      height={900}
+      decoding="async"
     />
   );
 }

@@ -7,11 +7,10 @@ import { useReveals } from '../lib/useReveals';
 import { usePageMeta } from '../lib/usePageMeta';
 import { useShot, type ShotName } from '../components/landing/shots';
 import type { BackdropSignal } from '../components/landing/HeroBackdrop';
-import { ArrowUpRight, Btn, Logo, MailIcon, mailto, Plus, Spark, Title, WhatsAppIcon } from '../components/landing/bits';
+import { ArrowUpRight, Btn, Logo, MailIcon, mailto, Plus, Title, WhatsAppIcon } from '../components/landing/bits';
 import '../styles/landing.css';
 
 const HeroBackdrop = lazy(() => import('../components/landing/HeroBackdrop'));
-const Monolith = lazy(() => import('../components/landing/Monolith'));
 
 const LINKS = [
   { id: 'solutions', label: 'Solutions' },
@@ -55,7 +54,7 @@ function Photo({ name, className = '' }: { name: ShotName; className?: string })
 function Tag({ children }: { children: ReactNode }) {
   return (
     <span className="lp-tag" data-reveal>
-      <Spark /> {children}
+      {children}
     </span>
   );
 }
@@ -73,7 +72,7 @@ function Nav() {
   }, []);
   return (
     <header className={`lp-nav${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
-      <a href="#top" className="lp-nav__brand" onClick={go('top')} aria-label="Studio 81 Marketing — back to top">
+      <a href="#top" className="lp-nav__brand" onClick={go('top')} aria-label="Studio 81 Marketing, back to top">
         <Logo />
       </a>
       <nav className="lp-nav__pill" aria-label="Sections">
@@ -100,10 +99,19 @@ function Nav() {
 
 /* ---------------- hero ---------------- */
 
+const STEPS = [
+  { k: 'Design', t: 'A brand people want to pick up.' },
+  { k: 'Advertising', t: 'Ads that stop the scroll.' },
+  { k: 'Web & social', t: 'A home online, and a voice on social.' },
+  { k: 'Growth', t: 'Then it grows.' },
+];
+
 function Hero() {
   const root = useRef<HTMLElement>(null);
   const reduced = prefersReducedMotion();
-  const signal = useRef<BackdropSignal>({ intro: reduced ? 1 : 0 }).current;
+  // /?story=0.4 freezes the scene at a point in the story (for screenshots)
+  const forced = new URLSearchParams(window.location.search).get('story');
+  const signal = useRef<BackdropSignal>({ intro: reduced || forced ? 1 : 0, p: reduced ? 1 : Number(forced ?? 0) }).current;
   const [webgl] = useState(hasWebGL);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(true);
@@ -137,25 +145,47 @@ function Hero() {
         .from(document.querySelector('.lp-nav'), { opacity: 0, y: -16, duration: 1 }, 0.3)
         .from('.lp-hero__foot > *', { opacity: 0, y: 24, duration: 1, stagger: 0.08 }, 0.65);
 
-      // Scroll: the picture sinks and softens behind the copy.
-      gsap
-        .timeline({ scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
-        .to('.lp-hero__media', { yPercent: 18, scale: 1.06, ease: 'none' }, 0)
-        .to('.lp-hero__inner', { yPercent: -12, opacity: 0.2, ease: 'none' }, 0);
+      // The story: the hero stays pinned while the scroll drives the scene through four steps.
+      const steps = gsap.utils.toArray<HTMLElement>('.lp-story__step');
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: root.current,
+          start: 'top top',
+          end: () => `+=${Math.round(window.innerHeight * 3.4)}`,
+          pin: true,
+          scrub: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+      if (!forced) tl.to(signal, { p: 1, duration: 0.94 }, 0);
+      tl
+        .to('.lp-hero__inner', { opacity: 0, yPercent: -6, duration: 0.06, ease: 'power1.in' }, 0.015)
+        .to('.lp-hero__foot', { opacity: 0, y: 24, duration: 0.05, ease: 'power1.in' }, 0)
+        .fromTo('.lp-story__bar i', { scaleX: 0 }, { scaleX: 1, duration: 0.94 }, 0)
+        .fromTo('.lp-story', { opacity: 0 }, { opacity: 1, duration: 0.04 }, 0.05);
+      // each caption holds while the camera arrives at its step, then hands over to the next
+      steps.forEach((el, i) => {
+        const a = i === 0 ? 0.07 : i * 0.25 + 0.04;
+        tl.fromTo(el, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' }, a);
+        if (i < steps.length - 1) tl.to(el, { opacity: 0, y: -20, duration: 0.03, ease: 'power1.in' }, (i + 1) * 0.25 + 0.01);
+      });
+      tl.to({}, { duration: 0.06 }, 0.94);
     },
     { scope: root },
   );
 
   useEffect(() => {
-    if (!ready || reduced) return;
+    if (!ready || reduced || forced) return;
     const tw = gsap.to(signal, { intro: 1, duration: 3.2, ease: 'power3.out' });
     return () => {
       tw.kill();
     };
-  }, [ready, reduced, signal]);
+  }, [ready, reduced, forced, signal]);
 
   return (
-    <section ref={root} id="top" className="lp-hero" aria-labelledby="lp-hero-title">
+    <section ref={root} id="top" className={`lp-hero${reduced ? ' is-still' : ''}`} aria-labelledby="lp-hero-title">
       <div className={`lp-hero__media${ready ? ' is-ready' : ''}`} aria-hidden="true">
         <div className="lp-hero__fallback" />
         {webgl && (
@@ -179,20 +209,31 @@ function Hero() {
         </div>
       </div>
 
+      <ol className="lp-story" aria-label="What we do">
+        {STEPS.map((s, i) => (
+          <li key={s.k} className="lp-story__step">
+            <span className="lp-story__k">
+              {String(i + 1).padStart(2, '0')} · {s.k}
+            </span>
+            <p>{s.t}</p>
+          </li>
+        ))}
+        <span className="lp-story__bar" aria-hidden="true">
+          <i />
+        </span>
+      </ol>
+
       <div className="lp-hero__foot">
         <p>
-          We understand the link between marketing and sales — and build long-term strategies that bring clarity,
-          creativity, consistency and real return on investment.
+          Branding, websites, content, social media, newsletters and ads. One studio that understands the link
+          between marketing and sales.
         </p>
         <div className="lp-hero__pills">
-          <a className="lp-glass" href={CONSULT}>
+          <a className="lp-hero__link" href={CONSULT}>
             Book a free consultation
           </a>
-          <a className="lp-glass lp-glass--icon" href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">
-            <span className="lp-glass__sq">
-              <ArrowUpRight />
-            </span>
-            WhatsApp us
+          <a className="lp-hero__link" href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">
+            WhatsApp us <ArrowUpRight />
           </a>
         </div>
       </div>
@@ -206,7 +247,7 @@ function Industries() {
   return (
     <section id="industries" className="lp-section lp-industries">
       <p className="lp-industries__label" data-reveal>
-        Building brands across <em>five industries</em>
+        Building brands across five industries
       </p>
       <ul className="lp-industries__row">
         {industries.map((name) => (
@@ -219,140 +260,17 @@ function Industries() {
   );
 }
 
-/* ---------------- bento ---------------- */
-
-const CHATS = [
-  {
-    title: 'From first call to full launch',
-    lines: [
-      { me: true, t: 'We’re launching a new product next month.' },
-      { me: false, t: 'Then let’s build the brand, the page and the campaign around it — together.' },
-    ],
-  },
-  {
-    title: 'One team for every channel',
-    lines: [
-      { me: true, t: 'Our socials, newsletter and ads all feel different.' },
-      { me: false, t: 'We’ll give them one clear voice, so every channel sells the same story.' },
-    ],
-  },
-  {
-    title: 'Built to grow with you',
-    lines: [
-      { me: true, t: 'We want leads, not just likes.' },
-      { me: false, t: 'Good. Every project we take on is built to convert — and to last.' },
-    ],
-  },
-];
-
-const TAILOR = [
-  { q: 'Your industry', a: 'Hospitality, beauty, real estate, professional services or tech — we shape the work around your market.' },
-  { q: 'Your goals', a: 'Leads, sales or awareness. We start from what you need the marketing to do.' },
-  { q: 'Your channels', a: 'Branding, website, content, social, newsletters, ads — one of them, or all of them.' },
-];
-
-function ChatCard() {
-  const [i, setI] = useState(0);
-  const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const id = window.setInterval(() => setI((n) => (n + 1) % CHATS.length), 6500);
-    return () => window.clearInterval(id);
-  }, [i]);
-  useGSAP(
-    () => {
-      if (!motionOn()) return;
-      gsap.from('.lp-bubble', { opacity: 0, y: 14, scale: 0.97, duration: 0.7, stagger: 0.35, ease: 'expo.out' });
-    },
-    { scope: box, dependencies: [i], revertOnUpdate: true },
-  );
-  const chat = CHATS[i];
-  return (
-    <article className="lp-card lp-card--dark lp-chat" data-reveal>
-      <div className="lp-chat__bubbles" ref={box} aria-live="polite">
-        {chat.lines.map((l, k) => (
-          <p key={`${i}-${k}`} className={`lp-bubble${l.me ? ' is-me' : ''}`}>
-            {!l.me && <span className="lp-bubble__who">Studio 81</span>}
-            {l.t}
-          </p>
-        ))}
-      </div>
-      <div className="lp-chat__foot">
-        <h3>{chat.title}</h3>
-        <div className="lp-pager" role="tablist" aria-label="Examples">
-          {CHATS.map((c, k) => (
-            <button key={c.title} role="tab" aria-selected={k === i} className={k === i ? 'is-on' : ''} onClick={() => setI(k)}>
-              {String(k + 1).padStart(2, '0')}
-            </button>
-          ))}
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function TailorCard() {
-  const [open, setOpen] = useState<number | null>(null);
-  return (
-    <article className="lp-card lp-card--taupe lp-tailor" data-reveal>
-      <h3>
-        It’s completely <em>tailored.</em>
-      </h3>
-      <p className="lp-tailor__lead">Book a free consultation and get a custom quote — built around you.</p>
-      <ul className="lp-chips">
-        {TAILOR.map((t, k) => (
-          <li key={t.q} className={open === k ? 'is-open' : ''}>
-            <button aria-expanded={open === k} onClick={() => setOpen(open === k ? null : k)}>
-              {t.q}
-              <Plus />
-            </button>
-            <div className="lp-chips__body">
-              <p>{t.a}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </article>
-  );
-}
-
-function Bento() {
-  return (
-    <section id="work" className="lp-section lp-bento-wrap">
-      <header className="lp-head lp-head--center">
-        <Tag>We drive growth</Tag>
-        <Title>
-          <em>Work made to impress</em> and convert.
-        </Title>
-        <p data-reveal>Every project we take on is built to last: from branding and websites to content and paid campaigns.</p>
-      </header>
-      <div className="lp-bento">
-        <article className="lp-card lp-card--image" data-reveal>
-          <Photo name="pool" />
-          <div className="lp-floaters" aria-hidden="true">
-            <span className="lp-floater lp-floater--a">
-              <Spark /> Brand identity
-            </span>
-            <span className="lp-floater lp-floater--b">
-              <Spark /> Website & SEO
-            </span>
-            <span className="lp-floater lp-floater--c">
-              <Spark /> Paid campaigns
-            </span>
-          </div>
-          <div className="lp-card__caption">
-            <h3>Clarity, creativity, consistency.</h3>
-            <p>The three things every brand that converts has in common.</p>
-          </div>
-        </article>
-        <ChatCard />
-        <TailorCard />
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- solutions ---------------- */
+
+/** One line per service, condensed from each service's own intro on studio81marketing.com. */
+const SHORT: Record<string, string> = {
+  'web-design-seo': 'Websites that get found, and turn visitors into customers.',
+  branding: 'Visual identities people recognise and trust.',
+  newsletters: 'E-mail campaigns that capture leads and convert them.',
+  'social-media': 'A clear strategy to grow and engage your audience.',
+  content: 'Photo and video that attracts the right attention.',
+  advertising: 'Paid campaigns that reach your ideal customers.',
+};
 
 function Solutions() {
   return (
@@ -360,95 +278,124 @@ function Solutions() {
       <header className="lp-head lp-head--split">
         <div className="lp-head__lead">
           <Tag>Solutions</Tag>
-          <Title>
-            Explore our <em>solutions</em>
-          </Title>
+          <Title>What we do</Title>
         </div>
-        <p data-reveal>
-          We don’t just market, we build strategies that deliver. Studio 81 brings clarity, consistency and performance to
-          every project. Whether you’re launching or scaling, our work is built to convert.
-        </p>
+        <p data-reveal>Six services, one team. Use one, or let them work together.</p>
       </header>
-      <ul className="lp-solutions__grid">
-        {services.map((s) => (
-          <li key={s.slug} className="lp-solution" data-reveal>
-            <span className="lp-solution__n">{s.number}</span>
-            <h3>{s.name}</h3>
-            <p>{s.intro}</p>
-            <span className="lp-solution__cat">{s.category}</span>
-          </li>
-        ))}
-      </ul>
+      <div className="lp-solutions__body">
+        <ul className="lp-solutions__grid">
+          {services.map((s) => (
+            <li key={s.slug} className="lp-solution" data-reveal>
+              <span className="lp-solution__n">{s.number}</span>
+              <h3>{s.name}</h3>
+              <p>{SHORT[s.slug] ?? s.intro}</p>
+            </li>
+          ))}
+        </ul>
+        <aside className="lp-solutions__media" aria-hidden="true">
+          <div className="lp-solutions__photo" data-reveal>
+            <Photo name="screens" />
+          </div>
+        </aside>
+      </div>
     </section>
   );
 }
 
-/* ---------------- what sets us apart ---------------- */
-
-function Apart() {
-  return (
-    <section id="apart" className="lp-section lp-apart">
-      <div className="lp-apart__intro">
-        <Tag>Our approach</Tag>
-        <Title>
-          What sets us <em>apart?</em>
-        </Title>
-        <Btn href={CONSULT} variant="dark">
-          Elevate your marketing now
-        </Btn>
-      </div>
-      <div className="lp-apart__media" data-reveal>
-        <div className="lp-card lp-card--photo">
-          <Photo name="ceiling" />
-        </div>
-        <div className="lp-card lp-card--logo">
-          <Logo />
-        </div>
-      </div>
-      <blockquote className="lp-card lp-quote" data-reveal>
-        <p>
-          “We understand the link between marketing and sales. That connection is at the core of everything we do.”
-        </p>
-        <footer>
-          <em>Studio 81</em>
-          <span>Our approach</span>
-        </footer>
-      </blockquote>
-    </section>
-  );
-}
-
-/* ---------------- values (in place of stats) ---------------- */
+/* ---------------- showcase: our approach over a full-width picture ---------------- */
 
 const VALUES = [
-  { k: 'Clarity', v: 'A message your customers understand in seconds.' },
-  { k: 'Creativity', v: 'Work made to impress — and to stand out.' },
-  { k: 'Consistency', v: 'One brand, told the same way on every channel.' },
-  { k: 'ROI', v: 'Marketing measured by what it brings back.' },
+  { k: 'Clarity', v: 'A message understood in seconds.' },
+  { k: 'Creativity', v: 'Work that stands out.' },
+  { k: 'Consistency', v: 'One brand on every channel.' },
+  { k: 'ROI', v: 'Measured by what it brings back.' },
 ];
 
-function Values() {
+function Showcase() {
+  const root = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      if (!motionOn()) return;
+      gsap.fromTo(
+        '.lp-showcase__media',
+        { scale: 1.12, yPercent: -4 },
+        { scale: 1, yPercent: 4, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } },
+      );
+      gsap.fromTo(
+        '.lp-showcase__frame',
+        { clipPath: 'inset(6% 4% 6% 4% round 28px)' },
+        { clipPath: 'inset(0% 0% 0% 0% round 24px)', ease: 'none', scrollTrigger: { trigger: root.current, start: 'top 85%', end: 'top 20%', scrub: true } },
+      );
+    },
+    { scope: root },
+  );
   return (
-    <section id="values" className="lp-section lp-values">
-      <div className="lp-head__lead">
-        <Tag>How we work</Tag>
-        <Title className="lp-values__title">
-          Plan, launch and <em>grow.</em>
-        </Title>
+    <section ref={root} id="approach" className="lp-showcase" aria-labelledby="lp-showcase-title">
+      <div className="lp-showcase__frame">
+        <div className="lp-showcase__media" aria-hidden="true">
+          <Photo name="wide" />
+        </div>
+        <div className="lp-showcase__inner">
+          <span className="lp-tag lp-tag--light">Our approach</span>
+          <h2 id="lp-showcase-title" className="lp-showcase__title" data-split="lines">
+            We understand the link between <em>marketing and sales.</em>
+          </h2>
+          <p className="lp-showcase__sub" data-reveal>
+            That connection is at the core of everything we do.
+          </p>
+          <dl className="lp-showcase__values">
+            {VALUES.map((x, i) => (
+              <div key={x.k} data-reveal>
+                <dt>
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  {x.k}
+                </dt>
+                <dd>{x.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
-      <div className="lp-values__body">
-        <p className="lp-values__lead" data-fill>
-          We’re here to create long-term strategies that bring clarity, creativity, consistency and real return on
-          investment — so your marketing doesn’t just look good, it sells.
-        </p>
-        <dl className="lp-values__grid">
-          {VALUES.map((x) => (
-            <div key={x.k} data-reveal>
-              <dt>{x.k}</dt>
-              <dd>{x.v}</dd>
-            </div>
+    </section>
+  );
+}
+
+/* ---------------- how it starts ---------------- */
+
+const START = [
+  { k: 'A free call', v: 'Your brand, your goals, your market.' },
+  { k: 'A custom quote', v: 'Built around what you actually need.' },
+  { k: 'We build and launch', v: 'One channel, or all of them.' },
+];
+
+function Steps() {
+  return (
+    <section id="start" className="lp-section lp-steps">
+      <div className="lp-steps__photo" data-reveal aria-hidden="true">
+        <Photo name="reflection" />
+      </div>
+      <div className="lp-steps__main">
+        <Tag>How it starts</Tag>
+        <Title>From first call to launch.</Title>
+        <ol className="lp-steps__list">
+          {START.map((s, i) => (
+            <li key={s.k} data-reveal>
+              <span className="lp-steps__n">{i + 1}</span>
+              <div>
+                <h3>{s.k}</h3>
+                <p>{s.v}</p>
+              </div>
+            </li>
           ))}
-        </dl>
+        </ol>
+        <div className="lp-steps__actions" data-reveal>
+          <Btn href={CONSULT} variant="dark">
+            Book a free consultation
+          </Btn>
+          <Btn href={site.whatsapp.href} variant="outline" external icon={<WhatsAppIcon />}>
+            WhatsApp
+          </Btn>
+        </div>
       </div>
     </section>
   );
@@ -460,7 +407,7 @@ const CONSULT_INCLUDES = [
   'A conversation about your brand, goals and market',
   'A clear view of which channels to focus on',
   'A custom quote for your project',
-  'Branding, web, content, social, newsletters or ads — or all of it',
+  'Branding, web, content, social, newsletters or ads, or all of it',
 ];
 
 function Offers() {
@@ -470,21 +417,16 @@ function Offers() {
         <header className="lp-head lp-head--split lp-head--dark">
           <div className="lp-head__lead">
             <Tag>Two ways to start</Tag>
-            <Title>
-              <em>Grow with us,</em> or learn to run ads yourself.
-            </Title>
+            <Title>Grow with us, or learn to run ads yourself.</Title>
           </div>
-          <p data-reveal>
-            Book a free consultation for your brand — or join our live seminar and finally understand how profitable
-            Facebook & Instagram ads really work.
-          </p>
+          <p data-reveal>We do it for you, or we teach you how. Pick the one that fits.</p>
         </header>
         <div className="lp-offers__grid">
           <article className="lp-offer lp-offer--outline" data-reveal>
             <div className="lp-offer__top">
               <span className="lp-offer__kicker">For your brand</span>
               <h3>Free consultation</h3>
-              <p>Tell us where you are and where you want to go. You get a custom quote — no commitment.</p>
+              <p>Tell us where you are and where you want to go. You get a custom quote, with no commitment.</p>
               <div className="lp-offer__actions">
                 <Btn href={CONSULT} variant="taupe">
                   Book a free consultation
@@ -498,9 +440,7 @@ function Offers() {
               <h4>What you get</h4>
               <ul>
                 {CONSULT_INCLUDES.map((x) => (
-                  <li key={x}>
-                    <Spark /> {x}
-                  </li>
+                  <li key={x}>{x}</li>
                 ))}
               </ul>
             </div>
@@ -517,7 +457,7 @@ function Offers() {
                 ))}
               </ul>
               <div className="lp-offer__actions">
-                <Btn href={mailto(`${adsFormula.name} — sign up`)} variant="light">
+                <Btn href={mailto(`${adsFormula.name}: sign up`)} variant="light">
                   Secure my spot
                 </Btn>
               </div>
@@ -529,9 +469,7 @@ function Offers() {
               <h4>Includes</h4>
               <ul>
                 {adsFormula.includes.map((x) => (
-                  <li key={x}>
-                    <Spark /> {x}
-                  </li>
+                  <li key={x}>{x}</li>
                 ))}
               </ul>
             </div>
@@ -557,7 +495,11 @@ function Offers() {
           </div>
           <div className="lp-formula__col" data-reveal>
             <h4>Before you join</h4>
-            <p>{adsFormula.before}</p>
+            <ul>
+              {adsFormula.beforeList.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
             <p className="lp-formula__quote">
               <em>“This isn’t just another ad seminar. It’s the start of your next level in marketing.”</em>
             </p>
@@ -571,76 +513,42 @@ function Offers() {
 
 /* ---------------- FAQ ---------------- */
 
-const FAQ = [
-  {
-    q: 'What does Studio 81 do?',
-    a: 'We build brands that convert: web design & SEO, branding & graphic design, newsletters & lead generation, social media management, content creation and advertising.',
-  },
-  {
-    q: 'Which industries do you work with?',
-    a: `${industries.slice(0, -1).join(', ')} and ${industries[industries.length - 1]}.`,
-  },
+/** Answers are a short line, optionally followed by a list. */
+const FAQ: { q: string; a: string; list?: string[] }[] = [
+  { q: 'What does Studio 81 do?', a: 'We build brands that convert, across six services:', list: services.map((x) => x.name) },
+  { q: 'Which industries do you work with?', a: 'Five, mainly:', list: [...industries] },
   {
     q: 'How do we get started?',
-    a: 'Book a free consultation by email or WhatsApp. We talk through your brand and goals, then send you a custom quote.',
+    a: 'Three steps:',
+    list: ['Book a free consultation by e-mail or WhatsApp', 'We talk through your brand and goals', 'You get a custom quote'],
   },
   {
     q: 'Can you handle everything, or just one part?',
-    a: 'Both. Whether you’re launching or scaling, we can take on a single channel or the whole picture — from branding and websites to content and paid campaigns.',
+    a: 'Both. One channel, or the whole picture: branding, websites, content and paid campaigns.',
   },
   {
     q: 'What is The Profitable Ads Formula?',
-    a: 'A 3-hour live seminar for business owners and marketers on how Facebook & Instagram ads actually work: campaign structure, reaching the right audience, ads that stop the scroll and spending your budget with data.',
+    a: 'A 3-hour live seminar on how Facebook & Instagram ads actually work. You learn:',
+    list: [...adsFormula.learn],
   },
+  { q: 'Who is the seminar for?', a: 'For people who want ads that pay off:', list: [...adsFormula.forWho] },
   {
-    q: 'Who is the seminar for?',
-    a: 'Business owners who want consistent leads, freelancers and agency owners tired of guessing, entrepreneurs looking for quality buyers — and anyone who wants to finally understand how profitable ads really work.',
+    q: 'What do I get when I sign up?',
+    a: 'Everything you need to run your first campaigns:',
+    list: [
+      'A quick-start guide for your ad account and pixel',
+      'A workbook for three ad types: reel, still image and carousel',
+      'Copy prompts and audience questions',
+      'Lifetime access to the replay and a live Q&A',
+    ],
   },
-  {
-    q: 'What do I get when I sign up for the seminar?',
-    a: 'A confirmation e-mail with a quick-start guide for setting up your ad account and pixel, a workbook for three ad types (reel, still image and carousel), copy prompts and audience questions — plus lifetime access to the replay and a live Q&A.',
-  },
-  {
-    q: 'What do I need before the seminar?',
-    a: 'Your Meta ad account, a payment method and your creatives, ready to go.',
-  },
+  { q: 'What do I need before the seminar?', a: 'Three things:', list: adsFormula.beforeList.slice(0, 3) },
 ];
 
-function FaqObject() {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduced = prefersReducedMotion();
-  const [webgl] = useState(hasWebGL);
-  const [active, setActive] = useState(false);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let on = false;
-    const update = () => setActive(on && document.visibilityState === 'visible');
-    const io = new IntersectionObserver(
-      ([e]) => {
-        on = e.isIntersecting;
-        update();
-      },
-      { rootMargin: '120px' },
-    );
-    io.observe(el);
-    document.addEventListener('visibilitychange', update);
-    return () => {
-      io.disconnect();
-      document.removeEventListener('visibilitychange', update);
-    };
-  }, []);
+function FaqPicture() {
   return (
-    <div ref={ref} className={`lp-faq__object${ready ? ' is-ready' : ''}`} data-reveal aria-hidden="true">
-      {webgl && (
-        <Boundary>
-          <Suspense fallback={null}>
-            <Monolith active={active} reduced={reduced} onReady={() => setReady(true)} />
-          </Suspense>
-        </Boundary>
-      )}
-      <span className="lp-faq__caption">Studio 81 — built to last</span>
+    <div className="lp-faq__object" data-reveal>
+      <Photo name="golden" />
     </div>
   );
 }
@@ -651,9 +559,7 @@ function Faq() {
     <section id="faq" className="lp-section lp-faq">
       <div className="lp-faq__main">
         <Tag>FAQ</Tag>
-        <Title>
-          <em>Frequently</em> asked questions
-        </Title>
+        <Title>Questions, answered</Title>
         <ul className="lp-faq__list">
           {FAQ.map((f, k) => (
             <li key={f.q} className={open === k ? 'is-open' : ''} data-reveal>
@@ -662,13 +568,22 @@ function Faq() {
                 <Plus />
               </button>
               <div className="lp-faq__a">
-                <p>{f.a}</p>
+                <div>
+                  <p>{f.a}</p>
+                  {f.list && (
+                    <ul>
+                      {f.list.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
             </li>
           ))}
         </ul>
       </div>
-      <FaqObject />
+      <FaqPicture />
     </section>
   );
 }
@@ -679,7 +594,7 @@ function Cta() {
   return (
     <section id="contact" className="lp-section lp-cta">
       <Title className="lp-cta__title">
-        <em>Let’s build a brand</em> that converts — with clarity, consistency and real ROI.
+        <em>Let’s build a brand</em> that converts, with clarity, consistency and real ROI.
       </Title>
       <p data-reveal>Book a free consultation and get a custom quote today.</p>
       <div className="lp-cta__actions" data-reveal>
@@ -736,7 +651,7 @@ function Footer() {
         <div className="lp-footer__side">
           <a className="lp-footer__mini" href={CONSULT}>
             <span className="lp-footer__thumb" aria-hidden="true">
-              <Photo name="grass" />
+              <Photo name="meadow" />
             </span>
             <span>
               <strong>Free consultation</strong>
@@ -746,9 +661,14 @@ function Footer() {
               <ArrowUpRight />
             </span>
           </a>
-          <Btn href={site.email.href} variant="light">
-            {site.email.label}
-          </Btn>
+          <div className="lp-footer__contact">
+            <Btn href={site.email.href} variant="light" icon={<MailIcon />}>
+              {site.email.label}
+            </Btn>
+            <Btn href={site.whatsapp.href} variant="ghost" external icon={<WhatsAppIcon />}>
+              {site.phone.label}
+            </Btn>
+          </div>
         </div>
         <Newsletter />
         <div className="lp-footer__row">
@@ -841,10 +761,9 @@ export function Landing() {
       <Hero />
       <main id="main" tabIndex={-1}>
         <Industries />
-        <Bento />
         <Solutions />
-        <Apart />
-        <Values />
+        <Showcase />
+        <Steps />
         <Offers />
         <Faq />
         <Cta />

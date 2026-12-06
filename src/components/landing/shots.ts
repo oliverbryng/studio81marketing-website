@@ -1,12 +1,12 @@
 import { useSyncExternalStore } from 'react';
 
 /*
- * "Photographs" taken inside the hero scene once it has settled: other angles of the same
- * colonnade (shadows, the pool, the grass). Cards further down the page use them, so every
+ * "Photographs" taken inside the hero scene once it has settled: the same bottle, meadow and pool
+ * from other angles and other moments of the story. Cards further down the page use them, so every
  * image on the page comes from one consistent set. Until they exist, the cards show a CSS light study.
  */
 
-export type ShotName = 'pool' | 'grass' | 'ceiling';
+export type ShotName = 'reflection' | 'screens' | 'meadow' | 'golden' | 'wide';
 
 let shots: Partial<Record<ShotName, string>> = {};
 const subs = new Set<() => void>();

@@ -39,7 +39,7 @@ export const site = {
   name: 'Studio81 Marketing',
   shortName: 'Studio81',
   /** From studio81marketing.com */
-  description: 'Studio 81 Marketing builds brands that convert — branding, websites and SEO, content, social media, newsletters and paid advertising.',
+  description: 'Studio 81 Marketing builds brands that convert: branding, websites and SEO, content, social media, newsletters and paid advertising.',
   email: { label: 'ida@studio81marketing.com', href: 'mailto:ida@studio81marketing.com', placeholder: false },
   phone: { label: '+971 50 893 0216', href: 'tel:+971508930216', placeholder: false },
   whatsapp: { label: 'WhatsApp', href: 'https://wa.me/971508930216', placeholder: false },
@@ -145,7 +145,7 @@ export const industries = [
 /** From studio81marketing.com/adsformula. Prices removed on request; next date must be confirmed before launch. */
 export const adsFormula = {
   name: 'The Profitable Ads Formula',
-  lead: 'A 3-hour live seminar for business owners who want real clarity on how Facebook & Instagram (Meta) ads work — with more consistency and less wasted budget.',
+  lead: 'A 3-hour live seminar for business owners who want real clarity on how Facebook & Instagram (Meta) ads work, with more consistency and less wasted budget.',
   benefits: ['Learn the strategy behind profitable ads', 'Build campaigns that attract better leads', 'Understand what actually drives conversions'],
   forWho: [
     'Business owners who want consistent leads',
@@ -166,6 +166,7 @@ export const adsFormula = {
     'Live Q&A to fine-tune your strategy',
     'Copy prompts & audience questions',
   ],
+  beforeList: ['Your Meta ad account', 'A payment method', 'Your creatives, ready to go', 'After sign-up: a quick-start guide for your ad account and pixel'],
   before: 'Have your Meta ad account, a payment method and your creatives ready before the seminar. After signing up you get a quick-start guide for setting up your ad account and pixel.',
   disclaimer: 'Results vary by industry, budget and experience. The seminar is educational and does not guarantee specific outcomes.',
   nextSession: 'Next session to be announced',
