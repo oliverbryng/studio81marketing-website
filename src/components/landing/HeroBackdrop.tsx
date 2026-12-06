@@ -16,7 +16,6 @@ import {
 } from './nature';
 import { BOTTLE_CENTER, buildProduct, buildScreens, PLINTH_W, rise, riseField, type Product, type Screens } from './product';
 import { loadFonts } from './screens';
-import { setShot, type ShotName } from './shots';
 
 /*
  * The hero, rendered live: a frosted glass bottle with a gold cap on a polished concrete plinth,
@@ -565,22 +564,6 @@ function compositeMaterial(taps: number) {
 
 type Pose = { focus: number; near: number; far: number };
 
-/**
- * Pictures for the page further down. Each one has its own subject (a screen, the label, a poster,
- * the billboard, the horizon), so the page never shows the same bottle twice.
- */
-type Shot = { name: ShotName; p: number; pos: [number, number, number]; target: [number, number, number]; near: number; far: number; wide?: boolean; mail?: boolean };
-const SHOTS: Shot[] = [
-  { name: 'web', p: 0.8, pos: [-0.75, 1.25, 3.0], target: [-2.3, 1.05, 0.55], near: 0.06, far: 0.12 },
-  { name: 'brand', p: 0.5, pos: [0.42, 1.3, 1.55], target: [0, 1.18, 0.33], near: 0.1, far: 0.2 },
-  { name: 'mail', p: 0.8, pos: [0.95, 1.2, 3.1], target: [1.95, 1.1, 0.75], near: 0.06, far: 0.14, mail: true },
-  { name: 'social', p: 1, pos: [2.9, 0.75, 3.0], target: [1.95, 1.2, 0.75], near: 0.08, far: 0.12 },
-  { name: 'content', p: 0.5, pos: [1.6, 0.85, 5.4], target: [0, 0.95, 0], near: 0.04, far: 0.12 },
-  { name: 'ads', p: 1, pos: [1.2, 0.9, 0.2], target: [-0.5, 1.6, -5.2], near: 0.12, far: 0.04 },
-  { name: 'horizon', p: 1, pos: [6.5, 0.6, 7.2], target: [3, 1.3, -12], near: 0.12, far: 0.03, wide: true },
-  { name: 'poster', p: 0.52, pos: [-2.25, 1.0, 1.25], target: [-3.5, 0.96, -1.5], near: 0.08, far: 0.1 },
-];
-
 function Pipeline({ q, pose, onFirst, time, world }: { q: Quality; pose: RefObject<Pose>; onFirst?: () => void; time: { value: number }; world: World }) {
   const { gl, scene, camera, size, viewport, setDpr } = useThree();
   const p = useMemo(() => {
@@ -594,7 +577,7 @@ function Pipeline({ q, pose, onFirst, time, world }: { q: Quality; pose: RefObje
     const quad = new FullScreenQuad(mat);
     return { rt, bloom, mat, quad, bloomOn: q.bloom };
   }, [q]);
-  const st = useRef({ frames: 0, acc: 0, first: false, shot: 0, tuned: false, t0: 0 });
+  const st = useRef({ frames: 0, acc: 0, first: false, tuned: false });
 
   useEffect(() => {
     world.bloom = p.bloom;
@@ -644,49 +627,6 @@ function Pipeline({ q, pose, onFirst, time, world }: { q: Quality; pose: RefObje
     p.quad.render(gl);
   };
 
-  const takeShot = (s: Shot) => {
-    const cam = camera as THREE.PerspectiveCamera;
-    const savedPos = cam.position.clone();
-    const savedQuat = cam.quaternion.clone();
-    const W = gl.domElement.width;
-    const H = gl.domElement.height;
-    // the wide picture fills a tall card on phones, so take it upright there
-    const aspect = s.wide ? (W < H ? 0.75 : 16 / 9) : 0.8;
-    const cw = Math.min(W, Math.round(H * aspect));
-    const ch = Math.round(cw / aspect);
-    const out = Math.min(s.wide ? 1800 : 900, cw);
-    // keep the same framing on any screen shape: the crop always sees the camera's normal height
-    const fov = cam.fov;
-    if (ch < H) {
-      cam.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov / 2)) * (H / ch)));
-      cam.updateProjectionMatrix();
-    }
-    const portrait = world.portrait;
-    world.portrait = false;
-    applyStory(world, scene, s.p);
-    cam.position.set(...s.pos);
-    const target = new THREE.Vector3(...s.target);
-    cam.lookAt(target);
-    const phone = world.screens?.phone;
-    if (s.mail && phone) phone.face.emissiveMap = phone.mail;
-    draw(0.016, s.near, s.far, cam.position.distanceTo(target));
-    if (phone) phone.face.emissiveMap = phone.post;
-    const c = document.createElement('canvas');
-    c.width = out;
-    c.height = Math.round(out / aspect);
-    c.getContext('2d')!.drawImage(gl.domElement, (W - cw) / 2, (H - ch) / 2, cw, ch, 0, 0, c.width, c.height);
-    c.toBlob((b) => b && setShot(s.name, URL.createObjectURL(b)), 'image/jpeg', 0.86);
-    cam.position.copy(savedPos);
-    cam.quaternion.copy(savedQuat);
-    if (cam.fov !== fov) {
-      cam.fov = fov;
-      cam.updateProjectionMatrix();
-    }
-    world.portrait = portrait;
-    applyStory(world, scene, world.p);
-    world.applied = world.p;
-  };
-
   useFrame((state, dt) => {
     const s = st.current;
     time.value = state.clock.elapsedTime;
@@ -698,7 +638,6 @@ function Pipeline({ q, pose, onFirst, time, world }: { q: Quality; pose: RefObje
     draw(dt, ps.near, ps.far, ps.focus);
     if (!s.first) {
       s.first = true;
-      s.t0 = state.clock.elapsedTime;
       requestAnimationFrame(() => onFirst?.());
     }
     s.frames++;
@@ -712,18 +651,6 @@ function Pipeline({ q, pose, onFirst, time, world }: { q: Quality; pose: RefObje
           setDpr(Math.max(1, Math.min(viewport.dpr, 1.25) * (avg > 1 / 28 ? 0.8 : 1)));
         }
       }
-    }
-    // one picture per frame once the scene has settled, then redraw the live view
-    if (world.product && s.shot < SHOTS.length && state.clock.elapsedTime - s.t0 > 3.4) {
-      try {
-        takeShot(SHOTS[s.shot]);
-      } catch (e) {
-        console.warn('[hero] shot failed', e);
-      }
-      s.shot++;
-      draw(dt, ps.near, ps.far, ps.focus);
-      // with an on-demand frame loop (reduced motion), ask for the next frame until all are taken
-      if (s.shot < SHOTS.length) state.invalidate();
     }
   }, 1);
 

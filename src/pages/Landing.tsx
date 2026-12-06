@@ -5,7 +5,6 @@ import { hasWebGL, motionOn, prefersReducedMotion } from '../lib/env';
 import { getLenis, scrollToElement, startSmoothScroll, stopSmoothScroll } from '../lib/scroll';
 import { useReveals } from '../lib/useReveals';
 import { usePageMeta } from '../lib/usePageMeta';
-import { useShot, type ShotName } from '../components/landing/shots';
 import type { BackdropSignal } from '../components/landing/HeroBackdrop';
 import { ArrowUpRight, Btn, Logo, mailto, Plus, Title } from '../components/landing/bits';
 import '../styles/landing.css';
@@ -36,19 +35,6 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   render() {
     return this.state.failed ? null : this.props.children;
   }
-}
-
-/** A picture from the hero scene (see shots.ts); a CSS light study until it has been taken. */
-function Photo({ name, className = '' }: { name: ShotName; className?: string }) {
-  const url = useShot(name);
-  return (
-    <div className={`lp-photo${url ? ' has-img' : ''} ${className}`} aria-hidden="true">
-      <div className="lp-sunlight">
-        <i />
-      </div>
-      {url && <img src={url} alt="" decoding="async" />}
-    </div>
-  );
 }
 
 /* ---------------- nav ---------------- */
@@ -245,29 +231,7 @@ const SHORT: Record<string, string> = {
   advertising: 'Paid campaigns that reach your ideal customers.',
 };
 
-/** Each service has its own picture from the scene. */
-const SERVICE_SHOT: Record<string, ShotName> = {
-  'web-design-seo': 'web',
-  branding: 'brand',
-  newsletters: 'mail',
-  'social-media': 'social',
-  content: 'content',
-  advertising: 'ads',
-};
-
 function Services() {
-  const [active, setActive] = useState(0);
-  const list = useRef<HTMLUListElement>(null);
-  // while scrolling, the row passing the middle of the screen picks the picture
-  useEffect(() => {
-    const rows = Array.from(list.current?.children ?? []) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(Number((e.target as HTMLElement).dataset.i))),
-      { rootMargin: '-48% 0px -51% 0px' },
-    );
-    rows.forEach((r) => io.observe(r));
-    return () => io.disconnect();
-  }, []);
   return (
     <section id="solutions" className="lp-block lp-services" aria-labelledby="lp-services-title">
       <p className="lp-label" data-reveal>
@@ -275,93 +239,60 @@ function Services() {
       </p>
       <div className="lp-block__body">
         <Title id="lp-services-title" className="lp-services__title">
-          Everything a brand needs to be seen, and chosen.
+          Six services. One team.
         </Title>
-        <div className="lp-services__grid">
-          <ul ref={list} className="lp-services__list">
-            {services.map((s, i) => (
-              <li
-                key={s.slug}
-                data-i={i}
-                className={`lp-service${active === i ? ' is-active' : ''}`}
-                onMouseEnter={() => setActive(i)}
-                data-reveal
-              >
-                <div>
-                  <h3>{s.name}</h3>
-                  <p>{SHORT[s.slug] ?? s.intro}</p>
-                </div>
-                <span className="lp-service__thumb" aria-hidden="true">
-                  <Photo name={SERVICE_SHOT[s.slug] ?? 'content'} />
-                </span>
-              </li>
-            ))}
-          </ul>
-          <figure className="lp-services__media" aria-hidden="true">
-            <div className="lp-services__frame">
-              {services.map((s, i) => (
-                <div key={s.slug} className={`lp-services__pic${active === i ? ' is-on' : ''}`}>
-                  <Photo name={SERVICE_SHOT[s.slug] ?? 'content'} />
-                </div>
-              ))}
-            </div>
-            <figcaption>
-              <span>{services[active].name}</span>
-              <span>
-                {active + 1} / {services.length}
-              </span>
-            </figcaption>
-          </figure>
-        </div>
-        <p className="lp-services__for" data-reveal>
-          <span>For brands in</span> {industries.join(' · ')}
+        <p className="lp-intro" data-reveal>
+          Use one, or let them work together.
         </p>
+        <ul className="lp-services__grid">
+          {services.map((s) => (
+            <li key={s.slug} className="lp-service" data-reveal>
+              <span className="lp-service__n">{s.number}</span>
+              <h3>{s.name}</h3>
+              <p>{SHORT[s.slug] ?? s.intro}</p>
+            </li>
+          ))}
+        </ul>
+        <dl className="lp-services__for" data-reveal>
+          <dt>Industries</dt>
+          <dd>
+            {industries.map((x) => (
+              <span key={x}>{x}</span>
+            ))}
+          </dd>
+        </dl>
       </div>
     </section>
   );
 }
 
-/* ---------------- approach: one sentence over a full-width picture ---------------- */
+/* ---------------- approach ---------------- */
 
-const VALUES = ['Clarity', 'Creativity', 'Consistency', 'ROI'];
+const VALUES = [
+  { k: 'Clarity', v: 'A message understood in seconds.' },
+  { k: 'Creativity', v: 'Work that stands out.' },
+  { k: 'Consistency', v: 'One brand on every channel.' },
+  { k: 'ROI', v: 'Measured by what it brings back.' },
+];
 
 function Approach() {
-  const root = useRef<HTMLElement>(null);
-  useGSAP(
-    () => {
-      if (!motionOn()) return;
-      gsap.fromTo(
-        '.lp-approach__media',
-        { scale: 1.14, yPercent: -5 },
-        { scale: 1, yPercent: 5, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } },
-      );
-      gsap.fromTo(
-        '.lp-approach__frame',
-        { clipPath: 'inset(8% 6% 8% 6% round 32px)' },
-        { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: root.current, start: 'top 90%', end: 'top 10%', scrub: true } },
-      );
-    },
-    { scope: root },
-  );
   return (
-    <section ref={root} id="approach" className="lp-approach" aria-labelledby="lp-approach-title">
-      <div className="lp-approach__frame">
-        <div className="lp-approach__media" aria-hidden="true">
-          <Photo name="horizon" />
-        </div>
-        <div className="lp-approach__inner">
-          <p className="lp-label lp-label--light">Our approach</p>
-          <h2 id="lp-approach-title" className="lp-approach__title" data-split="lines">
-            We understand the link between <em>marketing and sales.</em>
-          </h2>
-          <ul className="lp-approach__values" aria-label="What we stand for">
-            {VALUES.map((v) => (
-              <li key={v} data-reveal>
-                {v}
-              </li>
-            ))}
-          </ul>
-        </div>
+    <section id="approach" className="lp-block lp-approach" aria-labelledby="lp-approach-title">
+      <p className="lp-label" data-reveal>
+        Our approach
+      </p>
+      <div className="lp-block__body">
+        <h2 id="lp-approach-title" className="lp-approach__title" data-fill>
+          We understand the link between marketing and sales. That connection is at the core of everything we do.
+        </h2>
+        <dl className="lp-approach__values">
+          {VALUES.map((x) => (
+            <div key={x.k} data-reveal>
+              <dt>{x.k}</dt>
+              <dd>{x.v}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
@@ -370,7 +301,6 @@ function Approach() {
 /* ---------------- the seminar ---------------- */
 
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-const INCLUDED = ['3-hour live seminar', 'Workbook & checklist', 'Lifetime replay', 'Live Q&A', 'Copy prompts & audience questions'];
 
 function Seminar() {
   return (
@@ -378,45 +308,65 @@ function Seminar() {
       <p className="lp-label" data-reveal>
         Seminar
       </p>
-      <div className="lp-block__body lp-seminar__body">
-        <header className="lp-seminar__head">
-          <Title id="lp-seminar-title">{adsFormula.name}</Title>
-          <p className="lp-seminar__lead" data-reveal>
-            Learn how Facebook & Instagram ads actually work. More consistency, less wasted budget.
-          </p>
-        </header>
-        <div className="lp-seminar__photo" data-reveal="mask" aria-hidden="true">
-          <div data-mask-inner className="lp-seminar__inner">
-            <Photo name="poster" />
+      <div className="lp-block__body">
+        <Title id="lp-seminar-title" className="lp-seminar__title">
+          {adsFormula.name}
+        </Title>
+        <p className="lp-intro" data-reveal>
+          Learn how Facebook & Instagram ads actually work. More consistency, less wasted budget.
+        </p>
+
+        <dl className="lp-facts" data-reveal>
+          <div>
+            <dt>Format</dt>
+            <dd>Live seminar</dd>
           </div>
-          <span className="lp-seminar__badge">Live seminar · 3 hours</span>
+          <div>
+            <dt>Length</dt>
+            <dd>3 hours</dd>
+          </div>
+          <div>
+            <dt>Replay</dt>
+            <dd>Lifetime access</dd>
+          </div>
+          <div>
+            <dt>Next session</dt>
+            <dd data-placeholder>To be announced</dd>
+          </div>
+        </dl>
+
+        <div className="lp-seminar__cols">
+          <div data-reveal>
+            <h3 className="lp-mini">You’ll learn</h3>
+            <ol className="lp-check">
+              {adsFormula.learn.map((x) => (
+                <li key={x}>{cap(x.replace(/^How to /, ''))}</li>
+              ))}
+            </ol>
+          </div>
+          <div data-reveal>
+            <h3 className="lp-mini">Included</h3>
+            <ul className="lp-check">
+              {adsFormula.includes.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </div>
+          <div data-reveal>
+            <h3 className="lp-mini">For</h3>
+            <ul className="lp-check">
+              {adsFormula.forWho.slice(0, 3).map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <div className="lp-seminar__main">
-          <h3 className="lp-mini lp-mini--first" data-reveal>
-            You’ll learn
-          </h3>
-          <ol className="lp-seminar__learn">
-            {adsFormula.learn.map((x) => (
-              <li key={x} data-reveal>
-                {cap(x.replace(/^How to /, ''))}
-              </li>
-            ))}
-          </ol>
-          <h3 className="lp-mini" data-reveal>
-            Included
-          </h3>
-          <p className="lp-seminar__inc" data-reveal>
-            {INCLUDED.join(' · ')}
-          </p>
-          <div className="lp-seminar__cta" data-reveal>
-            <Btn href={mailto(`${adsFormula.name}: sign up`)} variant="dark">
-              Secure my spot
-            </Btn>
-            <span data-placeholder>{adsFormula.nextSession}</span>
-          </div>
-          <p className="lp-small" data-reveal>
-            {adsFormula.disclaimer}
-          </p>
+
+        <div className="lp-seminar__cta" data-reveal>
+          <Btn href={mailto(`${adsFormula.name}: sign up`)} variant="dark">
+            Secure my spot
+          </Btn>
+          <p className="lp-small">{adsFormula.disclaimer}</p>
         </div>
       </div>
     </section>
@@ -575,7 +525,10 @@ function Contact() {
           </nav>
           <span>© {year} Studio 81 Marketing</span>
           <span>
-            Site by <a href={site.builtBy.href}>{site.builtBy.label}</a>
+            Site by{' '}
+            <a href={site.builtBy.href} target="_blank" rel="noopener">
+              {site.builtBy.label}
+            </a>
           </span>
         </div>
       </div>

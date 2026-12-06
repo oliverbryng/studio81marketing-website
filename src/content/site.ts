@@ -50,7 +50,7 @@ export const site = {
     { label: 'LinkedIn', href: '#', placeholder: true },
     { label: 'TikTok', href: '#', placeholder: true },
   ],
-  builtBy: { label: 'OKD Web', href: '#' },
+  builtBy: { label: 'OKD Web', href: 'https://okdweb.com' },
 };
 
 export const nav = [

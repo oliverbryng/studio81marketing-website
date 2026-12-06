@@ -81,3 +81,13 @@ Older list: Real headline/positioning approval, service list (names, categories,
 - Services: a sticky 4:5 picture beside the list switches to the matching service, both on hover
   and as each row passes the middle of the screen, with a caption "name  n / 6". On phones each row
   gets a small thumbnail instead.
+
+## v12: text only after the hero (2026-12-06)
+- Feedback: skip the pictures after the hero; clear, structured text you understand at once.
+- No pictures below the hero any more. The scene no longer takes any (shots.ts, takeShot and the
+  newsletter texture are removed).
+- Services: six in a 3 x 2 grid (number, name, one line), industries on one ruled line.
+- Approach: one statement that fills in word by word as you read, then the four values with a line each.
+- Seminar: facts row (format, length, replay, next session), three short lists (learn, included,
+  for), one button with the disclaimer beside it.
+- "Site by OKD Web" now links to https://okdweb.com (new tab).
