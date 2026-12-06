@@ -1,0 +1,32 @@
+/* ======================= CASE CARD ======================= */
+.case-card { display: block; position: relative; will-change: transform; }
+.case-card__media { position: relative; overflow: hidden; }
+.case-card__media .ph-art__inner { transition: scale 1.2s var(--ease-out); }
+.case-card__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 45%);
+  opacity: 0;
+  transition: opacity 500ms var(--ease-ui);
+}
+@media (hover: hover) {
+  .case-card:hover .ph-art__inner { scale: 1.06; }
+  .case-card:hover .case-card__sheen { opacity: 1; }
+  .case-card:hover .case-card__title { transform: translateX(8px); }
+}
+.case-card__meta { display: grid; gap: 14px; padding-top: 20px; }
+.case-card__row { display: flex; justify-content: space-between; gap: 12px; }
+.case-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.3vw, 2.4rem);
+  font-weight: 340;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  transition: transform 600ms var(--ease-out);
+}
+.case-card__desc { color: var(--muted); font-size: var(--fs-small); max-width: 48ch; }
+.case-card__need { display: grid; gap: 4px; font-size: var(--fs-small); color: var(--muted); }
+.case-card__need > span:last-child { color: var(--fg); }
+.case-card__result { display: flex; align-items: baseline; gap: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.case-card__metric { font-family: var(--font-display); font-size: 2rem; line-height: 1; letter-spacing: -0.03em; }

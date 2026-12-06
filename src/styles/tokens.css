@@ -1,0 +1,86 @@
+/* Design tokens — every value comes from MOTION.md. Monochrome only. */
+:root {
+  /* Colour */
+  --ink: #0a0a0a;
+  --graphite-1: #141413;
+  --graphite-2: #1c1c1b;
+  --graphite-3: #2a2a28;
+  --stone: #8c8b87;       /* secondary text on dark (>= 4.5:1 on ink) */
+  --stone-dark: #5e5d5a;  /* secondary text on light (>= 4.5:1 on bone) */
+  --mist: #d9d8d4;
+  --bone: #f4f3f0;
+  --paper: #ffffff;
+
+  /* Type */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Times New Roman', serif;
+  --font-body: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --fs-hero: clamp(4.25rem, 13.2vw, 13.75rem);   /* 68 → 220 */
+  --fs-display: clamp(3.4rem, 10.5vw, 11rem);    /* page titles */
+  --fs-marquee: clamp(7.5rem, 20vw, 20rem);      /* 120 → 320 */
+  --fs-h2: clamp(2.9rem, 7.6vw, 8rem);           /* 48 → 128 */
+  --fs-h3: clamp(1.75rem, 3.1vw, 2.9rem);
+  --fs-h4: clamp(1.3rem, 1.8vw, 1.6rem);
+  --fs-statement: clamp(1.95rem, 4.3vw, 4.4rem);
+  --fs-lead: clamp(1.18rem, 1.55vw, 1.5rem);
+  --fs-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --fs-small: 0.9375rem;
+  --fs-label: clamp(0.6875rem, 0.66rem + 0.1vw, 0.75rem);
+
+  /* Space */
+  --gutter: clamp(20px, 4vw, 56px);
+  --gap: clamp(16px, 2vw, 28px);
+  --section: clamp(104px, 13vw, 208px);
+  --nav-h: 76px;
+  --max: 1680px;
+
+  /* Motion */
+  --t-instant: 120ms;
+  --t-quick: 240ms;
+  --t-base: 700ms;
+  --t-slow: 1000ms;
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);     /* expo.out */
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1); /* expo.inOut */
+
+  /* Layers */
+  --z-nav: 50;
+  --z-menu: 60;
+  --z-curtain: 80;
+  --z-loader: 90;
+  --z-cursor: 100;
+  --z-grain: 110;
+}
+
+/* Themes: every component reads --bg / --fg / --muted / --line */
+.theme-dark {
+  --bg: var(--ink);
+  --bg-raised: var(--graphite-1);
+  --fg: var(--paper);
+  --muted: var(--stone);
+  --line: var(--graphite-3);
+  --logo-filter: none;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+.theme-light {
+  --bg: var(--bone);
+  --bg-raised: var(--paper);
+  --fg: var(--ink);
+  --muted: var(--stone-dark);
+  --line: var(--mist);
+  --logo-filter: invert(1);
+  background-color: var(--bg);
+  color: var(--fg);
+}
+.theme-paper {
+  --bg: var(--paper);
+  --bg-raised: var(--bone);
+  --fg: var(--ink);
+  --muted: var(--stone-dark);
+  --line: var(--mist);
+  --logo-filter: invert(1);
+  background-color: var(--bg);
+  color: var(--fg);
+}
