@@ -565,13 +565,20 @@ function compositeMaterial(taps: number) {
 
 type Pose = { focus: number; near: number; far: number };
 
-/** Pictures for the cards further down: the same scene from other angles and story moments. */
-const SHOTS: { name: ShotName; p: number; pos: [number, number, number]; target: [number, number, number]; near: number; far: number; wide?: boolean }[] = [
-  { name: 'wide', p: 1, pos: [-1.2, 2.1, 13.5], target: [0.4, 1.7, -4], near: 0.1, far: 0.05, wide: true },
-  { name: 'reflection', p: 0.3, pos: [1.6, 0.85, 5.4], target: [0, 0.95, 0], near: 0.04, far: 0.12 },
-  { name: 'screens', p: 0.7, pos: [-4.6, 1.35, 4.4], target: [-1.3, 1.2, -0.7], near: 0.06, far: 0.12 },
-  { name: 'meadow', p: 0.25, pos: [-2.6, 0.55, 9.8], target: [-0.3, 1.05, 0], near: 0.22, far: 0.1 },
-  { name: 'golden', p: 1, pos: [3.4, 1.05, 5.6], target: [0, 1.4, -1.2], near: 0.06, far: 0.07 },
+/**
+ * Pictures for the page further down. Each one has its own subject (a screen, the label, a poster,
+ * the billboard, the horizon), so the page never shows the same bottle twice.
+ */
+type Shot = { name: ShotName; p: number; pos: [number, number, number]; target: [number, number, number]; near: number; far: number; wide?: boolean; mail?: boolean };
+const SHOTS: Shot[] = [
+  { name: 'web', p: 0.8, pos: [-0.75, 1.25, 3.0], target: [-2.3, 1.05, 0.55], near: 0.06, far: 0.12 },
+  { name: 'brand', p: 0.5, pos: [0.42, 1.3, 1.55], target: [0, 1.18, 0.33], near: 0.1, far: 0.2 },
+  { name: 'mail', p: 0.8, pos: [0.95, 1.2, 3.1], target: [1.95, 1.1, 0.75], near: 0.06, far: 0.14, mail: true },
+  { name: 'social', p: 1, pos: [2.9, 0.75, 3.0], target: [1.95, 1.2, 0.75], near: 0.08, far: 0.12 },
+  { name: 'content', p: 0.5, pos: [1.6, 0.85, 5.4], target: [0, 0.95, 0], near: 0.04, far: 0.12 },
+  { name: 'ads', p: 1, pos: [1.2, 0.9, 0.2], target: [-0.5, 1.6, -5.2], near: 0.12, far: 0.04 },
+  { name: 'horizon', p: 1, pos: [6.5, 0.6, 7.2], target: [3, 1.3, -12], near: 0.12, far: 0.03, wide: true },
+  { name: 'poster', p: 0.52, pos: [-2.25, 1.0, 1.25], target: [-3.5, 0.96, -1.5], near: 0.08, far: 0.1 },
 ];
 
 function Pipeline({ q, pose, onFirst, time, world }: { q: Quality; pose: RefObject<Pose>; onFirst?: () => void; time: { value: number }; world: World }) {
@@ -637,7 +644,7 @@ function Pipeline({ q, pose, onFirst, time, world }: { q: Quality; pose: RefObje
     p.quad.render(gl);
   };
 
-  const takeShot = (s: (typeof SHOTS)[number]) => {
+  const takeShot = (s: Shot) => {
     const cam = camera as THREE.PerspectiveCamera;
     const savedPos = cam.position.clone();
     const savedQuat = cam.quaternion.clone();
@@ -658,8 +665,12 @@ function Pipeline({ q, pose, onFirst, time, world }: { q: Quality; pose: RefObje
     world.portrait = false;
     applyStory(world, scene, s.p);
     cam.position.set(...s.pos);
-    cam.lookAt(new THREE.Vector3(...s.target));
-    draw(0.016, s.near, s.far, cam.position.distanceTo(BOTTLE_CENTER));
+    const target = new THREE.Vector3(...s.target);
+    cam.lookAt(target);
+    const phone = world.screens?.phone;
+    if (s.mail && phone) phone.face.emissiveMap = phone.mail;
+    draw(0.016, s.near, s.far, cam.position.distanceTo(target));
+    if (phone) phone.face.emissiveMap = phone.post;
     const c = document.createElement('canvas');
     c.width = out;
     c.height = Math.round(out / aspect);

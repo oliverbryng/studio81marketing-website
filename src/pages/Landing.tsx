@@ -245,7 +245,29 @@ const SHORT: Record<string, string> = {
   advertising: 'Paid campaigns that reach your ideal customers.',
 };
 
+/** Each service has its own picture from the scene. */
+const SERVICE_SHOT: Record<string, ShotName> = {
+  'web-design-seo': 'web',
+  branding: 'brand',
+  newsletters: 'mail',
+  'social-media': 'social',
+  content: 'content',
+  advertising: 'ads',
+};
+
 function Services() {
+  const [active, setActive] = useState(0);
+  const list = useRef<HTMLUListElement>(null);
+  // while scrolling, the row passing the middle of the screen picks the picture
+  useEffect(() => {
+    const rows = Array.from(list.current?.children ?? []) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(Number((e.target as HTMLElement).dataset.i))),
+      { rootMargin: '-48% 0px -51% 0px' },
+    );
+    rows.forEach((r) => io.observe(r));
+    return () => io.disconnect();
+  }, []);
   return (
     <section id="solutions" className="lp-block lp-services" aria-labelledby="lp-services-title">
       <p className="lp-label" data-reveal>
@@ -255,14 +277,42 @@ function Services() {
         <Title id="lp-services-title" className="lp-services__title">
           Everything a brand needs to be seen, and chosen.
         </Title>
-        <ul className="lp-services__list">
-          {services.map((s) => (
-            <li key={s.slug} className="lp-service" data-reveal>
-              <h3>{s.name}</h3>
-              <p>{SHORT[s.slug] ?? s.intro}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="lp-services__grid">
+          <ul ref={list} className="lp-services__list">
+            {services.map((s, i) => (
+              <li
+                key={s.slug}
+                data-i={i}
+                className={`lp-service${active === i ? ' is-active' : ''}`}
+                onMouseEnter={() => setActive(i)}
+                data-reveal
+              >
+                <div>
+                  <h3>{s.name}</h3>
+                  <p>{SHORT[s.slug] ?? s.intro}</p>
+                </div>
+                <span className="lp-service__thumb" aria-hidden="true">
+                  <Photo name={SERVICE_SHOT[s.slug] ?? 'content'} />
+                </span>
+              </li>
+            ))}
+          </ul>
+          <figure className="lp-services__media" aria-hidden="true">
+            <div className="lp-services__frame">
+              {services.map((s, i) => (
+                <div key={s.slug} className={`lp-services__pic${active === i ? ' is-on' : ''}`}>
+                  <Photo name={SERVICE_SHOT[s.slug] ?? 'content'} />
+                </div>
+              ))}
+            </div>
+            <figcaption>
+              <span>{services[active].name}</span>
+              <span>
+                {active + 1} / {services.length}
+              </span>
+            </figcaption>
+          </figure>
+        </div>
         <p className="lp-services__for" data-reveal>
           <span>For brands in</span> {industries.join(' · ')}
         </p>
@@ -297,7 +347,7 @@ function Approach() {
     <section ref={root} id="approach" className="lp-approach" aria-labelledby="lp-approach-title">
       <div className="lp-approach__frame">
         <div className="lp-approach__media" aria-hidden="true">
-          <Photo name="wide" />
+          <Photo name="horizon" />
         </div>
         <div className="lp-approach__inner">
           <p className="lp-label lp-label--light">Our approach</p>
@@ -337,9 +387,9 @@ function Seminar() {
         </header>
         <div className="lp-seminar__photo" data-reveal="mask" aria-hidden="true">
           <div data-mask-inner className="lp-seminar__inner">
-            <Photo name="golden" />
+            <Photo name="poster" />
           </div>
-          <span className="lp-seminar__badge">Live · 3 hours</span>
+          <span className="lp-seminar__badge">Live seminar · 3 hours</span>
         </div>
         <div className="lp-seminar__main">
           <h3 className="lp-mini lp-mini--first" data-reveal>

@@ -70,3 +70,14 @@ Older list: Real headline/positioning approval, service list (names, categories,
   WhatsApp as big rows, logo, newsletter, links).
 - Removed: industries strip, "How it starts" section, the offers band with two cards and three boxes,
   separate CTA, footer mini card / social icons / pages dropdown, hairline tags before every title.
+
+## v11: a different picture for every place (2026-12-06)
+- Feedback: the pictures after the hero all looked the same (the bottle every time).
+- The scene now takes 8 pictures, each with its own subject (see SHOTS in HeroBackdrop.tsx):
+  web (browser page), brand (label macro), mail (phone showing a newsletter: the phone's screen is
+  swapped to newsletterTexture() for that one frame), social (phone at sunset), content (bottle
+  reflected in the pool), ads (billboard at sunset), poster ("Made to be noticed", used by the
+  seminar), horizon (pool and glowing screens at sunset, no bottle, used by Approach).
+- Services: a sticky 4:5 picture beside the list switches to the matching service, both on hover
+  and as each row passes the middle of the screen, with a caption "name  n / 6". On phones each row
+  gets a small thumbnail instead.

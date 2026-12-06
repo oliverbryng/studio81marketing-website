@@ -6,7 +6,7 @@ import { useSyncExternalStore } from 'react';
  * image on the page comes from one consistent set. Until they exist, the cards show a CSS light study.
  */
 
-export type ShotName = 'reflection' | 'screens' | 'meadow' | 'golden' | 'wide';
+export type ShotName = 'web' | 'brand' | 'mail' | 'social' | 'content' | 'ads' | 'horizon' | 'poster';
 
 let shots: Partial<Record<ShotName, string>> = {};
 const subs = new Set<() => void>();

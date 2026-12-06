@@ -352,30 +352,69 @@ html.is-landing body {
 /* ---------------- services ---------------- */
 
 .lp-services__title { max-width: 17ch; font-size: clamp(2.3rem, 4.8vw, 4.6rem); }
-.lp-services__list { list-style: none; margin: clamp(48px, 6vw, 104px) 0 0; padding: 0; border-top: 1px solid var(--lp-line); }
+.lp-services__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: start;
+  margin-top: clamp(48px, 6vw, 104px);
+}
+.lp-services__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--lp-line); }
 .lp-service {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 28px;
-  align-items: baseline;
-  padding: clamp(20px, 2.3vw, 30px) 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: clamp(22px, 2.6vw, 34px) 0;
   border-bottom: 1px solid var(--lp-line);
+  cursor: default;
 }
 .lp-service h3 {
   margin: 0;
-  font-size: clamp(1.45rem, 2.5vw, 2.35rem);
+  font-size: clamp(1.45rem, 2.3vw, 2.2rem);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.042em;
-  transition: color 0.45s, transform 0.7s var(--ease);
+  color: rgba(24, 21, 18, 0.3);
+  transition: color 0.5s, transform 0.8s var(--ease);
 }
-.lp-service p { margin: 0; max-width: 38ch; color: var(--lp-soft); font-size: 0.975rem; transition: color 0.45s; }
-@media (hover: hover) {
-  .lp-services__list:hover .lp-service h3 { color: rgba(24, 21, 18, 0.28); }
-  .lp-services__list .lp-service:hover h3 { color: var(--lp-ink); transform: translateX(12px); }
-  .lp-services__list .lp-service:hover p { color: var(--lp-ink); }
+.lp-service p {
+  margin: 8px 0 0;
+  max-width: 36ch;
+  font-size: 0.975rem;
+  color: var(--lp-soft);
+  opacity: 0.55;
+  transition: opacity 0.5s;
 }
-.lp-services__for { margin: 28px 0 0; max-width: 70ch; font-size: 0.9375rem; line-height: 1.6; }
+.lp-service.is-active h3 { color: var(--lp-ink); transform: translateX(10px); }
+.lp-service.is-active p { opacity: 1; transform: translateX(10px); }
+.lp-service p { transition: opacity 0.5s, transform 0.8s var(--ease); }
+.lp-service__thumb { display: none; position: relative; width: 76px; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: #d8c2a0; }
+
+.lp-services__media { position: sticky; top: 112px; margin: 0; }
+.lp-services__frame { position: relative; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; background: #d8c2a0; }
+.lp-services__pic {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.9s var(--ease), opacity 0s 0.9s;
+}
+.lp-services__pic.is-on { opacity: 1; clip-path: inset(0 0 0 0); z-index: 1; transition: clip-path 0.9s var(--ease), opacity 0s; }
+.lp-services__pic .lp-photo img { transform: scale(1.08); transition: opacity 1.2s ease, transform 1.6s var(--ease); }
+.lp-services__pic.is-on .lp-photo.has-img img { transform: none; }
+.lp-services__media figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  font-size: 0.8125rem;
+  color: var(--lp-soft);
+  font-variant-numeric: tabular-nums;
+}
+.lp-services__media figcaption span:first-child { color: var(--lp-ink); font-weight: 500; }
+
+.lp-services__for { margin: 32px 0 0; max-width: 70ch; font-size: 0.9375rem; line-height: 1.6; }
 .lp-services__for span { color: var(--lp-soft); margin-right: 6px; }
 
 /* ---------------- approach ---------------- */
@@ -626,6 +665,11 @@ html.is-landing body {
   .lp-approach__inner { grid-template-columns: 1fr; }
   .lp-label { position: static; margin-bottom: 22px; justify-self: start; min-width: 120px; }
   .lp-approach__values { grid-column: 1; }
+  .lp-services__grid { grid-template-columns: 1fr; }
+  .lp-services__media { display: none; }
+  .lp-service__thumb { display: block; }
+  .lp-service h3 { color: var(--lp-ink); transform: none !important; }
+  .lp-service p { opacity: 1; transform: none !important; }
   .lp-seminar__body { grid-template-columns: 1fr; }
   .lp-seminar__photo { position: relative; top: 0; aspect-ratio: 4 / 3; margin-bottom: 36px; }
 }
@@ -639,7 +683,6 @@ html.is-landing body {
   .lp-story { bottom: 30px; }
   .lp-hero.is-still .lp-story { display: none; }
 
-  .lp-service { grid-template-columns: 1fr; gap: 6px; }
   .lp-approach__frame { min-height: 86svh; }
   .lp-approach__values { flex-wrap: wrap; justify-content: flex-start; gap: 8px 20px; }
   .lp-end__ways a { grid-template-columns: minmax(0, 1fr) 22px; gap: 4px 12px; }

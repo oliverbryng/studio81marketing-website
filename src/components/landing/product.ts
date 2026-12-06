@@ -7,6 +7,7 @@ import {
   browserTexture,
   labelMaskTexture,
   phoneTexture,
+  newsletterTexture,
   posterTexture,
   radialTexture,
 } from './screens';
@@ -253,6 +254,8 @@ export type Screens = {
   group: THREE.Group;
   ads: Screen[];
   web: Screen[];
+  /** the phone face and its two pictures, so a shot can show the newsletter instead of the post */
+  phone: { face: THREE.MeshStandardMaterial; post: THREE.Texture; mail: THREE.Texture };
   field: { meshes: THREE.InstancedMesh[]; items: { mesh: number; index: number; pos: THREE.Vector3; rotY: number; w: number; h: number; delay: number }[]; face: THREE.MeshStandardMaterial[] };
   dispose: () => void;
 };
@@ -271,6 +274,7 @@ export function buildScreens(fieldCount: number): Screens {
     board: billboardTexture(),
     web: browserTexture(),
     phone: phoneTexture(),
+    mail: newsletterTexture(),
   };
   const frameMat = new THREE.MeshStandardMaterial({ color: '#211d1a', metalness: 0.55, roughness: 0.32 });
   const legMat = new THREE.MeshStandardMaterial({ color: '#2a2521', metalness: 0.5, roughness: 0.4 });
@@ -304,6 +308,7 @@ export function buildScreens(fieldCount: number): Screens {
     s.g.rotation.x = -0.06;
     web.push(add(s, 1.95, 0.75, 0.34, 1.52, -0.42));
   }
+  const phone = { face: web[1].face, post: tex.phone, mail: tex.mail };
   for (const s of [...ads, ...web]) s.obj.position.set(s.base.x, -s.height - 0.5, s.base.z);
 
   // the field: many more screens across the meadow for "growth"
@@ -352,6 +357,7 @@ export function buildScreens(fieldCount: number): Screens {
     group,
     ads,
     web,
+    phone,
     field: { meshes, items, face: faceMats },
     dispose: () => {
       Object.values(tex).forEach((t) => t.dispose());
