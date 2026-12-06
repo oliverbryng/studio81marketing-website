@@ -142,13 +142,32 @@ export const industries = [
   'Tech & Digital Innovation',
 ];
 
-/** From studio81marketing.com/adsformula. Price and next date must be re-confirmed before launch. */
+/** From studio81marketing.com/adsformula. Prices removed on request; next date must be confirmed before launch. */
 export const adsFormula = {
   name: 'The Profitable Ads Formula',
-  lead: 'A high-impact 3-hour live seminar for business owners and marketers who want real clarity on how Facebook & Instagram ads actually work.',
-  price: '250€',
-  priceNote: 'One-time investment',
-  includes: ['3-hour live seminar', 'Workbook & pre-launch checklist', 'Lifetime replay access', 'Live Q&A to fine-tune your strategy', 'Copy prompts & avatar questions'],
+  lead: 'A 3-hour live seminar for business owners who want real clarity on how Facebook & Instagram (Meta) ads work — with more consistency and less wasted budget.',
+  benefits: ['Learn the strategy behind profitable ads', 'Build campaigns that attract better leads', 'Understand what actually drives conversions'],
+  forWho: [
+    'Business owners who want consistent leads',
+    'Freelancers & agency owners tired of guessing',
+    'Entrepreneurs looking for quality buyers',
+    'Anyone who wants to finally understand how profitable ads really work',
+  ],
+  learn: [
+    'How to structure campaigns from the ground up',
+    'How to define and reach your ideal audience',
+    'How to write ad messages that stop the scroll',
+    'How to spend with data and optimise without wasting money',
+  ],
+  includes: [
+    '3-hour live seminar',
+    'Workbook & pre-launch checklist',
+    'Lifetime replay access',
+    'Live Q&A to fine-tune your strategy',
+    'Copy prompts & audience questions',
+  ],
+  before: 'Have your Meta ad account, a payment method and your creatives ready before the seminar. After signing up you get a quick-start guide for setting up your ad account and pixel.',
+  disclaimer: 'Results vary by industry, budget and experience. The seminar is educational and does not guarantee specific outcomes.',
   nextSession: 'Next session to be announced',
   placeholder: true,
 };

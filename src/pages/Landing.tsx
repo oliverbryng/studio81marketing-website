@@ -5,12 +5,13 @@ import { hasWebGL, motionOn, prefersReducedMotion } from '../lib/env';
 import { getLenis, scrollToElement, startSmoothScroll, stopSmoothScroll } from '../lib/scroll';
 import { useReveals } from '../lib/useReveals';
 import { usePageMeta } from '../lib/usePageMeta';
-import { Mark3D } from '../components/three/Mark3D';
+import { useShot, type ShotName } from '../components/landing/shots';
 import type { BackdropSignal } from '../components/landing/HeroBackdrop';
 import { ArrowUpRight, Btn, Logo, MailIcon, mailto, Plus, Spark, Title, WhatsAppIcon } from '../components/landing/bits';
 import '../styles/landing.css';
 
 const HeroBackdrop = lazy(() => import('../components/landing/HeroBackdrop'));
+const Monolith = lazy(() => import('../components/landing/Monolith'));
 
 const LINKS = [
   { id: 'solutions', label: 'Solutions' },
@@ -36,6 +37,27 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   render() {
     return this.state.failed ? null : this.props.children;
   }
+}
+
+/** A picture from the hero scene (see shots.ts); a CSS light study until it has been taken. */
+function Photo({ name, className = '' }: { name: ShotName; className?: string }) {
+  const url = useShot(name);
+  return (
+    <div className={`lp-photo${url ? ' has-img' : ''} ${className}`} aria-hidden="true">
+      <div className="lp-sunlight">
+        <i />
+      </div>
+      {url && <img src={url} alt="" decoding="async" />}
+    </div>
+  );
+}
+
+function Tag({ children }: { children: ReactNode }) {
+  return (
+    <span className="lp-tag" data-reveal>
+      <Spark /> {children}
+    </span>
+  );
 }
 
 /* ---------------- nav ---------------- */
@@ -112,7 +134,7 @@ function Hero() {
         .timeline({ defaults: { ease: 'expo.out' }, delay: 0.2 })
         .from(split.words, { yPercent: 115, duration: 1.3, stagger: 0.05 }, 0)
         .from('.lp-hero__cta', { opacity: 0, y: 16, duration: 1 }, 0.5)
-        .from('.lp-nav', { opacity: 0, y: -16, duration: 1 }, 0.3)
+        .from(document.querySelector('.lp-nav'), { opacity: 0, y: -16, duration: 1 }, 0.3)
         .from('.lp-hero__foot > *', { opacity: 0, y: 24, duration: 1, stagger: 0.08 }, 0.65);
 
       // Scroll: the picture sinks and softens behind the copy.
@@ -298,6 +320,7 @@ function Bento() {
   return (
     <section id="work" className="lp-section lp-bento-wrap">
       <header className="lp-head lp-head--center">
+        <Tag>We drive growth</Tag>
         <Title>
           <em>Work made to impress</em> and convert.
         </Title>
@@ -305,9 +328,7 @@ function Bento() {
       </header>
       <div className="lp-bento">
         <article className="lp-card lp-card--image" data-reveal>
-          <div className="lp-sunlight" aria-hidden="true">
-            <i />
-          </div>
+          <Photo name="pool" />
           <div className="lp-floaters" aria-hidden="true">
             <span className="lp-floater lp-floater--a">
               <Spark /> Brand identity
@@ -337,9 +358,12 @@ function Solutions() {
   return (
     <section id="solutions" className="lp-section lp-solutions">
       <header className="lp-head lp-head--split">
-        <Title>
-          Explore our <em>solutions</em>
-        </Title>
+        <div className="lp-head__lead">
+          <Tag>Solutions</Tag>
+          <Title>
+            Explore our <em>solutions</em>
+          </Title>
+        </div>
         <p data-reveal>
           We don’t just market, we build strategies that deliver. Studio 81 brings clarity, consistency and performance to
           every project. Whether you’re launching or scaling, our work is built to convert.
@@ -365,6 +389,7 @@ function Apart() {
   return (
     <section id="apart" className="lp-section lp-apart">
       <div className="lp-apart__intro">
+        <Tag>Our approach</Tag>
         <Title>
           What sets us <em>apart?</em>
         </Title>
@@ -374,9 +399,7 @@ function Apart() {
       </div>
       <div className="lp-apart__media" data-reveal>
         <div className="lp-card lp-card--photo">
-          <div className="lp-sunlight lp-sunlight--tall" aria-hidden="true">
-            <i />
-          </div>
+          <Photo name="ceiling" />
         </div>
         <div className="lp-card lp-card--logo">
           <Logo />
@@ -407,9 +430,12 @@ const VALUES = [
 function Values() {
   return (
     <section id="values" className="lp-section lp-values">
-      <Title className="lp-values__title">
-        Plan, launch and <em>grow.</em>
-      </Title>
+      <div className="lp-head__lead">
+        <Tag>How we work</Tag>
+        <Title className="lp-values__title">
+          Plan, launch and <em>grow.</em>
+        </Title>
+      </div>
       <div className="lp-values__body">
         <p className="lp-values__lead" data-fill>
           We’re here to create long-term strategies that bring clarity, creativity, consistency and real return on
@@ -428,7 +454,7 @@ function Values() {
   );
 }
 
-/* ---------------- offers (pricing) ---------------- */
+/* ---------------- offers ---------------- */
 
 const CONSULT_INCLUDES = [
   'A conversation about your brand, goals and market',
@@ -442,28 +468,34 @@ function Offers() {
     <section id="ads-formula" className="lp-offers">
       <div className="lp-offers__inner">
         <header className="lp-head lp-head--split lp-head--dark">
-          <Title>
-            <em>Two ways to start,</em> both built around you.
-          </Title>
+          <div className="lp-head__lead">
+            <Tag>Two ways to start</Tag>
+            <Title>
+              <em>Grow with us,</em> or learn to run ads yourself.
+            </Title>
+          </div>
           <p data-reveal>
-            Start with a free consultation for your brand — or learn to run profitable Facebook & Instagram ads yourself
-            in our live seminar.
+            Book a free consultation for your brand — or join our live seminar and finally understand how profitable
+            Facebook & Instagram ads really work.
           </p>
         </header>
         <div className="lp-offers__grid">
           <article className="lp-offer lp-offer--outline" data-reveal>
             <div className="lp-offer__top">
+              <span className="lp-offer__kicker">For your brand</span>
               <h3>Free consultation</h3>
-              <p>Book a call and get a custom quote today.</p>
-              <p className="lp-offer__price">
-                €0 <span>/ no commitment</span>
-              </p>
-              <Btn href={CONSULT} variant="taupe">
-                Book a free consultation
-              </Btn>
+              <p>Tell us where you are and where you want to go. You get a custom quote — no commitment.</p>
+              <div className="lp-offer__actions">
+                <Btn href={CONSULT} variant="taupe">
+                  Book a free consultation
+                </Btn>
+                <Btn href={site.whatsapp.href} variant="ghost" external icon={<WhatsAppIcon />}>
+                  WhatsApp
+                </Btn>
+              </div>
             </div>
             <div className="lp-offer__list">
-              <h4>Includes</h4>
+              <h4>What you get</h4>
               <ul>
                 {CONSULT_INCLUDES.map((x) => (
                   <li key={x}>
@@ -476,14 +508,19 @@ function Offers() {
 
           <article className="lp-offer lp-offer--taupe" data-reveal>
             <div className="lp-offer__top">
+              <span className="lp-offer__kicker">Live seminar · 3 hours</span>
               <h3>{adsFormula.name}</h3>
               <p>{adsFormula.lead}</p>
-              <p className="lp-offer__price">
-                {adsFormula.price} <span>/ one-time</span>
-              </p>
-              <Btn href={mailto(adsFormula.name)} variant="light">
-                Reserve your seat
-              </Btn>
+              <ul className="lp-offer__benefits">
+                {adsFormula.benefits.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+              <div className="lp-offer__actions">
+                <Btn href={mailto(`${adsFormula.name} — sign up`)} variant="light">
+                  Secure my spot
+                </Btn>
+              </div>
               <p className="lp-offer__note" data-placeholder>
                 {adsFormula.nextSession}
               </p>
@@ -500,7 +537,33 @@ function Offers() {
             </div>
           </article>
         </div>
-        <p className="lp-offers__small">Results vary based on individual effort, budget, market conditions and implementation.</p>
+
+        <div className="lp-formula">
+          <div className="lp-formula__col" data-reveal>
+            <h4>Who it’s for</h4>
+            <ul>
+              {adsFormula.forWho.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="lp-formula__col" data-reveal>
+            <h4>What you’ll learn</h4>
+            <ul>
+              {adsFormula.learn.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="lp-formula__col" data-reveal>
+            <h4>Before you join</h4>
+            <p>{adsFormula.before}</p>
+            <p className="lp-formula__quote">
+              <em>“This isn’t just another ad seminar. It’s the start of your next level in marketing.”</em>
+            </p>
+          </div>
+        </div>
+        <p className="lp-offers__small">{adsFormula.disclaimer}</p>
       </div>
     </section>
   );
@@ -531,15 +594,63 @@ const FAQ = [
   },
   {
     q: 'Who is the seminar for?',
-    a: 'Business owners who want a consistent flow of leads, freelancers and agency owners, entrepreneurs who are tired of wasting budget — and anyone who wants to understand paid ads.',
+    a: 'Business owners who want consistent leads, freelancers and agency owners tired of guessing, entrepreneurs looking for quality buyers — and anyone who wants to finally understand how profitable ads really work.',
+  },
+  {
+    q: 'What do I get when I sign up for the seminar?',
+    a: 'A confirmation e-mail with a quick-start guide for setting up your ad account and pixel, a workbook for three ad types (reel, still image and carousel), copy prompts and audience questions — plus lifetime access to the replay and a live Q&A.',
+  },
+  {
+    q: 'What do I need before the seminar?',
+    a: 'Your Meta ad account, a payment method and your creatives, ready to go.',
   },
 ];
+
+function FaqObject() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = prefersReducedMotion();
+  const [webgl] = useState(hasWebGL);
+  const [active, setActive] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let on = false;
+    const update = () => setActive(on && document.visibilityState === 'visible');
+    const io = new IntersectionObserver(
+      ([e]) => {
+        on = e.isIntersecting;
+        update();
+      },
+      { rootMargin: '120px' },
+    );
+    io.observe(el);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, []);
+  return (
+    <div ref={ref} className={`lp-faq__object${ready ? ' is-ready' : ''}`} data-reveal aria-hidden="true">
+      {webgl && (
+        <Boundary>
+          <Suspense fallback={null}>
+            <Monolith active={active} reduced={reduced} onReady={() => setReady(true)} />
+          </Suspense>
+        </Boundary>
+      )}
+      <span className="lp-faq__caption">Studio 81 — built to last</span>
+    </div>
+  );
+}
 
 function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="lp-section lp-faq">
       <div className="lp-faq__main">
+        <Tag>FAQ</Tag>
         <Title>
           <em>Frequently</em> asked questions
         </Title>
@@ -557,9 +668,7 @@ function Faq() {
           ))}
         </ul>
       </div>
-      <div className="lp-faq__object" data-reveal>
-        <Mark3D text="81" className="lp-faq__glass" />
-      </div>
+      <FaqObject />
     </section>
   );
 }
@@ -580,8 +689,37 @@ function Cta() {
         <Btn href={site.whatsapp.href} variant="outline" external icon={<WhatsAppIcon />}>
           WhatsApp
         </Btn>
+        <Btn href={site.email.href} variant="outline" icon={<MailIcon />}>
+          E-mail
+        </Btn>
       </div>
     </section>
+  );
+}
+
+function Newsletter() {
+  const [email, setEmail] = useState('');
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const body = `Please subscribe me to Studio 81's marketing news and offers.\n\nE-mail: ${email}`;
+    window.location.href = `${mailto('Subscribe me to the newsletter')}&body=${encodeURIComponent(body)}`;
+  };
+  return (
+    <form className="lp-news" onSubmit={submit}>
+      <label htmlFor="lp-news-email">Subscribe to receive marketing news and offers</label>
+      <div className="lp-news__row">
+        <input
+          id="lp-news-email"
+          type="email"
+          required
+          placeholder="Your e-mail"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <button type="submit">Subscribe</button>
+      </div>
+    </form>
   );
 }
 
@@ -598,9 +736,7 @@ function Footer() {
         <div className="lp-footer__side">
           <a className="lp-footer__mini" href={CONSULT}>
             <span className="lp-footer__thumb" aria-hidden="true">
-              <span className="lp-sunlight">
-                <i />
-              </span>
+              <Photo name="grass" />
             </span>
             <span>
               <strong>Free consultation</strong>
@@ -614,6 +750,7 @@ function Footer() {
             {site.email.label}
           </Btn>
         </div>
+        <Newsletter />
         <div className="lp-footer__row">
           <div className="lp-footer__social">
             <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">

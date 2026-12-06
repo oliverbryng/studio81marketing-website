@@ -81,7 +81,7 @@ export function Btn({
 }: {
   href: string;
   children: ReactNode;
-  variant?: 'dark' | 'light' | 'glass' | 'taupe' | 'outline';
+  variant?: 'dark' | 'light' | 'glass' | 'taupe' | 'outline' | 'ghost';
   icon?: ReactNode;
   external?: boolean;
 }) {

@@ -29,6 +29,10 @@ Preview: `npm run dev` → http://localhost:5181 · Build: `npm run build` · Se
 - [x] Real content from studio81marketing.com in `site.ts`: description, email ida@studio81marketing.com, WhatsApp +971 50 893 0216, six services with their own intros, five industries, Ads Formula (price + includes; next date still a placeholder)
 - [x] Old pages stay reachable but unlinked: `/v6` (previous home), /services, /work, /studio, /contact. The first-visit loader is no longer used
 - [x] Deep links work: `/#solutions`, `/#industries`, `/#ads-formula`, `/#faq`, `/#contact`
+- [x] **v8**: hero rebuilt for realism (`HeroBackdrop.tsx` + shared `nature.ts`): colonnade with rounded pillars, bases, capitals, beams and roof; polished terrace that catches the sky; reflecting pool (planar `Reflector` + ripple/fresnel/sun-glint shader); ~64k wind-blown grass blades + wildflowers (world-space gusts, translucent tips), back meadow and hazy hills; soft VSM sun shadows baked once; sky IBL; own post pass (depth-of-field from the depth buffer, bloom, warm grade, vignette, grain). Two quality tiers + automatic step-down if frames are slow
+- [x] v8: the hero scene takes three "photos" of itself after load (`shots.ts`: pool, grass, ceiling) used in the bento card, the approach photo card and the footer thumbnail
+- [x] v8: FAQ object is now `Monolith.tsx` — a floating concrete block with a meadow tuft and a polished bronze "81", soft shadow, pointer lean (replaces the dark glass 81)
+- [x] v8: all prices removed (user request). Ads Formula section now has everything from the old site: who it's for, what you'll learn, what's included, before you join, disclaimer. Newsletter signup (opens an e-mail, no backend), section tags, E-mail button in the CTA
 
 ## Known issues
 - Console shows `THREE.Clock: This module has been deprecated` — a warning from inside React Three Fiber 9.8, not our code. No errors.
@@ -42,7 +46,7 @@ Preview: `npm run dev` → http://localhost:5181 · Build: `npm run build` · Se
 - Do not deploy or publish without the user's permission.
 
 ## Content still needed from Studio81
-v7: next Ads Formula date, approval of the bento/chat/offer copy written from their site, social links, real photos (hero can take one), testimonials only if real.
+v7/v8: next Ads Formula date, newsletter tool (currently mailto), approval of the bento/chat/offer copy written from their site, social links, real photos (hero can take one), testimonials only if real.
 Older list: Real headline/positioning approval, service list (names, categories, intro, problem, included, receive, deliverables), cases (client, images, need, what was done, verified results with source + period), team (names, roles, portraits), email, phone, location, hours, social links, studio photography, SVG or dark logo.
 
 ## QA switches
