@@ -59,3 +59,14 @@ Older list: Real headline/positioning approval, service list (names, categories,
 ## QA switches
 - `?review` — show placeholder markings in production.
 - `?reduced` — simulate prefers-reduced-motion.
+
+## v10: calmer page after the hero (2026-12-06)
+- Feedback: the 3D start is good, everything after it was too full and looked AI-made.
+- Page after the hero is now five blocks on warm paper (#f6f2eb), ink and one gold, on one editorial grid
+  (small label on a ruled line in a left column, content on the right):
+  Services (six names + one line each, industries as one line) → Approach (full-bleed scene picture,
+  one sentence, four values as words) → Seminar (Ads Formula: title, picture, what you learn, what is
+  included, one button) → FAQ (5 questions) → dark Contact/footer (route in 3 steps, e-mail and
+  WhatsApp as big rows, logo, newsletter, links).
+- Removed: industries strip, "How it starts" section, the offers band with two cards and three boxes,
+  separate CTA, footer mini card / social icons / pages dropdown, hairline tags before every title.
