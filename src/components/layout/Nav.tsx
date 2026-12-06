@@ -9,7 +9,7 @@ function NavItem({ to, label, index }: { to: string; label: string; index: strin
   return (
     <li>
       <TLink to={to} className={`nav__link${active ? ' is-active' : ''}`} aria-current={active ? 'page' : undefined}>
-        <span className="nav__idx label">{index}</span>
+        <span className="nav__idx label" aria-hidden="true">{index}</span>
         <Roll>{label}</Roll>
       </TLink>
     </li>

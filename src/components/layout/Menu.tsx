@@ -18,7 +18,7 @@ function MenuItem({ to, label, index, onClose }: { to: string; label: string; in
         aria-current={active ? 'page' : undefined}
         onClick={onClose}
       >
-        <span className="menu__idx label">{index}</span>
+        <span className="menu__idx label" aria-hidden="true">{index}</span>
         <span className="menu__word">{label}</span>
       </TLink>
     </li>

@@ -16,8 +16,8 @@ Preview: `npm run dev` → http://localhost:5181 · Build: `npm run build` · Se
 - [x] Home: hero, marquee (velocity skew), statement word-fill, services accordion (+/−, hover fill, floating preview), pinned horizontal work rail, approach, contact CTA
 - [x] Pages: Services (sticky index + detail blocks), Work (filters + asymmetric grid), Case study template `/work/:slug` (+ next case), Studio, Contact (validated form → mailto), 404
 - [x] QA pass 1: all routes render; transitions; menu; accordion; form validation; no horizontal overflow at 375px on any page; reduced motion (`?reduced`); production build; three.js lazy-loaded
-- [ ] QA pass 2: tablet 768/1024 visual check, keyboard walk-through
-- [ ] Polish + final report
+- [x] QA pass 2: tablet 768 + 1024 layouts, keyboard (skip link, visible focus, menu trap), hover states (row fill, cursor label, preview card)
+- [x] Polish + report (v3 delivered for review; next: real client content)
 
 ## Known issues
 - Console shows `THREE.Clock: This module has been deprecated` — a warning from inside React Three Fiber 9.8, not our code. No errors.
