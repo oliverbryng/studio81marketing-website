@@ -83,6 +83,18 @@ export const approach = [
   { n: '04', title: 'Measure', text: 'We report honestly on what worked and what did not, then sharpen the next round.' },
 ];
 
+/**
+ * DRAFT — the home page's 3D story. Based on what Studio81 told us it does: designs, ads and
+ * websites for products, and helping people market their products and grow. Wording needs approval.
+ */
+export const story = [
+  { label: 'Your product', title: 'It starts with something', accent: 'worth showing.', text: 'You bring the product. We make sure people see it, want it and remember it.' },
+  { label: 'Design', title: 'Designed to be', accent: 'picked up.', text: 'Identity, packaging and visuals that make it look like the obvious choice.' },
+  { label: 'Advertising', title: 'Ads people', accent: 'stop for.', text: 'Campaigns for social, print and outdoor — made to be noticed for the right reasons.' },
+  { label: 'Websites', title: 'A home that', accent: 'sells.', text: 'Websites and product pages that turn attention into customers.' },
+  { label: 'Growth', title: 'Then —', accent: 'bigger.', text: 'More people who know it, want it and come back for it.' },
+];
+
 /** DRAFT — principles. Replace or approve. */
 export const principles = [
   { title: 'Clarity first', text: 'If it cannot be said simply, it is not ready yet.' },
@@ -90,25 +102,40 @@ export const principles = [
   { title: 'Honest numbers', text: 'We only publish results that are verified.' },
 ];
 
-const servicePlaceholder = (n: number, word: string): Service => ({
-  slug: `service-${word}`,
+const service = (n: number, slug: string, name: string, category: string, intro: string, problem: string, receive: string): Service => ({
+  slug,
   number: String(n).padStart(2, '0'),
-  name: `Service ${word}`,
-  category: 'Category name',
-  intro: 'One or two sentences on what this service is and who it is for. Supplied by Studio81.',
-  problem: 'The problem this service solves for a client, in the client’s own words.',
+  name,
+  category,
+  intro,
+  problem,
   included: ['Included item', 'Included item', 'Included item', 'Included item'],
-  receive: 'What the client walks away with — the outcome, not the activity.',
+  receive,
   deliverables: ['Deliverable', 'Deliverable', 'Deliverable'],
   placeholder: true,
 });
 
-/** PLACEHOLDER — Studio81's real service list is still missing (brand.md: ASK ME). */
+/**
+ * DRAFT — service areas from Studio81's own description (designs, ads, websites, helping products
+ * grow). Names, intros and the included/deliverable lists still need Studio81's approval.
+ */
 export const services: Service[] = [
-  servicePlaceholder(1, 'one'),
-  servicePlaceholder(2, 'two'),
-  servicePlaceholder(3, 'three'),
-  servicePlaceholder(4, 'four'),
+  service(1, 'design', 'Design', 'Brand · Packaging · Visuals',
+    'Identity, packaging and visuals for products that need to look as good as they are.',
+    'The product is good, but it does not look like the obvious choice yet.',
+    'A look people recognise — and a product they want to pick up.'),
+  service(2, 'advertising', 'Advertising', 'Social · Print · Outdoor',
+    'Campaigns and ads for social, print and outdoor, built around one clear idea.',
+    'People scroll and walk past without noticing the product.',
+    'Ads that stop people — and a campaign you can run again.'),
+  service(3, 'websites', 'Websites', 'Sites · Product pages',
+    'Websites and product pages that explain the product and make it easy to buy.',
+    'Attention arrives, but the site does not turn it into customers.',
+    'A site that sells while you sleep.'),
+  service(4, 'growth', 'Marketing & growth', 'Strategy · Content · Launches',
+    'Strategy, content and launches that help a product reach more of the right people.',
+    'The product deserves a bigger audience than it has today.',
+    'A plan, the content to carry it, and a product that keeps growing.'),
 ];
 
 const casePlaceholder = (n: number, word: string, svc: string[]): CaseStudy => ({
@@ -128,10 +155,10 @@ const casePlaceholder = (n: number, word: string, svc: string[]): CaseStudy => (
 
 /** PLACEHOLDER — no real cases supplied yet. Results must be verified before publishing. */
 export const cases: CaseStudy[] = [
-  casePlaceholder(1, 'one', ['service-one', 'service-two']),
-  casePlaceholder(2, 'two', ['service-two', 'service-three']),
-  casePlaceholder(3, 'three', ['service-one', 'service-four']),
-  casePlaceholder(4, 'four', ['service-three']),
+  casePlaceholder(1, 'one', ['design', 'advertising']),
+  casePlaceholder(2, 'two', ['advertising', 'websites']),
+  casePlaceholder(3, 'three', ['design', 'growth']),
+  casePlaceholder(4, 'four', ['websites']),
 ];
 
 /** PLACEHOLDER — team not supplied. */

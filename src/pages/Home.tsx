@@ -3,7 +3,8 @@ import { useReveals } from '../lib/useReveals';
 import { usePageMeta } from '../lib/usePageMeta';
 import { Hero } from '../components/sections/Hero';
 import { WorkRail } from '../components/sections/WorkRail';
-import { Approach, ContactCta, ServicesSection, Statement } from '../components/sections/HomeSections';
+import { ContactCta, ServicesSection, Statement } from '../components/sections/HomeSections';
+import { ProductStory } from '../components/sections/ProductStory';
 import '../styles/home.css';
 
 export function Home() {
@@ -16,7 +17,7 @@ export function Home() {
       <Statement />
       <ServicesSection />
       <WorkRail />
-      <Approach />
+      <ProductStory />
       <ContactCta />
     </div>
   );

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { approach, draft, site } from '../../content/site';
-import { gsap, useGSAP } from '../../lib/gsap';
+import { gsap, ScrollTrigger, useGSAP } from '../../lib/gsap';
 import { motionOn } from '../../lib/env';
 import { TLink } from '../layout/Transition';
 import { Eyebrow, Magnetic, PlaceholderArt, useTilt } from '../ui/Primitives';
@@ -71,29 +71,54 @@ export function ServicesSection() {
 }
 
 /** How we work — DRAFT process, numbered, hairlines draw in. */
+/*
+ * How we work — four verbs, set huge. As you read down the right column, the verb you are
+ * on lights up on the left (sticky on desktop). No numbered boxes, no rules.
+ */
 export function Approach({ index = '04' }: { index?: string }) {
+  const root = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      const el = root.current;
+      if (!el) return;
+      const words = gsap.utils.toArray<HTMLElement>('.approach__word', el);
+      gsap.utils.toArray<HTMLElement>('.approach__item', el).forEach((item, i) => {
+        ScrollTrigger.create({
+          trigger: item,
+          start: 'top center',
+          end: 'bottom center',
+          onToggle: (self) => {
+            words[i]?.classList.toggle('is-on', self.isActive);
+            item.classList.toggle('is-on', self.isActive);
+          },
+        });
+      });
+    },
+    { scope: root },
+  );
   return (
-    <section className="approach section theme-dark" data-theme="dark" aria-labelledby="approach-title">
-      <div className="container">
-        <div className="section-head section-head--split">
-          <div className="section-head__title">
-            <Eyebrow index={index}>How we work</Eyebrow>
-            <h2 id="approach-title" className="h2" data-split="chars" style={{ marginTop: 28 }}>
-              Four steps, <em>no noise.</em>
-            </h2>
-          </div>
+    <section ref={root} className="approach section theme-dark" data-theme="dark" aria-labelledby="approach-title">
+      <div className="container approach__grid">
+        <div className="approach__aside">
+          <Eyebrow index={index}>How we work</Eyebrow>
+          <h2 id="approach-title" className="sr-only">
+            How we work
+          </h2>
+          <p className="approach__words" aria-hidden="true">
+            {approach.map((s) => (
+              <span key={s.n} className="approach__word" data-placeholder>
+                {s.title}.
+              </span>
+            ))}
+          </p>
         </div>
         <ol className="approach__list">
           {approach.map((s) => (
-            <li key={s.n} className="approach__step">
-              <span className="rule" data-line />
-              <span className="approach__n" data-reveal>
-                {s.n}
-              </span>
-              <h3 className="approach__title" data-reveal data-placeholder>
+            <li key={s.n} className="approach__item">
+              <h3 className="approach__title" data-placeholder>
                 {s.title}
               </h3>
-              <p className="approach__text" data-reveal data-placeholder>
+              <p className="approach__text" data-placeholder>
                 {s.text}
               </p>
             </li>

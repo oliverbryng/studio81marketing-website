@@ -38,7 +38,8 @@ Entrances play once. Scrubbed motion (dolly, marquee velocity, word-fill, horizo
 ## 4. How things move
 - Easing: entrances `expo.out`; panels and loader `expo.inOut`; scrubbed tweens `none`; UI CSS `cubic-bezier(0.2, 0, 0, 1)`. Critically damped: no bounce (apple-design).
 - 3D: the brand number "81" as solid optical glass (real transmission/refraction, extruded from Fraunces italic) in a monochrome softbox rig, with soft light bars behind it that the glass bends. It rises into the light (2.6s, `power2.out`), leans toward the pointer, and on scroll swings to centre stage while the light sweeps across the bevels — never edge-on. Inner pages use glass words ("81", "hello.", "404"). Cards tilt at most 6deg toward the pointer and spring back over 600ms.
-- Pinning is allowed in exactly two places: the hero (150%, glass "81" to centre stage) and the work gallery (horizontal). Nowhere else.
+- Pinning is allowed in exactly three places: the hero (150%, glass "81" to centre stage), the work gallery (horizontal) and the home "From product to everywhere" 3D story (one camera move: product → design → advertising → websites → growth, captions crossfade per chapter). Nowhere else.
+- "How we work" (Services, Studio): four verbs set huge and sticky; the one you are reading lights up in italic. No numbered boxes.
 - Hover: rows fill with ink from the bottom (500ms) and invert; buttons are magnetic (max 12px pull, `power3.out` 0.6s back).
 - Cursor: the system cursor. No custom cursor ring.
 - Reduced motion: no loader, pins, splits or magnetism. The glass "81" is drawn once, at rest, and 200ms fades only.
@@ -50,11 +51,11 @@ Entrances play once. Scrubbed motion (dolly, marquee velocity, word-fill, horizo
 
 ## 6. Never
 1. Never bounce or overshoot.
-2. Never pin anything except the hero and the work gallery.
+2. Never pin anything except the hero, the work gallery and the 3D product story.
 3. Never animate layout properties, with one exception: accordion panels use `grid-template-rows 0fr → 1fr` (700ms) because content height is unknown.
 4. Never block reading: the loader is 1.5s or less, once per session, and the hero headline is readable by 2.2s.
 5. Never add colour, even in 3D lighting.
-6. Never reintroduce "AI template" tells: wireframe tunnels, rings around the cursor, circular CTA badges, outlined display text, scrolling word marquees/tickers.
+6. Never reintroduce "AI template" tells: wireframe tunnels, rings around the cursor, circular CTA badges, outlined display text, scrolling word marquees/tickers, numbered "N steps" card grids.
 
 ## 7. One example done right (hero, first visit)
 0.0s ink and grain; the counter starts at 00. 1.1s it reads 81. 1.15s the loader lifts.

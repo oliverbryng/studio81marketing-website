@@ -304,22 +304,25 @@ html.review .hero__top-mid { display: inline; }
 }
 
 /* ======================= APPROACH ======================= */
-.approach__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 4vw, 56px) var(--gap); }
-.approach__step { display: grid; gap: 18px; align-content: start; }
-.approach__n {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(4.5rem, 8vw, 8.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: var(--muted);
-  margin-top: 18px;
+.approach__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.approach__aside { grid-column: 1 / span 6; align-self: start; position: sticky; top: calc(var(--nav-h) + 40px); display: grid; gap: clamp(28px, 4vw, 48px); }
+.approach__words { display: grid; font-family: var(--font-display); font-weight: 320; font-size: clamp(3.6rem, 8.6vw, 9rem); line-height: 0.9; letter-spacing: -0.045em; }
+.approach__word { color: rgba(244, 243, 240, 0.13); transition: color 600ms var(--ease-out), translate 800ms var(--ease-out); }
+.approach__word.is-on { color: var(--fg); font-style: italic; font-weight: 280; translate: 0.08em 0; }
+.approach__list { grid-column: 8 / span 5; display: grid; padding-block: 18vh 22vh; }
+.approach__item { min-height: 46vh; display: grid; align-content: center; gap: 16px; opacity: 0.35; transition: opacity 600ms var(--ease-out); }
+.approach__item.is-on { opacity: 1; }
+.approach__title { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+.approach__text { font-family: var(--font-display); font-weight: 320; font-size: clamp(1.5rem, 2.2vw, 2.15rem); line-height: 1.22; letter-spacing: -0.02em; max-width: 24ch; }
+@media (max-width: 959px) {
+  .approach__aside { grid-column: 1 / -1; position: static; }
+  .approach__words { display: none; }
+  .approach__list { grid-column: 1 / -1; padding-block: 24px 0; gap: 48px; }
+  .approach__item { min-height: 0; opacity: 1; }
+  .approach__title { font-family: var(--font-display); font-size: clamp(2.6rem, 11vw, 4rem); letter-spacing: -0.04em; text-transform: none; color: var(--fg); font-style: italic; font-weight: 300; }
 }
-.approach__title { font-family: var(--font-display); font-size: clamp(1.6rem, 2.2vw, 2.2rem); font-weight: 350; letter-spacing: -0.02em; line-height: 1.1; }
-.approach__text { color: var(--muted); max-width: 32ch; }
-@media (max-width: 959px) { .approach__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 559px) { .approach__list { grid-template-columns: 1fr; } }
+html:not(.js-motion) .approach__word { color: var(--fg); }
+html:not(.js-motion) .approach__item { opacity: 1; }
 
 /* ======================= CTA ======================= */
 .cta { overflow: hidden; }
@@ -349,3 +352,92 @@ html.review .hero__top-mid { display: inline; }
 @media (max-width: 959px) {
   .cta__row .lead, .cta__button, .cta__direct { grid-column: 1 / -1; justify-self: start; justify-items: start; }
 }
+
+/* ======================= PRODUCT STORY (3D) ======================= */
+.story { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: var(--ink); }
+.story__scene { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease-out); }
+.story__scene.is-ready { opacity: 1; }
+.story__scene canvas { display: block; }
+.story__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.4) 26%, transparent 46%),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.75) 0%, transparent 22%);
+}
+.story__ui {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding-top: calc(var(--nav-h) + 18px);
+  padding-bottom: clamp(28px, 4vw, 56px);
+  pointer-events: none;
+}
+.story__ui button { pointer-events: auto; }
+.story__head { display: grid; gap: 18px; justify-items: start; }
+.story__title {
+  font-family: var(--font-display);
+  font-weight: 320;
+  font-size: clamp(1.9rem, 3.2vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.story__title em { font-weight: 280; color: var(--mist); }
+
+.story__captions { position: relative; align-self: end; display: grid; max-width: 40rem; }
+.story__caption {
+  grid-area: 1 / 1;
+  align-self: end;
+  display: grid;
+  gap: 14px;
+  opacity: 0;
+  translate: 0 22px;
+  filter: blur(6px);
+  transition: opacity 700ms var(--ease-out), translate 900ms var(--ease-out), filter 700ms var(--ease-out);
+}
+.story__caption.is-on { opacity: 1; translate: 0 0; filter: blur(0); }
+.story__label { color: var(--stone); }
+.story__line {
+  font-family: var(--font-display);
+  font-weight: 320;
+  font-size: clamp(2.6rem, 5.6vw, 5.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.story__line em { font-weight: 280; }
+.story__text { color: var(--mist); max-width: 34ch; font-size: clamp(1rem, 1.2vw, 1.15rem); line-height: 1.5; }
+
+.story__nav {
+  position: absolute;
+  right: var(--gutter);
+  top: calc(var(--nav-h) + 18px);
+  display: flex;
+  gap: clamp(14px, 1.6vw, 26px);
+}
+.story__chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone);
+  padding: 6px 0;
+  transition: color 400ms var(--ease-ui), translate 600ms var(--ease-out);
+}
+.story__chip:hover { color: var(--mist); }
+.story__chip.is-on { color: var(--paper); }
+.story__chip:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+
+@media (max-width: 959px) {
+  .story__nav { display: none; }
+}
+
+/* reduced motion / no WebGL: a still picture, then the chapters as a plain list */
+.story.is-static { height: auto; min-height: 0; }
+.story.is-static .story__scene { position: relative; height: 70svh; opacity: 1; }
+.story.is-static .story__ui { height: auto; padding-top: clamp(40px, 6vw, 80px); grid-template-rows: auto auto; gap: 48px; }
+.story.is-static .story__captions { gap: 56px; max-width: none; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.story.is-static .story__caption { grid-area: auto; opacity: 1; translate: none; filter: none; }
+.story.is-static .story__line { font-size: clamp(2rem, 3.4vw, 3rem); }
