@@ -38,10 +38,11 @@ export type CaseStudy = {
 export const site = {
   name: 'Studio81 Marketing',
   shortName: 'Studio81',
-  /** DRAFT — the client's one-line description is still missing (brand.md: ASK ME). */
-  description: 'Studio81 Marketing is a marketing studio for brands that want to be noticed for the right reasons.',
-  email: { label: 'hello@studio81.example', href: 'mailto:hello@example.com', placeholder: true },
-  phone: { label: '+00 000 000 000', href: 'tel:+000000000000', placeholder: true },
+  /** From studio81marketing.com */
+  description: 'Studio 81 Marketing builds brands that convert — branding, websites and SEO, content, social media, newsletters and paid advertising.',
+  email: { label: 'ida@studio81marketing.com', href: 'mailto:ida@studio81marketing.com', placeholder: false },
+  phone: { label: '+971 50 893 0216', href: 'tel:+971508930216', placeholder: false },
+  whatsapp: { label: 'WhatsApp', href: 'https://wa.me/971508930216', placeholder: false },
   location: { label: 'City, Country', placeholder: true },
   hours: { label: 'Mon–Fri, office hours', placeholder: true },
   socials: [
@@ -102,41 +103,55 @@ export const principles = [
   { title: 'Honest numbers', text: 'We only publish results that are verified.' },
 ];
 
-const service = (n: number, slug: string, name: string, category: string, intro: string, problem: string, receive: string): Service => ({
+const service = (n: number, slug: string, name: string, category: string, intro: string): Service => ({
   slug,
   number: String(n).padStart(2, '0'),
   name,
   category,
   intro,
-  problem,
+  problem: 'The problem this service solves for a client, in the client’s own words.',
   included: ['Included item', 'Included item', 'Included item', 'Included item'],
-  receive,
+  receive: 'What the client walks away with — the outcome, not the activity.',
   deliverables: ['Deliverable', 'Deliverable', 'Deliverable'],
+  // name + intro are Studio81's own (studio81marketing.com); problem / included / deliverables still missing
   placeholder: true,
 });
 
-/**
- * DRAFT — service areas from Studio81's own description (designs, ads, websites, helping products
- * grow). Names, intros and the included/deliverable lists still need Studio81's approval.
- */
+/** Studio81's six solutions, as written on studio81marketing.com. */
 export const services: Service[] = [
-  service(1, 'design', 'Design', 'Brand · Packaging · Visuals',
-    'Identity, packaging and visuals for products that need to look as good as they are.',
-    'The product is good, but it does not look like the obvious choice yet.',
-    'A look people recognise — and a product they want to pick up.'),
-  service(2, 'advertising', 'Advertising', 'Social · Print · Outdoor',
-    'Campaigns and ads for social, print and outdoor, built around one clear idea.',
-    'People scroll and walk past without noticing the product.',
-    'Ads that stop people — and a campaign you can run again.'),
-  service(3, 'websites', 'Websites', 'Sites · Product pages',
-    'Websites and product pages that explain the product and make it easy to buy.',
-    'Attention arrives, but the site does not turn it into customers.',
-    'A site that sells while you sleep.'),
-  service(4, 'growth', 'Marketing & growth', 'Strategy · Content · Launches',
-    'Strategy, content and launches that help a product reach more of the right people.',
-    'The product deserves a bigger audience than it has today.',
-    'A plan, the content to carry it, and a product that keeps growing.'),
+  service(1, 'web-design-seo', 'Web Design & SEO', 'Websites · Search',
+    'We build responsive websites optimized for search engines to help your business get found online and turn visitors into customers.'),
+  service(2, 'branding', 'Branding & Graphic Design', 'Identity · Design',
+    'We create visual identities that communicate your brand clearly and make you stand out, helping you build recognition and trust.'),
+  service(3, 'newsletters', 'Newsletters & Lead Generation', 'E-mail · Leads',
+    'We help you capture leads and convert them through targeted email campaigns that keep your audience informed and engaged.'),
+  service(4, 'social-media', 'Social Media Management', 'Strategy · Community',
+    'We manage your social platforms with a clear strategy to grow your audience, increase engagement, and drive consistent results.'),
+  service(5, 'content', 'Content Creation', 'Photo · Video',
+    'We produce professional photo and video content that represents your brand and attracts the right attention across all channels.'),
+  service(6, 'advertising', 'Advertising', 'Paid · Performance',
+    'We run paid ad campaigns that reach your ideal customers and deliver measurable ROI, whether you want leads, sales, or awareness.'),
 ];
+
+/** From studio81marketing.com */
+export const industries = [
+  'Lifestyle & Hospitality',
+  'Beauty, Fashion & Wellness',
+  'Real Estate & Interior Design',
+  'Corporate & Professional Services',
+  'Tech & Digital Innovation',
+];
+
+/** From studio81marketing.com/adsformula. Price and next date must be re-confirmed before launch. */
+export const adsFormula = {
+  name: 'The Profitable Ads Formula',
+  lead: 'A high-impact 3-hour live seminar for business owners and marketers who want real clarity on how Facebook & Instagram ads actually work.',
+  price: '250€',
+  priceNote: 'One-time investment',
+  includes: ['3-hour live seminar', 'Workbook & pre-launch checklist', 'Lifetime replay access', 'Live Q&A to fine-tune your strategy', 'Copy prompts & avatar questions'],
+  nextSession: 'Next session to be announced',
+  placeholder: true,
+};
 
 const casePlaceholder = (n: number, word: string, svc: string[]): CaseStudy => ({
   slug: `case-${word}`,
@@ -155,10 +170,10 @@ const casePlaceholder = (n: number, word: string, svc: string[]): CaseStudy => (
 
 /** PLACEHOLDER — no real cases supplied yet. Results must be verified before publishing. */
 export const cases: CaseStudy[] = [
-  casePlaceholder(1, 'one', ['design', 'advertising']),
-  casePlaceholder(2, 'two', ['advertising', 'websites']),
-  casePlaceholder(3, 'three', ['design', 'growth']),
-  casePlaceholder(4, 'four', ['websites']),
+  casePlaceholder(1, 'one', ['branding', 'advertising']),
+  casePlaceholder(2, 'two', ['advertising', 'web-design-seo']),
+  casePlaceholder(3, 'three', ['branding', 'social-media']),
+  casePlaceholder(4, 'four', ['content']),
 ];
 
 /** PLACEHOLDER — team not supplied. */

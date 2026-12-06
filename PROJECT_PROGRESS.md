@@ -24,6 +24,10 @@ Preview: `npm run dev` → http://localhost:5181 · Build: `npm run build` · Se
 - [x] QA pass 1: all routes render; transitions; menu; accordion; form validation; no horizontal overflow at 375px on any page; reduced motion (`?reduced`); production build; three.js lazy-loaded
 - [x] QA pass 2: tablet 768 + 1024 layouts, keyboard (skip link, visible focus, menu trap), hover states (row fill, preview card)
 - [x] Polish + report (v3 delivered for review; next: real client content)
+- [x] **v7 (current ): one-page landing built on the client's reference template** (video , a template site, layout only — none of its text, logos or images). , , . Sections: photo hero with glass nav pill → industries strip → bento (sunlight card, rotating chat card, "tailored" accordion chips) → 6 solutions → what sets us apart → values (Clarity/Creativity/Consistency/ROI, no numbers) → dark offers band (free consultation + The Profitable Ads Formula 250€) → FAQ with the glass 81 → CTA → dark rounded footer card
+- [x] v7 hero background is rendered, not a photo:  — sunlit concrete colonnade, sky dome, soft shadows, 16k instanced grass blades in the wind, slow camera drift + pointer lean. CSS fallback without WebGL; still frame for reduced motion. Can be swapped for a real photo at any time
+- [x] Real content from studio81marketing.com now in : description, email ida@studio81marketing.com, WhatsApp +971 50 893 0216, six services with their own intros, five industries, Ads Formula (price + includes; next date still placeholder)
+- [x] Old pages stay reachable but unlinked:  (previous home), /services, /work, /studio, /contact. First-visit loader no longer used
 
 ## Known issues
 - Console shows `THREE.Clock: This module has been deprecated` — a warning from inside React Three Fiber 9.8, not our code. No errors.
@@ -37,7 +41,8 @@ Preview: `npm run dev` → http://localhost:5181 · Build: `npm run build` · Se
 - Do not deploy or publish without the user's permission.
 
 ## Content still needed from Studio81
-Real headline/positioning approval, service list (names, categories, intro, problem, included, receive, deliverables), cases (client, images, need, what was done, verified results with source + period), team (names, roles, portraits), email, phone, location, hours, social links, studio photography, SVG or dark logo.
+v7: next Ads Formula date, approval of the bento/chat/offer copy written from their site, social links, real photos (hero can take one), testimonials only if real.
+Older list: Real headline/positioning approval, service list (names, categories, intro, problem, included, receive, deliverables), cases (client, images, need, what was done, verified results with source + period), team (names, roles, portraits), email, phone, location, hours, social links, studio photography, SVG or dark logo.
 
 ## QA switches
 - `?review` — show placeholder markings in production.

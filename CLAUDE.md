@@ -15,3 +15,4 @@ When you have finished, check your own frames against MOTION.md, fix what fails,
 - Structure: `src/content` (all copy), `src/lib` (motion helpers: gsap, scroll, stage, useReveals), `src/components/{layout,sections,ui,three}`, `src/pages`, `src/styles`. Resume notes: PROJECT_PROGRESS.md.
 - Never deploy or publish without the user's permission.
 - Original logo `5.png` stays untouched; the web copy lives in `public/brand/`.
+- v7:  is the one-page landing (, outside the old Layout). It follows the client's reference template layout and uses the warm landing palette in MOTION.md → "v7 landing". The old site lives on under  and the inner routes.

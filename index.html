@@ -4,14 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Studio81 Marketing</title>
-    <!-- DRAFT: replace with the client's approved description -->
-    <meta name="description" content="Studio81 Marketing is a marketing studio for brands that want to be noticed for the right reasons." />
+    <meta name="description" content="Studio 81 Marketing builds brands that convert — branding, websites and SEO, content, social media, newsletters and paid advertising." />
     <meta name="theme-color" content="#0A0A0A" />
     <meta name="color-scheme" content="dark light" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Studio81 Marketing" />
     <meta property="og:title" content="Studio81 Marketing" />
-    <meta property="og:description" content="A marketing studio for brands that want to be noticed for the right reasons." />
+    <meta property="og:description" content="Building brands that convert. Branding, websites, content, social media and paid ads." />
     <meta property="og:image" content="/brand/studio81-logo-white.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -23,7 +22,6 @@
         // ?reduced simulates prefers-reduced-motion for QA.
         if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]reduced/.test(location.search)) return;
         d.classList.add('js-motion');
-        try { if (!sessionStorage.getItem('s81-seen') && location.pathname === '/') d.classList.add('has-loader'); } catch (e) {}
         setTimeout(function () { if (!window.__s81Ready) d.classList.remove('js-motion', 'has-loader'); }, 4000);
       })();
     </script>
