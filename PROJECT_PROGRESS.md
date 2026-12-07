@@ -91,3 +91,13 @@ Older list: Real headline/positioning approval, service list (names, categories,
 - Seminar: facts row (format, length, replay, next session), three short lists (learn, included,
   for), one button with the disclaimer beside it.
 - "Site by OKD Web" now links to https://okdweb.com (new tab).
+
+## v13: the scroll story, back and better (2026-12-07)
+- Feedback: "the scroll animation on the 3D is gone". It still ran normally, but with reduced motion
+  on (common on phones) the hero only showed a still of the last step.
+- Reduced motion now keeps the story: the hero pins and the scroll walks through the four steps, each a
+  still that swaps in with a 0.22 s fade (no camera flight). `signal.redraw()` asks the on-demand
+  frame loop for new frames.
+- For everyone: a step rail (right side on desktop, four bars under the nav on phones) shows where you
+  are and jumps to a step on click; each caption has a short line under it; caption lines stagger in;
+  scrub smoothing 0.6.

@@ -34,7 +34,8 @@ import { loadFonts } from './screens';
  * Quality scales with the device and drops itself if frames run slow.
  */
 
-export type BackdropSignal = { intro: number; p: number };
+/** Shared with the page: intro 0–1, story position p 0–1, and redraw() for the on-demand (reduced motion) frame loop. */
+export type BackdropSignal = { intro: number; p: number; redraw?: () => void };
 
 type Quality = {
   tier: 'high' | 'low';
@@ -705,9 +706,10 @@ function Rig({ signal, reduced, pose, world }: { signal: BackdropSignal; reduced
   return null;
 }
 
-function RedrawOnShow() {
+function RedrawOnShow({ signal }: { signal: BackdropSignal }) {
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => {
+    signal.redraw = () => invalidate(2);
     const ids = [200, 800, 2000, 3800, 4200].map((ms) => window.setTimeout(() => invalidate(), ms));
     const on = () => document.visibilityState === 'visible' && invalidate();
     document.addEventListener('visibilitychange', on);
@@ -719,7 +721,7 @@ function RedrawOnShow() {
       window.removeEventListener('pageshow', on);
       window.removeEventListener('resize', on);
     };
-  }, [invalidate]);
+  }, [invalidate, signal]);
   return null;
 }
 
@@ -751,7 +753,7 @@ export default function HeroBackdrop({ signal, active, reduced, onReady }: Props
       <Story q={q} world={world} />
       <Rig signal={signal} reduced={reduced} pose={pose} world={world} />
       <Pipeline q={q} pose={pose} time={time} world={world} onFirst={onReady} />
-      {reduced && <RedrawOnShow />}
+      {reduced && <RedrawOnShow signal={signal} />}
     </Canvas>
   );
 }

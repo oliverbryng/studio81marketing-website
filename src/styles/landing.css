@@ -242,55 +242,117 @@ html.is-landing body {
   position: absolute;
   left: var(--lp-pad);
   bottom: clamp(28px, 5vw, 64px);
-  width: min(560px, calc(100% - 2 * var(--lp-pad)));
+  width: min(600px, calc(100% - 2 * var(--lp-pad)));
   margin: 0;
   padding: 0;
   list-style: none;
   opacity: 0;
   pointer-events: none;
 }
-.lp-story__step { position: absolute; left: 0; bottom: 22px; width: 100%; opacity: 0; }
+.lp-story__step { position: absolute; left: 0; bottom: 0; width: 100%; }
 /* a soft shade behind the captions so they read over any frame */
 .lp-story::before {
   content: '';
   position: absolute;
   left: calc(-1 * var(--lp-pad));
   bottom: clamp(-64px, -5vw, -28px);
-  width: min(900px, 100vw);
-  height: 360px;
-  background: radial-gradient(70% 80% at 0% 100%, rgba(22, 15, 10, 0.55), transparent 70%);
+  width: min(960px, 100vw);
+  height: 420px;
+  background: radial-gradient(70% 80% at 0% 100%, rgba(22, 15, 10, 0.6), transparent 70%);
   pointer-events: none;
 }
 .lp-story__k {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
+  color: #e9cf9f;
 }
 .lp-story__step p {
   margin: 0;
-  max-width: 16ch;
-  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  max-width: 15ch;
+  font-size: clamp(2.1rem, 4.4vw, 3.9rem);
   font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.045em;
+  line-height: 0.98;
+  letter-spacing: -0.048em;
   text-wrap: balance;
   text-shadow: 0 2px 30px rgba(20, 12, 6, 0.3);
 }
-.lp-story__bar { position: absolute; left: 0; bottom: 0; width: 160px; height: 2px; background: rgba(255, 255, 255, 0.25); }
-.lp-story__bar i { position: absolute; inset: 0; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
+.lp-story__step small {
+  display: block;
+  margin-top: 16px;
+  max-width: 34ch;
+  font-size: clamp(0.9375rem, 1.1vw, 1.05rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 16px rgba(20, 12, 6, 0.5);
+}
 
-/* reduced motion: a still of the last step, the four steps as a quiet list */
-.lp-hero.is-still .lp-story { opacity: 1; position: absolute; top: auto; bottom: auto; inset-block-start: calc(var(--lp-pad) + 72px); left: auto; right: var(--lp-pad); width: auto; text-align: right; }
-.lp-hero.is-still .lp-story__step { position: static; opacity: 1; margin-bottom: 10px; }
-.lp-hero.is-still .lp-story__step p { font-size: 0.95rem; letter-spacing: 0; max-width: none; font-weight: 450; color: rgba(255, 255, 255, 0.86); }
-.lp-hero.is-still .lp-story__k { margin-bottom: 2px; font-size: 0.6875rem; }
-.lp-hero.is-still .lp-story__bar,
-.lp-hero.is-still .lp-story::before { display: none; }
-.lp-hero.is-still .lp-story__step p { text-shadow: 0 1px 16px rgba(20, 12, 6, 0.5); }
+/* the step rail: where you are in the story, and a way to jump */
+.lp-rail {
+  position: absolute;
+  right: var(--lp-pad);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 4px;
+  z-index: 2;
+}
+/* a soft shade so the steps read over the bright sky */
+.lp-rail::before {
+  content: '';
+  position: absolute;
+  inset: -70px -40px -70px -110px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(22, 15, 10, 0.42), rgba(22, 15, 10, 0));
+  pointer-events: none;
+}
+.lp-rail button {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 9px 20px 9px 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.66);
+  text-shadow: 0 1px 10px rgba(20, 12, 6, 0.6);
+  transition: color 0.4s;
+}
+.lp-rail button span { font-size: 0.6875rem; font-variant-numeric: tabular-nums; opacity: 0.85; }
+.lp-rail button::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.24);
+  transform-origin: 50% 50%;
+  transition: background-color 0.4s, transform 0.6s var(--ease);
+}
+.lp-rail button:hover { color: #fff; }
+.lp-rail button.is-past { color: rgba(255, 255, 255, 0.78); }
+.lp-rail button.is-past::after { background: rgba(255, 255, 255, 0.6); }
+.lp-rail button.is-on { color: #fff; }
+.lp-rail button.is-on::after { background: #e9cf9f; transform: scaleX(1.6); }
+
+/* reduced motion: the same steps, swapped with short fades, no camera flight */
+.lp-hero.is-still .lp-hero__media { transition: opacity 0.22s ease; }
+.lp-hero.is-still .lp-story { opacity: 1; }
+.lp-hero.is-still .lp-story__step { opacity: 0; transition: opacity 0.22s ease; }
+.lp-hero.is-still .lp-story__step.is-on { opacity: 1; }
+.lp-hero.is-still .lp-story::before { opacity: 0; transition: opacity 0.22s ease; }
+.lp-hero.is-still.is-story .lp-story::before { opacity: 1; }
+.lp-hero.is-still .lp-hero__inner,
+.lp-hero.is-still .lp-hero__foot { transition: opacity 0.22s ease; }
+.lp-hero.is-still.is-story .lp-hero__inner,
+.lp-hero.is-still.is-story .lp-hero__foot { opacity: 0; pointer-events: none; }
 
 /* ================================================================
  * After the hero (v10): fewer sections, more air.
@@ -565,7 +627,20 @@ html.is-landing body {
   .lp-hero__foot p { font-size: 0.875rem; }
   .lp-hero__pills { justify-content: flex-start; }
   .lp-story { bottom: 30px; }
-  .lp-hero.is-still .lp-story { display: none; }
+  .lp-story__step small { margin-top: 10px; }
+  .lp-rail {
+    top: 76px;
+    left: var(--lp-pad);
+    right: var(--lp-pad);
+    transform: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .lp-rail button { justify-content: flex-start; padding: 10px 0 0; font-size: 0.6875rem; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lp-rail button span { display: none; }
+  .lp-rail button::after { top: 0; bottom: auto; left: 0; right: 0; width: auto; height: 2px; }
+  .lp-rail button.is-on::after { transform: scaleY(1.5); }
+  .lp-rail::before { inset: -24px -16px -40px; background: linear-gradient(180deg, rgba(22, 15, 10, 0.35), rgba(22, 15, 10, 0)); }
 
   .lp-services__grid,
   .lp-seminar__cols { grid-template-columns: 1fr; }
