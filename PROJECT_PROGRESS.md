@@ -167,3 +167,9 @@ Older list: Real headline/positioning approval, service list (names, categories,
 - Accent is beige #d9c4a1 again instead of RNO1's purple (Let's talk with dark text).
 - The Ads Formula card keeps its design with shorter text (SEMINAR in Landing.tsx); the full
   details stay in site.ts and the FAQ.
+
+## v20: everything fits at every size (2026-12-08)
+- With a classic scrollbar, vw-sized titles were wider than their box and SplitText broke words
+  ("CLIEN / TS"). Sections (and the seminar card) are now size containers and every big title
+  uses cqw, so it is sized to its own box. Logo tiles stay 4 across down to 640 px.
+- Checked at 18 widths from 320 to 1920 px with a 17 px scrollbar: no broken words, no overflow.

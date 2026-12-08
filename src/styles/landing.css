@@ -48,14 +48,13 @@ html.is-landing body {
   margin: 0 0 clamp(40px, 5vw, 88px);
   font-family: var(--font-condensed);
   font-weight: 800;
-  font-size: clamp(3.6rem, 12.5vw, 15rem);
+  font-size: clamp(2.6rem, 13cqw, 15rem);
   line-height: 0.9;
   letter-spacing: 0.004em;
   text-transform: uppercase;
   color: var(--grey-d);
 }
-.lp-display--fit { font-size: 35vw; line-height: 0.8; letter-spacing: -0.005em; margin-left: -0.02em; }
-.lp-display--xl { font-size: clamp(5rem, 22.4vw, 27rem); line-height: 0.82; }
+.lp-display--fit { font-size: 36.2cqw; line-height: 0.8; letter-spacing: -0.005em; margin-left: -0.02em; }
 .lp-display .split-line { padding-top: 0.04em; }
 
 .lp-kicker {
@@ -366,6 +365,11 @@ a:focus-visible .lp-roll > span { transform: translateY(-100%); }
 /* ---------------- sections ---------------- */
 
 .lp-sec { position: relative; padding: var(--sec) var(--pad); }
+/* big titles are sized to their section's width (cqw), not the window's, so a scrollbar or
+   an odd window size can never push a word onto two lines */
+.lp-sec,
+.lp-end,
+.lp-card { container-type: inline-size; }
 
 /* ---------------- work: what we make ---------------- */
 
@@ -469,7 +473,7 @@ a:focus-visible .lp-roll > span { transform: translateY(-100%); }
 .lp-card__title {
   margin: clamp(24px, 3vw, 40px) 0 clamp(32px, 4vw, 56px);
   max-width: 12ch;
-  font-size: clamp(3.2rem, 9.4vw, 9.5rem);
+  font-size: clamp(2.4rem, 10.8cqw, 9.5rem);
   color: #141414;
 }
 .lp-card__grid {
@@ -565,7 +569,7 @@ a:focus-visible .lp-roll > span { transform: translateY(-100%); }
   margin: 0 0 clamp(56px, 7vw, 120px);
   font-family: var(--font-condensed);
   font-weight: 800;
-  font-size: clamp(6rem, 23vw, 27rem);
+  font-size: clamp(4rem, 24cqw, 27rem);
   line-height: 0.8;
   text-transform: uppercase;
   color: var(--grey-d);
@@ -639,14 +643,12 @@ a:focus-visible .lp-roll > span { transform: translateY(-100%); }
 
   .lp-faq,
   .lp-card__grid { grid-template-columns: minmax(0, 1fr); }
-  .lp-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-services__body { flex-direction: column; align-items: flex-start; }
   .lp-faq__head { position: static; }
   .lp-card__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
-  .lp-display--xl { font-size: 23vw; }
   .lp-btn { height: 52px; padding: 0 20px; font-size: 1rem; }
   .lp-nav__cta { display: none; }
 
@@ -658,16 +660,15 @@ a:focus-visible .lp-roll > span { transform: translateY(-100%); }
   .lp-work__grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .lp-tile__cap { margin-top: 14px; }
 
-  .lp-display { font-size: clamp(3.4rem, 17vw, 6rem); }
-  .lp-display--fit { font-size: 32.5vw; }
+  .lp-display { font-size: clamp(2.6rem, 19cqw, 6rem); }
   .lp-services__list { grid-auto-flow: row; grid-template-rows: none; }
-  .lp-logos { gap: 10px; }
+  .lp-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .lp-card__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lp-card__facts dd { font-size: 0.9375rem; }
   .lp-card__cols { grid-template-columns: minmax(0, 1fr); }
   .lp-faq__a p { padding-right: 0; }
 
-  .lp-end__big { font-size: 24vw; }
+  .lp-end__big { font-size: 26.5cqw; }
   .lp-end__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-end__col--news { grid-column: 1 / -1; }
   .lp-end__legal { flex-direction: column; align-items: flex-start; }

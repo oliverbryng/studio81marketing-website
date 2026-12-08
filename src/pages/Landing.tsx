@@ -227,7 +227,7 @@ function Hero() {
 const WORK: { name: string; line: string; img?: string }[] = [
   { name: 'Web Design & SEO', line: 'Websites that get found and turn visitors into customers.' },
   { name: 'Branding & Graphic Design', line: 'A clear look that people recognise and trust.' },
-  { name: 'Newsletters & Lead Generation', line: 'E-mails that win new leads and turn them into customers.' },
+  { name: 'Newsletters & Lead Generation', line: 'Newsletters that win new leads and turn them into customers.' },
   { name: 'Social Media Management', line: 'A clear plan that grows your audience.' },
   { name: 'Content Creation', line: 'Photo and video that gets your brand noticed.' },
   { name: 'Advertising', line: 'Paid ads that reach the right people and pay back.' },
