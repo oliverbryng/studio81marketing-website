@@ -222,14 +222,14 @@ function Hero() {
 
 /* ---------------- work: what we do, one big picture per service ---------------- */
 
-/** Studio81's six services, each in one short line. Pictures are placeholders until Studio81 sends real ones. */
+/** Studio81's six services, each in one short line. Pictures: free Unsplash stock photos until Studio81 sends their own. */
 const WORK: { name: string; line: string; img?: string }[] = [
-  { name: 'Web Design & SEO', line: 'Websites that get found and turn visitors into customers.' },
-  { name: 'Branding & Graphic Design', line: 'A clear look that people recognise and trust.' },
-  { name: 'Newsletters & Lead Generation', line: 'Newsletters that win new leads and turn them into customers.' },
-  { name: 'Social Media Management', line: 'A clear plan that grows your audience.' },
-  { name: 'Content Creation', line: 'Photo and video that gets your brand noticed.' },
-  { name: 'Advertising', line: 'Paid ads that reach the right people and pay back.' },
+  { name: 'Web Design & SEO', line: 'Websites that get found and turn visitors into customers.', img: 'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1600&q=80' },
+  { name: 'Branding & Graphic Design', line: 'A clear look that people recognise and trust.', img: 'https://images.unsplash.com/photo-1633533452148-a9657d2c9a5f?auto=format&fit=crop&w=1600&q=80' },
+  { name: 'Newsletters & Lead Generation', line: 'Newsletters that win new leads and turn them into customers.', img: 'https://images.unsplash.com/photo-1596526131083-e8c633c948d2?auto=format&fit=crop&w=1600&q=80' },
+  { name: 'Social Media Management', line: 'A clear plan that grows your audience.', img: 'https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&w=1600&q=80' },
+  { name: 'Content Creation', line: 'Photo and video that gets your brand noticed.', img: 'https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?auto=format&fit=crop&w=1600&q=80' },
+  { name: 'Advertising', line: 'Paid ads that reach the right people and pay back.', img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80' },
 ];
 
 function Work() {

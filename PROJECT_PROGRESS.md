@@ -185,3 +185,6 @@ Older list: Real headline/positioning approval, service list (names, categories,
 
 ## v24
 - Mobilmenyns bakgrund kommer direkt tillsammans med texten.
+
+## v25
+- Work-kort har Unsplash-bilder (tillfälliga).
