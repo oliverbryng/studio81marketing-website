@@ -144,3 +144,11 @@ Older list: Real headline/positioning approval, service list (names, categories,
 - Removed the champagne accent everywhere (accent is now #e8e8e8; the service visuals were
   converted to greyscale). Sections fade black → grey → black instead of hard edges.
 - Removed: HeroStage.tsx, hero-stage.css.
+
+## v17: shorter services, room for client logos (2026-12-08)
+- Services: the long list with a sticky panel is now a 5 x 2 grid of short cards (name + one
+  line). Industries as small pills.
+- Approach: one short line, four values in a row, three steps in a row.
+- Section titles are smaller (clamp max 9.5rem instead of 15rem).
+- New "Brands we have helped" row under Approach: six marked placeholders until Studio81 sends
+  real client logos (fill BRANDS in Landing.tsx). No invented names.
