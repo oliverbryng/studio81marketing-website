@@ -104,7 +104,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
           <div className="curtain__label">
             <span ref={label} className="curtain__text">Studio81</span>
           </div>
-          <img className="curtain__logo" src="/brand/studio81-logo-white-640.png" alt="" width={640} height={305} />
+          <img className="curtain__logo" src={`${import.meta.env.BASE_URL}brand/studio81-logo-white-640.png`} alt="" width={640} height={305} />
         </div>
       </div>
     </TransitionCtx.Provider>

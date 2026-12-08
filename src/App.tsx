@@ -11,7 +11,7 @@ import { NotFound } from './pages/NotFound';
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>
       <Routes>
         {/* v7: one-page landing built on the client's reference template */}
         <Route index element={<Landing />} />
