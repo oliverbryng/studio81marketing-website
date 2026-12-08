@@ -173,3 +173,6 @@ Older list: Real headline/positioning approval, service list (names, categories,
   ("CLIEN / TS"). Sections (and the seminar card) are now size containers and every big title
   uses cqw, so it is sized to its own box. Logo tiles stay 4 across down to 640 px.
 - Checked at 18 widths from 320 to 1920 px with a 17 px scrollbar: no broken words, no overflow.
+
+## v21: FAQ removed (2026-12-08)
+- The FAQ section, its nav/footer link and its CSS are gone.

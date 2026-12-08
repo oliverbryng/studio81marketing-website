@@ -5,7 +5,7 @@ import { motionOn, prefersReducedMotion } from '../lib/env';
 import { getLenis, scrollToElement, startSmoothScroll, stopSmoothScroll } from '../lib/scroll';
 import { useReveals } from '../lib/useReveals';
 import { usePageMeta } from '../lib/usePageMeta';
-import { ArrowUpRight, Logo, mailto, Plus } from '../components/landing/bits';
+import { ArrowUpRight, Logo, mailto } from '../components/landing/bits';
 import '../styles/landing.css';
 
 const LINKS = [
@@ -13,7 +13,6 @@ const LINKS = [
   { id: 'clients', label: 'Clients' },
   { id: 'services', label: 'Services' },
   { id: 'ads-formula', label: 'Ads Formula' },
-  { id: 'faq', label: 'FAQ' },
 ];
 
 const CONSULT = mailto('I want to elevate my marketing');
@@ -434,76 +433,6 @@ function Seminar() {
   );
 }
 
-/* ---------------- FAQ ---------------- */
-
-/** Answers are a short line, optionally followed by a list. */
-const FAQ: { q: string; a: string; list?: string[] }[] = [
-  {
-    q: 'How do we get started?',
-    a: 'Three steps:',
-    list: ['A free call about your brand and goals', 'A custom quote, built around what you need', 'We build and launch'],
-  },
-  {
-    q: 'What do you stand for?',
-    a: 'Four things:',
-    list: ['Clarity: a message understood in seconds', 'Creativity: work that stands out', 'Consistency: one brand on every channel', 'ROI: measured by what it brings back'],
-  },
-  {
-    q: 'Can you handle everything, or just one part?',
-    a: 'Both. One channel, or the whole picture: branding, design, websites, online shops, content and paid campaigns.',
-  },
-  { q: 'Who is the seminar for?', a: 'For people who want ads that pay off:', list: [...adsFormula.forWho] },
-  {
-    q: 'What do I get when I sign up for the seminar?',
-    a: 'Everything you need to run your first campaigns:',
-    list: [
-      'A quick-start guide for your ad account and pixel',
-      'A workbook for three ad types: reel, still image and carousel',
-      'Copy prompts and audience questions',
-      'Lifetime access to the replay and a live Q&A',
-    ],
-  },
-  { q: 'What do I need before the seminar?', a: 'Three things:', list: adsFormula.beforeList.slice(0, 3) },
-];
-
-function Faq() {
-  const [open, setOpen] = useState<number | null>(0);
-  return (
-    <section id="faq" className="lp-sec lp-faq" aria-labelledby="lp-faq-title">
-      <div className="lp-faq__head">
-        <Display id="lp-faq-title">FAQ</Display>
-        <p data-reveal>
-          Something else? <a href={site.email.href}>Ask us directly.</a>
-        </p>
-      </div>
-      <ul className="lp-faq__list">
-        {FAQ.map((f, k) => (
-          <li key={f.q} className={open === k ? 'is-open' : ''} data-reveal>
-            <h3>
-              <button aria-expanded={open === k} aria-controls={`lp-faq-${k}`} onClick={() => setOpen(open === k ? null : k)}>
-                <span>{f.q}</span>
-                <Plus />
-              </button>
-            </h3>
-            <div className="lp-faq__a" id={`lp-faq-${k}`} role="region">
-              <div>
-                <p>{f.a}</p>
-                {f.list && (
-                  <ul>
-                    {f.list.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 /* ---------------- contact + footer ---------------- */
 
 function Newsletter() {
@@ -626,7 +555,7 @@ export function Landing() {
     let last = 0;
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
-    // deep links such as /#faq
+    // deep links such as /#clients
     // (main.tsx holds the hash of a deep link back until the page is built; see there)
     const held = window as unknown as { __s81Hash?: string };
     const hash = (held.__s81Hash ?? window.location.hash).slice(1);
@@ -673,7 +602,6 @@ export function Landing() {
         <Clients />
         <Services />
         <Seminar />
-        <Faq />
       </main>
       <Contact />
     </div>
