@@ -5,7 +5,7 @@ import { whenVisible } from './stage';
 
 /*
  * One hook for the site's standard scroll grammar, declared in markup:
- *   data-split="chars|lines"   headline reveal inside line masks (chars flip from rotateX -90deg)
+ *   data-split="chars|lines|rise"  headline reveal inside line masks (chars flip from rotateX -90deg; rise = letters slide up)
  *   data-reveal                fade + rise, batched (90ms per card)
  *   data-reveal="mask"         image/art opens from the bottom, inner scales down
  *   data-line                  hairline draws left → right
@@ -26,14 +26,25 @@ export function useReveals(scope: RefObject<HTMLElement | null>, deps: unknown[]
 
         // Headlines
         q<HTMLElement>('[data-split]').forEach((el) => {
-          const mode = el.dataset.split === 'lines' ? 'lines' : 'chars';
+          const mode = el.dataset.split === 'lines' ? 'lines' : el.dataset.split === 'rise' ? 'rise' : 'chars';
           SplitText.create(el, {
-            type: mode === 'chars' ? 'lines,words,chars' : 'lines',
+            type: mode === 'lines' ? 'lines' : 'lines,words,chars',
             mask: 'lines',
             autoSplit: true,
             linesClass: 'split-line',
             onSplit(self) {
               gsap.set(el, { visibility: 'visible' });
+              if (mode === 'rise') {
+                // display titles: letters rise out of their line, one after another
+                return gsap.from(self.chars, {
+                  yPercent: 110,
+                  duration: 1.2,
+                  ease: 'expo.out',
+                  stagger: 0.025,
+                  delay: delayOf(el),
+                  scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+                });
+              }
               if (mode === 'chars') {
                 gsap.set(self.lines, { perspective: 800 });
                 return gsap.from(self.chars, {
@@ -112,8 +123,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, deps: unknown[]
         // Word fill
         q<HTMLElement>('[data-fill]').forEach((el) => {
           SplitText.create(el, {
-            type: 'words',
-            autoSplit: true,
+            type: 'words', // words don't depend on line breaks, so no re-split on resize/fonts
             onSplit(self) {
               return gsap.fromTo(
                 self.words,
@@ -132,7 +142,24 @@ export function useReveals(scope: RefObject<HTMLElement | null>, deps: unknown[]
         ScrollTrigger.refresh();
       });
 
-      return whenVisible(run);
+      // Build the triggers only once the fonts are in and the page's own (pinned, timeline) triggers
+      // have had a frame to measure. Creating split-text triggers while others are still unmeasured
+      // let a reload crash inside ScrollTrigger.refresh().
+      let cancelled = false;
+      let raf = 0;
+      const later = () => {
+        raf = requestAnimationFrame(() => {
+          (document.fonts?.ready ?? Promise.resolve()).then(() => {
+            if (!cancelled) raf = requestAnimationFrame(() => !cancelled && run());
+          });
+        });
+      };
+      const stop = whenVisible(later);
+      return () => {
+        cancelled = true;
+        cancelAnimationFrame(raf);
+        stop();
+      };
     },
     { scope, dependencies: deps, revertOnUpdate: true },
   );

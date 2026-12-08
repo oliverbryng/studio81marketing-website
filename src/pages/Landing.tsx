@@ -6,13 +6,15 @@ import { getLenis, scrollToElement, startSmoothScroll, stopSmoothScroll } from '
 import { useReveals } from '../lib/useReveals';
 import { usePageMeta } from '../lib/usePageMeta';
 import type { BackdropSignal } from '../components/landing/HeroBackdrop';
-import { ArrowUpRight, Btn, Logo, mailto, Plus, Title } from '../components/landing/bits';
+import { ArrowUpRight, Logo, mailto, Plus } from '../components/landing/bits';
+import { ShowcaseArt, type ArtKind } from '../components/landing/ShowcaseArt';
 import '../styles/landing.css';
 
 const HeroBackdrop = lazy(() => import('../components/landing/HeroBackdrop'));
 
 const LINKS = [
-  { id: 'solutions', label: 'Services' },
+  { id: 'work', label: 'Work' },
+  { id: 'services', label: 'Services' },
   { id: 'approach', label: 'Approach' },
   { id: 'ads-formula', label: 'Ads Formula' },
   { id: 'faq', label: 'FAQ' },
@@ -23,7 +25,7 @@ const CONSULT = mailto('I want to elevate my marketing');
 function go(id: string) {
   return (e: React.MouseEvent) => {
     e.preventDefault();
-    scrollToElement(`#${id}`, -24);
+    scrollToElement(`#${id}`, id === 'top' ? 0 : -8);
   };
 }
 
@@ -37,40 +39,114 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 
+/** A giant, grey, uppercase section title (the page's display voice). Letters rise in on scroll. */
+function Display({ id, children, className = '', as: Tag = 'h2' }: { id?: string; children: ReactNode; className?: string; as?: 'h2' | 'h3' }) {
+  return (
+    <Tag id={id} className={`lp-display ${className}`} data-split="rise">
+      {children}
+    </Tag>
+  );
+}
+
+/** Button label that rolls up to a copy of itself on hover. */
+function Roll({ children }: { children: string }) {
+  return (
+    <span className="lp-roll">
+      <span data-label={children}>{children}</span>
+    </span>
+  );
+}
+
 /* ---------------- nav ---------------- */
 
 function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > window.innerHeight * 0.6);
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      setSolid(y > 40);
+      // hide while reading down, come back on the way up
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > window.innerHeight * 0.9);
+        last = y;
+      }
+    };
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const lenis = getLenis();
+    lenis?.stop();
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', key);
+    return () => {
+      lenis?.start();
+      window.removeEventListener('keydown', key);
+    };
+  }, [open]);
+
+  const jump = (id: string) => (e: React.MouseEvent) => {
+    setOpen(false);
+    getLenis()?.start(); // the open menu stops smooth scroll; let it move again first
+    go(id)(e);
+  };
+
   return (
-    <header className={`lp-nav${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
-      <a href="#top" className="lp-nav__brand" onClick={go('top')} aria-label="Studio 81 Marketing, back to top">
+    <header
+      className={`lp-nav${solid ? ' is-solid' : ''}${hidden && !open ? ' is-hidden' : ''}${open ? ' is-open' : ''}`}
+    >
+      <a href="#top" className="lp-nav__brand" onClick={jump('top')} aria-label="Studio 81 Marketing, back to top">
         <Logo />
       </a>
-      <nav className="lp-nav__pill" aria-label="Sections">
+      <nav className="lp-nav__links" aria-label="Sections">
         <ul>
           {LINKS.map((l) => (
             <li key={l.id}>
-              <a href={`#${l.id}`} onClick={(e) => (setOpen(false), go(l.id)(e))}>
+              <a href={`#${l.id}`} onClick={jump(l.id)}>
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
-        <a className="lp-nav__cta" href="#contact" onClick={(e) => (setOpen(false), go('contact')(e))}>
-          Let’s talk
-        </a>
-        <button className="lp-nav__toggle" aria-expanded={open} aria-label="Menu" onClick={() => setOpen((o) => !o)}>
-          <i />
-          <i />
-        </button>
       </nav>
+      <a className="lp-nav__cta" href="#contact" onClick={jump('contact')}>
+        <Roll>Let’s talk</Roll>
+      </a>
+      <button
+        className="lp-nav__toggle"
+        aria-expanded={open}
+        aria-controls="lp-menu"
+        aria-label={open ? 'Close menu' : 'Open menu'}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <i />
+        <i />
+      </button>
+
+      <div id="lp-menu" className="lp-menu" hidden={!open}>
+        <ul>
+          {LINKS.map((l, i) => (
+            <li key={l.id} style={{ transitionDelay: `${0.06 + i * 0.04}s` }}>
+              <a href={`#${l.id}`} onClick={jump(l.id)}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="lp-menu__foot">
+          <a href={site.email.href}>{site.email.label}</a>
+          <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">
+            WhatsApp {site.phone.label}
+          </a>
+        </div>
+      </div>
     </header>
   );
 }
@@ -155,14 +231,14 @@ function Hero() {
         return () => window.clearTimeout(tid);
       }
 
-      const split = SplitText.create('.lp-hero__title', { type: 'lines,words', mask: 'lines' });
+      const split = SplitText.create('.lp-hero__title', { type: 'lines', mask: 'lines' });
       gsap.set('.lp-hero__title', { visibility: 'visible' });
       gsap
-        .timeline({ defaults: { ease: 'expo.out' }, delay: 0.2 })
-        .from(split.words, { yPercent: 115, duration: 1.3, stagger: 0.05 }, 0)
-        .from('.lp-hero__cta', { opacity: 0, y: 16, duration: 1 }, 0.5)
-        .from(document.querySelector('.lp-nav'), { opacity: 0, y: -16, duration: 1 }, 0.3)
-        .from(['.lp-hero__foot > *', '.lp-rail'], { opacity: 0, y: 24, duration: 1, stagger: 0.08 }, 0.65);
+        .timeline({ defaults: { ease: 'expo.out' }, delay: 0.25 })
+        .from(document.querySelector('.lp-nav'), { opacity: 0, y: -14, duration: 1.1, clearProps: 'transform,opacity' }, 0)
+        .from(split.lines, { yPercent: 110, duration: 1.4, stagger: 0.08 }, 0.15)
+        .from('.lp-hero__actions > *', { opacity: 0, y: 18, duration: 1.1, stagger: 0.08 }, 0.5)
+        .from('.lp-rail', { opacity: 0, x: 16, duration: 1.1 }, 0.7);
 
       // The story: the hero stays pinned while the scroll drives the scene through four steps.
       const steps = gsap.utils.toArray<HTMLElement>('.lp-story__step');
@@ -181,8 +257,7 @@ function Hero() {
       trigger.current = tl.scrollTrigger ?? null;
       if (!forced) tl.to(signal, { p: 1, duration: 0.94 }, 0);
       tl
-        .to('.lp-hero__inner', { opacity: 0, yPercent: -6, duration: 0.06, ease: 'power1.in' }, 0.015)
-        .to('.lp-hero__foot', { opacity: 0, y: 24, duration: 0.05, ease: 'power1.in' }, 0)
+        .to('.lp-hero__foot', { opacity: 0, y: 24, duration: 0.05, ease: 'power1.in' }, 0.005)
         .fromTo('.lp-story', { opacity: 0 }, { opacity: 1, duration: 0.04 }, 0.05);
       // each caption holds while the camera arrives at its step, then hands over to the next
       steps.forEach((el, i) => {
@@ -233,14 +308,18 @@ function Hero() {
         <div className="lp-hero__shade" />
       </div>
 
-      <div className="lp-hero__inner">
+      <div className="lp-hero__foot">
         <h1 id="lp-hero-title" className="lp-hero__title">
-          Meet Studio 81. <em>Building brands</em> that convert.
+          <span>Meet Studio 81. Building brands that convert.</span> Branding, websites, content, social media,
+          newsletters and ads, from one studio that understands the link between marketing and sales.
         </h1>
-        <div className="lp-hero__cta">
-          <Btn href="#contact" variant="light">
-            Let’s get started
-          </Btn>
+        <div className="lp-hero__actions">
+          <a className="lp-hero__link" href={CONSULT}>
+            Book a free consultation
+          </a>
+          <a className="lp-btn lp-btn--glass" href="#work" onClick={go('work')}>
+            <Roll>What we do</Roll>
+          </a>
         </div>
       </div>
 
@@ -248,7 +327,7 @@ function Hero() {
         {STEPS.map((s, i) => (
           <li key={s.k} className={`lp-story__step${step === i ? ' is-on' : ''}`}>
             <span className="lp-story__k">
-              {String(i + 1).padStart(2, '0')} · {s.k}
+              {String(i + 1).padStart(2, '0')} / {s.k}
             </span>
             <p>{s.t}</p>
             <small>{s.d}</small>
@@ -270,68 +349,130 @@ function Hero() {
           </button>
         ))}
       </nav>
+    </section>
+  );
+}
 
-      <div className="lp-hero__foot">
-        <p>
-          Branding, websites, content, social media, newsletters and ads. One studio that understands the link
-          between marketing and sales.
-        </p>
-        <div className="lp-hero__pills">
-          <a className="lp-hero__link" href={CONSULT}>
-            Book a free consultation
-          </a>
-          <a className="lp-hero__link" href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">
-            WhatsApp us <ArrowUpRight />
-          </a>
-        </div>
+/* ---------------- work: what we make, as big visuals ---------------- */
+
+const WORK: { art: ArtKind; name: string; line: string }[] = [
+  { art: 'poster', name: 'Posters & Advertising', line: 'Campaigns for print, outdoor and social.' },
+  { art: 'web', name: 'Websites', line: 'Responsive sites, built to be found and to convert.' },
+  { art: 'shop', name: 'Online Shops', line: 'E-commerce that makes buying the easy part.' },
+  { art: 'identity', name: 'Branding & Identity', line: 'Visual identities people recognise and trust.' },
+];
+
+function Work() {
+  return (
+    <section id="work" className="lp-sec lp-work" aria-labelledby="lp-work-title">
+      <Display id="lp-work-title">What we make</Display>
+      <ul className="lp-work__grid">
+        {WORK.map((w, i) => (
+          <li key={w.art} className="lp-tile">
+            <a href="#services" onClick={go('services')} aria-label={`${w.name}: see services`}>
+              <div className="lp-tile__media" data-reveal="mask">
+                <div className="lp-tile__inner" data-mask-inner>
+                  <ShowcaseArt kind={w.art} />
+                </div>
+                <span className="lp-tile__tag">Format {String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <p className="lp-tile__cap" data-reveal>
+                <strong>{w.name}</strong> {w.line}
+              </p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="lp-center" data-reveal>
+        <a className="lp-btn lp-btn--outline" href="#services" onClick={go('services')}>
+          <Roll>All services</Roll>
+        </a>
       </div>
     </section>
   );
 }
 
-/* ---------------- services ---------------- */
+/* ---------------- services: a list you read down ---------------- */
 
-/** One line per service, condensed from each service's own intro on studio81marketing.com. */
-const SHORT: Record<string, string> = {
-  'web-design-seo': 'Websites that get found, and turn visitors into customers.',
-  branding: 'Visual identities people recognise and trust.',
-  newsletters: 'E-mail campaigns that capture leads and convert them.',
-  'social-media': 'A clear strategy to grow and engage your audience.',
-  content: 'Photo and video that attracts the right attention.',
-  advertising: 'Paid campaigns that reach your ideal customers.',
-};
+const byslug = (slug: string) => services.find((s) => s.slug === slug)?.intro ?? '';
+
+/** Studio81's services: the six from studio81marketing.com, with the formats the client named split out. */
+const SERVICES: { name: string; tags: string; text: string }[] = [
+  { name: 'Branding & Visual Identity', tags: 'Identity · Logo · Guidelines', text: byslug('branding') },
+  { name: 'Graphic Design', tags: 'Print · Digital · Packaging', text: 'Design for everything your brand puts out, made to look like one brand on every surface.' },
+  { name: 'Advertising & Promotional Posters', tags: 'Print · Outdoor · Social', text: 'Posters and campaign visuals made to be noticed, in print, outdoors and on social.' },
+  { name: 'Paid Advertising', tags: 'Meta · Paid · Performance', text: byslug('advertising') },
+  { name: 'Website Design, Development & SEO', tags: 'Web · Development · Search', text: byslug('web-design-seo') },
+  { name: 'Online Shops & E-commerce', tags: 'Shop · Product pages · Checkout', text: 'Online shops that show your products well and make ordering simple, on any screen.' },
+  { name: 'Social Media Management', tags: 'Strategy · Community', text: byslug('social-media') },
+  { name: 'Content Creation', tags: 'Photo · Video', text: byslug('content') },
+  { name: 'Newsletters & Lead Generation', tags: 'E-mail · Leads', text: byslug('newsletters') },
+  { name: 'Marketing Materials', tags: 'Brochures · Signage · Promotional content', text: 'Creative promotional content and materials for launches, events and everyday sales.' },
+];
 
 function Services() {
+  const [on, setOn] = useState(0);
+  const list = useRef<HTMLOListElement>(null);
+
+  useGSAP(
+    () => {
+      if (!motionOn()) return;
+      // the item crossing the middle of the screen is the one being read
+      gsap.utils.toArray<HTMLElement>('.lp-svc').forEach((el, i) => {
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 56%',
+          end: 'bottom 56%',
+          onToggle: (self) => self.isActive && setOn(i),
+        });
+      });
+    },
+    { scope: list },
+  );
+
+  const s = SERVICES[on];
   return (
-    <section id="solutions" className="lp-block lp-services" aria-labelledby="lp-services-title">
-      <p className="lp-label" data-reveal>
-        Services
-      </p>
-      <div className="lp-block__body">
-        <Title id="lp-services-title" className="lp-services__title">
-          Six services. One team.
-        </Title>
-        <p className="lp-intro" data-reveal>
-          Use one, or let them work together.
-        </p>
-        <ul className="lp-services__grid">
-          {services.map((s) => (
-            <li key={s.slug} className="lp-service" data-reveal>
-              <span className="lp-service__n">{s.number}</span>
-              <h3>{s.name}</h3>
-              <p>{SHORT[s.slug] ?? s.intro}</p>
+    <section id="services" className="lp-sec lp-services" aria-labelledby="lp-services-title">
+      <Display id="lp-services-title" className="lp-services__title">
+        One studio. Every channel.
+      </Display>
+      <div className="lp-services__body">
+        <ol ref={list} className="lp-services__list">
+          {SERVICES.map((x, i) => (
+            <li
+              key={x.name}
+              className={`lp-svc${on === i ? ' is-on' : ''}`}
+              onMouseEnter={() => setOn(i)}
+            >
+              <span className="lp-svc__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{x.name}</h3>
+              <p className="lp-svc__text">{x.text}</p>
             </li>
           ))}
-        </ul>
-        <dl className="lp-services__for" data-reveal>
-          <dt>Industries</dt>
-          <dd>
-            {industries.map((x) => (
-              <span key={x}>{x}</span>
-            ))}
-          </dd>
-        </dl>
+        </ol>
+        <aside className="lp-services__panel" aria-hidden="true">
+          <div className="lp-services__sticky">
+            <span className="lp-services__big" key={on}>
+              {String(on + 1).padStart(2, '0')}
+            </span>
+            <p className="lp-services__tags">{s.tags}</p>
+            <p className="lp-services__text" key={`t${on}`}>
+              {s.text}
+            </p>
+            <a className="lp-btn lp-btn--outline" href={CONSULT} tabIndex={-1}>
+              <Roll>Start a project</Roll>
+            </a>
+          </div>
+        </aside>
       </div>
+      <dl className="lp-industries" data-reveal>
+        <dt>Industries</dt>
+        <dd>
+          {industries.map((x) => (
+            <span key={x}>{x}</span>
+          ))}
+        </dd>
+      </dl>
     </section>
   );
 }
@@ -344,99 +485,141 @@ const VALUES = [
   { k: 'Consistency', v: 'One brand on every channel.' },
   { k: 'ROI', v: 'Measured by what it brings back.' },
 ];
+const ROUTE = [
+  { k: 'A free call', v: 'About your brand, your goals and where you want to go.' },
+  { k: 'A custom quote', v: 'Built around what you actually need.' },
+  { k: 'We build and launch', v: 'One team, from first idea to live.' },
+];
 
 function Approach() {
   return (
-    <section id="approach" className="lp-block lp-approach" aria-labelledby="lp-approach-title">
-      <p className="lp-label" data-reveal>
-        Our approach
-      </p>
-      <div className="lp-block__body">
-        <h2 id="lp-approach-title" className="lp-approach__title" data-fill>
+    <section id="approach" className="lp-sec lp-approach" aria-labelledby="lp-approach-title">
+      <Display id="lp-approach-title" className="lp-display--xl">
+        Approach
+      </Display>
+      <div className="lp-approach__grid">
+        <p className="lp-approach__lead" data-fill>
           We understand the link between marketing and sales. That connection is at the core of everything we do.
-        </h2>
-        <dl className="lp-approach__values">
-          {VALUES.map((x) => (
-            <div key={x.k} data-reveal>
-              <dt>{x.k}</dt>
-              <dd>{x.v}</dd>
-            </div>
-          ))}
-        </dl>
+        </p>
+        <div className="lp-approach__cols">
+          <div>
+            <h3 className="lp-kicker" data-reveal>
+              What we stand for
+            </h3>
+            <dl className="lp-rows">
+              {VALUES.map((x) => (
+                <div key={x.k} data-reveal>
+                  <dt>{x.k}</dt>
+                  <dd>{x.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h3 className="lp-kicker" data-reveal>
+              How it starts
+            </h3>
+            <ol className="lp-rows lp-rows--num">
+              {ROUTE.map((x, i) => (
+                <li key={x.k} data-reveal>
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  <strong>{x.k}</strong>
+                  <em>{x.v}</em>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ---------------- the seminar ---------------- */
+/* ---------------- the seminar: one light card ---------------- */
 
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 function Seminar() {
+  const card = useRef<HTMLDivElement>(null);
+  useGSAP(
+    () => {
+      if (!motionOn()) return;
+      gsap.fromTo(
+        card.current,
+        { scale: 0.92, borderRadius: 40 },
+        {
+          scale: 1,
+          borderRadius: 12,
+          ease: 'none',
+          scrollTrigger: { trigger: card.current, start: 'top bottom', end: 'top 30%', scrub: true },
+        },
+      );
+    },
+    { scope: card },
+  );
+
   return (
-    <section id="ads-formula" className="lp-block lp-seminar" aria-labelledby="lp-seminar-title">
-      <p className="lp-label" data-reveal>
-        Seminar
-      </p>
-      <div className="lp-block__body">
-        <Title id="lp-seminar-title" className="lp-seminar__title">
+    <section id="ads-formula" className="lp-sec lp-seminar" aria-labelledby="lp-seminar-title">
+      <div ref={card} className="lp-card">
+        <div className="lp-card__top">
+          <p className="lp-kicker">Live seminar</p>
+          <p className="lp-card__next">
+            Next session: <span data-placeholder>to be announced</span>
+          </p>
+        </div>
+        <Display id="lp-seminar-title" as="h2" className="lp-card__title">
           {adsFormula.name}
-        </Title>
-        <p className="lp-intro" data-reveal>
-          Learn how Facebook & Instagram ads actually work. More consistency, less wasted budget.
-        </p>
-
-        <dl className="lp-facts" data-reveal>
-          <div>
-            <dt>Format</dt>
-            <dd>Live seminar</dd>
-          </div>
-          <div>
-            <dt>Length</dt>
-            <dd>3 hours</dd>
-          </div>
-          <div>
-            <dt>Replay</dt>
-            <dd>Lifetime access</dd>
-          </div>
-          <div>
-            <dt>Next session</dt>
-            <dd data-placeholder>To be announced</dd>
-          </div>
-        </dl>
-
-        <div className="lp-seminar__cols">
+        </Display>
+        <div className="lp-card__grid">
+          <p className="lp-card__lead" data-reveal>
+            {adsFormula.lead}
+          </p>
+          <dl className="lp-card__facts" data-reveal>
+            <div>
+              <dt>Format</dt>
+              <dd>Live seminar</dd>
+            </div>
+            <div>
+              <dt>Length</dt>
+              <dd>3 hours</dd>
+            </div>
+            <div>
+              <dt>Replay</dt>
+              <dd>Lifetime access</dd>
+            </div>
+          </dl>
+        </div>
+        <div className="lp-card__cols">
           <div data-reveal>
-            <h3 className="lp-mini">You’ll learn</h3>
-            <ol className="lp-check">
+            <h3>You’ll learn</h3>
+            <ol>
               {adsFormula.learn.map((x) => (
                 <li key={x}>{cap(x.replace(/^How to /, ''))}</li>
               ))}
             </ol>
           </div>
           <div data-reveal>
-            <h3 className="lp-mini">Included</h3>
-            <ul className="lp-check">
+            <h3>Included</h3>
+            <ul>
               {adsFormula.includes.map((x) => (
                 <li key={x}>{x}</li>
               ))}
             </ul>
           </div>
           <div data-reveal>
-            <h3 className="lp-mini">For</h3>
-            <ul className="lp-check">
-              {adsFormula.forWho.slice(0, 3).map((x) => (
+            <h3>For</h3>
+            <ul>
+              {adsFormula.forWho.map((x) => (
                 <li key={x}>{x}</li>
               ))}
             </ul>
           </div>
         </div>
-
-        <div className="lp-seminar__cta" data-reveal>
-          <Btn href={mailto(`${adsFormula.name}: sign up`)} variant="dark">
-            Secure my spot
-          </Btn>
-          <p className="lp-small">{adsFormula.disclaimer}</p>
+        <div className="lp-card__cta" data-reveal>
+          <a className="lp-btn lp-btn--dark" href={mailto(`${adsFormula.name}: sign up`)}>
+            <Roll>Secure my spot</Roll>
+          </a>
+          <p>{adsFormula.disclaimer}</p>
         </div>
       </div>
     </section>
@@ -454,7 +637,7 @@ const FAQ: { q: string; a: string; list?: string[] }[] = [
   },
   {
     q: 'Can you handle everything, or just one part?',
-    a: 'Both. One channel, or the whole picture: branding, websites, content and paid campaigns.',
+    a: 'Both. One channel, or the whole picture: branding, design, websites, online shops, content and paid campaigns.',
   },
   { q: 'Who is the seminar for?', a: 'For people who want ads that pay off:', list: [...adsFormula.forWho] },
   {
@@ -473,45 +656,42 @@ const FAQ: { q: string; a: string; list?: string[] }[] = [
 function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="lp-block lp-faq" aria-labelledby="lp-faq-title">
-      <p className="lp-label" data-reveal>
-        FAQ
-      </p>
-      <div className="lp-block__body lp-faq__body">
-        <div className="lp-faq__head">
-          <Title id="lp-faq-title">Good questions.</Title>
-          <p data-reveal>
-            Something else? <a href={site.email.href}>Ask us directly.</a>
-          </p>
-        </div>
-        <ul className="lp-faq__list">
-          {FAQ.map((f, k) => (
-            <li key={f.q} className={open === k ? 'is-open' : ''} data-reveal>
-              <button aria-expanded={open === k} onClick={() => setOpen(open === k ? null : k)}>
+    <section id="faq" className="lp-sec lp-faq" aria-labelledby="lp-faq-title">
+      <div className="lp-faq__head">
+        <Display id="lp-faq-title">FAQ</Display>
+        <p data-reveal>
+          Something else? <a href={site.email.href}>Ask us directly.</a>
+        </p>
+      </div>
+      <ul className="lp-faq__list">
+        {FAQ.map((f, k) => (
+          <li key={f.q} className={open === k ? 'is-open' : ''} data-reveal>
+            <h3>
+              <button aria-expanded={open === k} aria-controls={`lp-faq-${k}`} onClick={() => setOpen(open === k ? null : k)}>
                 <span>{f.q}</span>
                 <Plus />
               </button>
-              <div className="lp-faq__a">
-                <div>
-                  <p>{f.a}</p>
-                  {f.list && (
-                    <ul>
-                      {f.list.map((x) => (
-                        <li key={x}>{x}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+            </h3>
+            <div className="lp-faq__a" id={`lp-faq-${k}`} role="region">
+              <div>
+                <p>{f.a}</p>
+                {f.list && (
+                  <ul>
+                    {f.list.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-/* ---------------- contact + footer: one dark ending ---------------- */
+/* ---------------- contact + footer ---------------- */
 
 function Newsletter() {
   const [email, setEmail] = useState('');
@@ -539,68 +719,80 @@ function Newsletter() {
   );
 }
 
-const ROUTE = ['A free call', 'A custom quote', 'We build and launch'];
-
 function Contact() {
+  const root = useRef<HTMLElement>(null);
   const year = new Date().getFullYear();
+
+  useGSAP(
+    () => {
+      if (!motionOn()) return;
+      const st = { trigger: '.lp-end__big', start: 'top bottom', end: 'bottom 75%', scrub: 0.8 };
+      gsap.fromTo('.lp-end__big span:first-child', { xPercent: -22, opacity: 0.2 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: st });
+      gsap.fromTo('.lp-end__big span:last-child', { xPercent: 22, opacity: 0.2 }, { xPercent: 0, opacity: 1, ease: 'none', scrollTrigger: st });
+    },
+    { scope: root },
+  );
+
   return (
-    <footer id="contact" className="lp-end" aria-labelledby="lp-end-title">
-      <div className="lp-end__inner">
-        <p className="lp-label lp-label--light" data-reveal>
-          Contact
-        </p>
-        <div className="lp-end__main">
-          <h2 id="lp-end-title" className="lp-end__title" data-split="lines">
-            Let’s build a brand <em>that converts.</em>
-          </h2>
-          <ol className="lp-end__route" aria-label="How it starts">
-            {ROUTE.map((r, i) => (
-              <li key={r} data-reveal>
-                <span>{i + 1}</span>
-                {r}
-              </li>
-            ))}
-          </ol>
-          <ul className="lp-end__ways">
-            <li data-reveal>
-              <a href={CONSULT}>
-                <span className="lp-end__k">E-mail</span>
-                <span className="lp-end__v">{site.email.label}</span>
-                <ArrowUpRight />
-              </a>
-            </li>
-            <li data-reveal>
-              <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">
-                <span className="lp-end__k">WhatsApp</span>
-                <span className="lp-end__v">{site.phone.label}</span>
-                <ArrowUpRight />
-              </a>
-            </li>
-          </ul>
+    <footer ref={root} id="contact" className="lp-end" aria-labelledby="lp-end-title">
+      <h2 id="lp-end-title" className="lp-end__big" aria-label="Let’s talk">
+        <span aria-hidden="true">Let’s</span>
+        <span aria-hidden="true">Talk</span>
+      </h2>
+
+      <div className="lp-end__grid">
+        <div className="lp-end__ask">
+          <p className="lp-end__line" data-reveal>
+            Let’s build a brand that converts.
+          </p>
+          <div data-reveal>
+            <h3>Have a question?</h3>
+            <a href={CONSULT}>{site.email.label}</a>
+          </div>
+          <div data-reveal>
+            <h3>Speak to someone?</h3>
+            <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">
+              {site.phone.label} <span className="lp-end__via">on WhatsApp</span>
+            </a>
+          </div>
+          <a className="lp-btn lp-btn--light" href={CONSULT} data-reveal>
+            <Roll>Book a free consultation</Roll>
+          </a>
         </div>
 
-        <div className="lp-end__foot">
-          <div className="lp-end__brand">
-            <Logo />
-          </div>
+        <nav className="lp-end__col" aria-label="Footer">
+          <h3>Go to</h3>
+          {LINKS.map((l) => (
+            <a key={l.id} href={`#${l.id}`} onClick={go(l.id)}>
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <div className="lp-end__col">
+          <h3>Contact</h3>
+          <a href={CONSULT}>E-mail</a>
+          <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">
+            WhatsApp <ArrowUpRight />
+          </a>
+          <a href={site.phone.href}>Call</a>
+        </div>
+        <div className="lp-end__col lp-end__col--news">
+          <h3>Newsletter</h3>
           <Newsletter />
         </div>
-        <div className="lp-end__legal">
-          <nav aria-label="Footer">
-            {LINKS.map((l) => (
-              <a key={l.id} href={`#${l.id}`} onClick={go(l.id)}>
-                {l.label}
-              </a>
-            ))}
-          </nav>
-          <span>© {year} Studio 81 Marketing</span>
-          <span>
-            Site by{' '}
-            <a href={site.builtBy.href} target="_blank" rel="noopener">
-              {site.builtBy.label}
-            </a>
-          </span>
-        </div>
+      </div>
+
+      <div className="lp-end__legal">
+        <a href="#top" className="lp-end__logo" onClick={go('top')} aria-label="Studio 81 Marketing, back to top">
+          <Logo />
+        </a>
+        <span>© {year} Studio 81 Marketing</span>
+        <span>
+          Site by{' '}
+          <a href={site.builtBy.href} target="_blank" rel="noopener">
+            {site.builtBy.label}
+          </a>
+        </span>
       </div>
     </footer>
   );
@@ -622,20 +814,23 @@ export function Landing() {
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
     // deep links such as /#faq
-    const hash = window.location.hash.slice(1);
+    // (main.tsx holds the hash of a deep link back until the page is built; see there)
+    const held = window as unknown as { __s81Hash?: string };
+    const hash = (held.__s81Hash ?? window.location.hash).slice(1);
     let hid = 0;
     if (hash && document.getElementById(hash)) {
       hid = window.setTimeout(() => {
         const el = document.getElementById(hash);
         const l = getLenis();
-        if (el && l) l.scrollTo(el, { immediate: true, offset: -24 });
+        if (el && l) l.scrollTo(el, { immediate: true, offset: -8 });
         else el?.scrollIntoView();
+        held.__s81Hash = undefined;
+        history.replaceState(history.state, '', `#${hash}`);
       }, 120);
     }
     // keep triggers right when content height changes (fonts, accordions)
     const ro = new ResizeObserver(() => {
       window.clearTimeout(tid);
-      window.clearTimeout(hid);
       tid = window.setTimeout(() => {
         const h = root.current?.offsetHeight ?? 0;
         if (Math.abs(h - last) < 2) return;
@@ -647,6 +842,7 @@ export function Landing() {
     return () => {
       ro.disconnect();
       window.clearTimeout(tid);
+      window.clearTimeout(hid);
       if (lenis) stopSmoothScroll();
       document.documentElement.classList.remove('is-landing');
     };
@@ -660,6 +856,7 @@ export function Landing() {
       <Nav />
       <Hero />
       <main id="main" tabIndex={-1}>
+        <Work />
         <Services />
         <Approach />
         <Seminar />

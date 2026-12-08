@@ -39,7 +39,7 @@ export const site = {
   name: 'Studio81 Marketing',
   shortName: 'Studio81',
   /** From studio81marketing.com */
-  description: 'Studio 81 Marketing builds brands that convert: branding, websites and SEO, content, social media, newsletters and paid advertising.',
+  description: 'Studio 81 Marketing builds brands that convert: branding, graphic design, posters and advertising, websites, online shops, content, social media and newsletters.',
   email: { label: 'ida@studio81marketing.com', href: 'mailto:ida@studio81marketing.com', placeholder: false },
   phone: { label: '+971 50 893 0216', href: 'tel:+971508930216', placeholder: false },
   whatsapp: { label: 'WhatsApp', href: 'https://wa.me/971508930216', placeholder: false },

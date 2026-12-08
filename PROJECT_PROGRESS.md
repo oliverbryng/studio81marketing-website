@@ -101,3 +101,24 @@ Older list: Real headline/positioning approval, service list (names, categories,
 - For everyone: a step rail (right side on desktop, four bars under the nav on phones) shows where you
   are and jumps to a step on click; each caption has a short line under it; caption lines stagger in;
   scrub smoothing 0.6.
+
+## v14: full redesign after rno1.com (2026-12-08)
+- Brief: recreate the design language of https://www.rno1.com/ for Studio81 (no copied branding,
+  copy or assets). Kept React, the content and the 3D hero.
+- Look: black and near-black (#1c1b1e) sections, giant grey uppercase condensed titles
+  (Big Shoulders Display, the one new dependency), Geist body, Geist Mono labels, one champagne
+  accent #d9c4a1. 8 px buttons whose label rolls up on hover.
+- Order: Hero (3D story, small H1 bottom left, "What we do" bottom right) / What we make (2 x 2
+  large CSS-drawn format visuals: poster, website, online shop, identity, all branded "your
+  brand", no clients) / Services (10 services, the one at mid-screen lights up, sticky panel
+  with number and text) / Approach (giant title, statement that fills in, values, 3 steps) /
+  Ads Formula (light card that scales up as it enters) / FAQ (sticky title + accordion) /
+  footer (giant LET'S / TALK sliding in, contact, links, newsletter, Site by OKD Web).
+- Nav: logo left, links right, champagne "Let's talk" pill; hides on scroll down, returns on
+  scroll up; full-screen menu with big condensed links on phones.
+- New: src/components/landing/ShowcaseArt.tsx, src/styles/showcase.css, data-split="rise".
+- Fix: reloading the page could crash inside ScrollTrigger.refresh() (split-text triggers made
+  while pinned/timeline triggers were still unmeasured). useReveals now waits for fonts and a
+  frame; data-fill no longer auto-splits; deep links (/#faq) hold the hash in main.tsx until the
+  page is built.
+- SEO: title and description now say "Building brands that convert" and list the services.

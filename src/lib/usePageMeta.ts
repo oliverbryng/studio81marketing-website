@@ -14,7 +14,7 @@ function setMeta(selector: string, attr: 'name' | 'property', key: string, value
 /** Per-page title, description and Open Graph tags. */
 export function usePageMeta(title: string | null, description: string = site.description) {
   useEffect(() => {
-    const full = title ? `${title} — ${site.name}` : `${site.name} — Marketing that earns attention`;
+    const full = title ? `${title} — ${site.name}` : `${site.name} — Building brands that convert`;
     document.title = full;
     setMeta('meta[name="description"]', 'name', 'description', description);
     setMeta('meta[property="og:title"]', 'property', 'og:title', full);
