@@ -188,3 +188,6 @@ Older list: Real headline/positioning approval, service list (names, categories,
 
 ## v25
 - Work-kort har Unsplash-bilder (tillfälliga).
+
+## v26
+- "Book a free consultation" borttagen (hero + kontakt).

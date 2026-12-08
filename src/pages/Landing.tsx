@@ -208,9 +208,6 @@ function Hero() {
           newsletters and ads, from one studio that understands the link between marketing and sales.
         </h1>
         <div className="lp-hero__actions">
-          <a className="lp-hero__link" href={CONSULT}>
-            Book a free consultation
-          </a>
           <a className="lp-btn lp-btn--glass" href="#work" onClick={go('work')}>
             <Roll>What we do</Roll>
           </a>
@@ -497,9 +494,6 @@ function Contact() {
               {site.phone.label} <span className="lp-end__via">on WhatsApp</span>
             </a>
           </div>
-          <a className="lp-btn lp-btn--light" href={CONSULT} data-reveal>
-            <Roll>Book a free consultation</Roll>
-          </a>
         </div>
 
         <nav className="lp-end__col" aria-label="Footer">
