@@ -338,7 +338,14 @@ function Services() {
 
 /* ---------------- the seminar: one light card ---------------- */
 
-const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+/** The card's text, kept short. The full details stay in site.ts (and in the FAQ). */
+const SEMINAR = {
+  lead: 'A 3-hour live seminar on Facebook & Instagram ads. Less guessing, less wasted budget.',
+  learn: ['Build campaigns from scratch', 'Reach the right audience', 'Write ads that stop the scroll'],
+  includes: ['3-hour live seminar', 'Workbook & checklist', 'Lifetime replay', 'Live Q&A'],
+  forWho: ['Business owners', 'Freelancers & agencies', 'Entrepreneurs'],
+  note: 'Educational. Results vary by business and budget.',
+};
 
 function Seminar() {
   const card = useRef<HTMLDivElement>(null);
@@ -373,7 +380,7 @@ function Seminar() {
         </Display>
         <div className="lp-card__grid">
           <p className="lp-card__lead" data-reveal>
-            {adsFormula.lead}
+            {SEMINAR.lead}
           </p>
           <dl className="lp-card__facts" data-reveal>
             <div>
@@ -394,15 +401,15 @@ function Seminar() {
           <div data-reveal>
             <h3>You’ll learn</h3>
             <ol>
-              {adsFormula.learn.map((x) => (
-                <li key={x}>{cap(x.replace(/^How to /, ''))}</li>
+              {SEMINAR.learn.map((x) => (
+                <li key={x}>{x}</li>
               ))}
             </ol>
           </div>
           <div data-reveal>
             <h3>Included</h3>
             <ul>
-              {adsFormula.includes.map((x) => (
+              {SEMINAR.includes.map((x) => (
                 <li key={x}>{x}</li>
               ))}
             </ul>
@@ -410,7 +417,7 @@ function Seminar() {
           <div data-reveal>
             <h3>For</h3>
             <ul>
-              {adsFormula.forWho.map((x) => (
+              {SEMINAR.forWho.map((x) => (
                 <li key={x}>{x}</li>
               ))}
             </ul>
@@ -420,7 +427,7 @@ function Seminar() {
           <a className="lp-btn lp-btn--dark" href={mailto(`${adsFormula.name}: sign up`)}>
             <Roll>Secure my spot</Roll>
           </a>
-          <p>{adsFormula.disclaimer}</p>
+          <p>{SEMINAR.note}</p>
         </div>
       </div>
     </section>

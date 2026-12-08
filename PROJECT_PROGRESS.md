@@ -162,3 +162,8 @@ Older list: Real headline/positioning approval, service list (names, categories,
   BRANDS). Services: ten names in two columns + Start a project. FAQ: plus on the left, no lines.
   Approach removed; its values and steps are now FAQ answers.
 - Removed: ShowcaseArt.tsx, showcase.css.
+
+## v19: beige accent, shorter seminar card (2026-12-08)
+- Accent is beige #d9c4a1 again instead of RNO1's purple (Let's talk with dark text).
+- The Ads Formula card keeps its design with shorter text (SEMINAR in Landing.tsx); the full
+  details stay in site.ts and the FAQ.
