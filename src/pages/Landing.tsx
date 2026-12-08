@@ -313,26 +313,64 @@ const SEMINAR = {
 
 /** Studio81's own Ads Formula video, from studio81marketing.com/adsformula (1080p). */
 const SEMINAR_VIDEO = {
-  src: 'https://video.wixstatic.com/video/86781c_521b5a9932574b328bf8a7d63dbb6aec/1080p/mp4/file.mp4',
+  hd: 'https://video.wixstatic.com/video/86781c_521b5a9932574b328bf8a7d63dbb6aec/1080p/mp4/file.mp4',
+  /** Studio81's 4K original (172 MB .mov): only used where the screen can show more than 1080p. */
+  uhd: 'https://video.wixstatic.com/video/86781c_521b5a9932574b328bf8a7d63dbb6aec/file',
+  /** Studio81's real sign-up page for the seminar. */
+  signup: 'https://www.studio81marketing.com/adsformula',
 };
 
 function Seminar() {
   const card = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
 
-  // Play (muted, as browsers require for autoplay) while the card is on screen; pause when it leaves.
   useEffect(() => {
     const v = video.current;
     if (!v) return;
+
+    // Quality: 4K original only when the video box is wider than 1080p in real pixels.
+    const px = v.getBoundingClientRect().width * (window.devicePixelRatio || 1);
+    v.src = px > 1920 ? SEMINAR_VIDEO.uhd : SEMINAR_VIDEO.hd;
+    const fallback = () => {
+      if (v.src !== SEMINAR_VIDEO.hd) v.src = SEMINAR_VIDEO.hd;
+    };
+    v.addEventListener('error', fallback);
+
+    // Sound: try to play with sound. Browsers only allow that after the visitor has
+    // clicked or tapped the page once; if blocked, play muted and turn sound on at the first tap.
+    let userMuted = false;
+    const onVolume = () => {
+      if (v.muted && !v.paused) userMuted = true;
+    };
+    const unmuteOnTap = () => {
+      if (!userMuted && !v.paused) v.muted = false;
+    };
+    const play = () => {
+      if (!userMuted) v.muted = false;
+      v.play().catch(() => {
+        v.muted = true;
+        v.play().catch(() => {});
+        window.addEventListener('pointerdown', unmuteOnTap, { once: true });
+        window.addEventListener('keydown', unmuteOnTap, { once: true });
+      });
+    };
+
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) v.play().catch(() => {});
+        if (e.isIntersecting) play();
         else v.pause();
       },
       { threshold: 0.5 },
     );
     io.observe(v);
-    return () => io.disconnect();
+    v.addEventListener('volumechange', onVolume);
+    return () => {
+      io.disconnect();
+      v.removeEventListener('error', fallback);
+      v.removeEventListener('volumechange', onVolume);
+      window.removeEventListener('pointerdown', unmuteOnTap);
+      window.removeEventListener('keydown', unmuteOnTap);
+    };
   }, []);
   useGSAP(
     () => {
@@ -366,9 +404,7 @@ function Seminar() {
         <div className="lp-card__video" data-reveal>
           <video
             ref={video}
-            src={SEMINAR_VIDEO.src}
             controls
-            muted
             loop
             playsInline
             preload="auto"
@@ -421,7 +457,7 @@ function Seminar() {
           </div>
         </div>
         <div className="lp-card__cta" data-reveal>
-          <a className="lp-btn lp-btn--dark" href={mailto(`${adsFormula.name}: sign up`)}>
+          <a className="lp-btn lp-btn--dark" href={SEMINAR_VIDEO.signup} target="_blank" rel="noopener noreferrer">
             <Roll>Secure my spot</Roll>
           </a>
           <p>{SEMINAR.note}</p>

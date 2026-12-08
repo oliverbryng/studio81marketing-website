@@ -198,3 +198,7 @@ Older list: Real headline/positioning approval, service list (names, categories,
 ## v28
 - Clients-sektion borttagen (loggor kommer senare längst ner).
 - Ads Formula-video autospelar ljudlöst i vy, pausar utanför.
+
+## v29
+- Video: ljud vid autoplay (efter första interaktion), 4K på högupplösta skärmar.
+- Secure my spot -> studio81marketing.com/adsformula.
