@@ -182,3 +182,6 @@ Older list: Real headline/positioning approval, service list (names, categories,
 
 ## v23
 - Fix: mobilmenyn visade sidan bakom efter scroll; nu helsvart överlägg.
+
+## v24
+- Mobilmenyns bakgrund kommer direkt tillsammans med texten.
