@@ -2,7 +2,7 @@
 /*
  * Landing page, v14: a dark, editorial agency page.
  * Black and near-black sections, giant grey condensed display titles, small calm body copy,
- * large pictures, one beige accent (#d9c4a1), black and graphite (#1d1c1f) sections like rno1.com.
+ * large pictures, white as the only accent, black and graphite (#1d1c1f) sections like rno1.com.
  * The hero is one full-screen film (a placeholder until the video arrives).
  */
 
@@ -21,7 +21,7 @@ html.is-landing body {
   --grey-d: #54585d; /* display grey: large text only */
   --dim: rgba(255, 255, 255, 0.36);
   --line: rgba(255, 255, 255, 0.12);
-  --accent: #d9c4a1;
+  --accent: #fff;
   --font-condensed: 'Big Shoulders Display Variable', 'Arial Narrow', 'Roboto Condensed', sans-serif;
   --pad: clamp(20px, 2.25vw, 32px);
   --sec: clamp(96px, 11vw, 168px);
@@ -93,7 +93,7 @@ html.is-landing body {
 }
 .lp-btn--glass:hover { background: #fff; color: #000; }
 .lp-btn--light { background: #fff; color: #000; }
-.lp-btn--light:hover { background: var(--accent); color: #111; }
+.lp-btn--light:hover { background: #d4d5da; color: #111; }
 .lp-btn--dark { background: #111; color: #fff; }
 .lp-btn--dark:hover { background: #000; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7); }
 
@@ -173,7 +173,7 @@ a:focus-visible .lp-roll > span { transform: translateY(-100%); }
   font-size: 1rem;
   transition: background-color 0.4s, color 0.4s;
 }
-.lp-nav__cta:hover { background: #fff; color: #000; }
+.lp-nav__cta:hover { background: #d4d5da; color: #000; }
 .lp-nav__toggle { display: none; position: relative; z-index: 2; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); }
 .lp-nav__toggle i { position: absolute; left: 14px; right: 14px; height: 1.5px; background: currentColor; transition: transform 0.5s var(--ease); }
 .lp-nav__toggle i:first-child { top: 18px; }
@@ -567,7 +567,7 @@ a:focus-visible .lp-roll > span { transform: translateY(-100%); }
 .lp-news input::placeholder { color: rgba(255, 255, 255, 0.45); }
 .lp-news input:focus { box-shadow: inset 0 0 0 1px var(--accent); }
 .lp-news button { flex: none; height: 48px; padding: 0 20px; border-radius: 8px; background: #fff; color: #000; transition: background-color 0.4s; }
-.lp-news button:hover { background: var(--accent); }
+.lp-news button:hover { background: #d4d5da; }
 
 .lp-end__legal {
   display: flex;

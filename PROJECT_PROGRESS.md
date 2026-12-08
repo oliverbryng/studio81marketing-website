@@ -176,3 +176,6 @@ Older list: Real headline/positioning approval, service list (names, categories,
 
 ## v21: FAQ removed (2026-12-08)
 - The FAQ section, its nav/footer link and its CSS are gone.
+
+## v22: white accent (2026-12-08)
+- Beige removed; the accent is white (Let's talk white with dark text, light grey on hover).
