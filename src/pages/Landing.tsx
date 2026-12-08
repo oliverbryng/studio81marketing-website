@@ -1,16 +1,14 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { adsFormula, industries, services, site } from '../content/site';
 import { gsap, ScrollTrigger, SplitText, useGSAP } from '../lib/gsap';
-import { hasWebGL, motionOn, prefersReducedMotion } from '../lib/env';
+import { motionOn, prefersReducedMotion } from '../lib/env';
 import { getLenis, scrollToElement, startSmoothScroll, stopSmoothScroll } from '../lib/scroll';
 import { useReveals } from '../lib/useReveals';
 import { usePageMeta } from '../lib/usePageMeta';
-import type { BackdropSignal } from '../components/landing/HeroBackdrop';
+import HeroStage, { type HeroSignal } from '../components/landing/HeroStage';
 import { ArrowUpRight, Logo, mailto, Plus } from '../components/landing/bits';
 import { ShowcaseArt, type ArtKind } from '../components/landing/ShowcaseArt';
 import '../styles/landing.css';
-
-const HeroBackdrop = lazy(() => import('../components/landing/HeroBackdrop'));
 
 const LINKS = [
   { id: 'work', label: 'Work' },
@@ -27,16 +25,6 @@ function go(id: string) {
     e.preventDefault();
     scrollToElement(`#${id}`, id === 'top' ? 0 : -8);
   };
-}
-
-class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
 }
 
 /** A giant, grey, uppercase section title (the page's display voice). Letters rise in on scroll. */
@@ -172,8 +160,7 @@ function Hero() {
   const reduced = prefersReducedMotion();
   // /?story=0.4 freezes the scene at a point in the story (for screenshots)
   const forced = new URLSearchParams(window.location.search).get('story');
-  const signal = useRef<BackdropSignal>({ intro: reduced || forced ? 1 : 0, p: Number(forced ?? 0) }).current;
-  const [webgl] = useState(hasWebGL);
+  const signal = useRef<HeroSignal>({ intro: reduced || forced ? 1 : 0, p: Number(forced ?? 0) }).current;
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(true);
   const [step, setStep] = useState(-1);
@@ -297,14 +284,7 @@ function Hero() {
       aria-labelledby="lp-hero-title"
     >
       <div ref={media} className={`lp-hero__media${ready ? ' is-ready' : ''}`} aria-hidden="true">
-        <div className="lp-hero__fallback" />
-        {webgl && (
-          <Boundary>
-            <Suspense fallback={null}>
-              <HeroBackdrop signal={signal} active={active} reduced={reduced} onReady={() => setReady(true)} />
-            </Suspense>
-          </Boundary>
-        )}
+        <HeroStage signal={signal} active={active} reduced={reduced} onReady={() => setReady(true)} />
         <div className="lp-hero__shade" />
       </div>
 
@@ -353,28 +333,31 @@ function Hero() {
   );
 }
 
-/* ---------------- work: what we make, as big visuals ---------------- */
+/* ---------------- work: what we do, one big visual per service ---------------- */
 
+/** Studio81's six services (studio81marketing.com), each in one short line. */
 const WORK: { art: ArtKind; name: string; line: string }[] = [
-  { art: 'poster', name: 'Posters & Advertising', line: 'Campaigns for print, outdoor and social.' },
-  { art: 'web', name: 'Websites', line: 'Responsive sites, built to be found and to convert.' },
-  { art: 'shop', name: 'Online Shops', line: 'E-commerce that makes buying the easy part.' },
-  { art: 'identity', name: 'Branding & Identity', line: 'Visual identities people recognise and trust.' },
+  { art: 'web', name: 'Web Design & SEO', line: 'Websites that get found and turn visitors into customers.' },
+  { art: 'identity', name: 'Branding & Graphic Design', line: 'A clear look that people recognise and trust.' },
+  { art: 'mail', name: 'Newsletters & Lead Generation', line: 'E-mails that win new leads and turn them into customers.' },
+  { art: 'social', name: 'Social Media Management', line: 'A clear plan that grows your audience.' },
+  { art: 'content', name: 'Content Creation', line: 'Photo and video that gets your brand noticed.' },
+  { art: 'poster', name: 'Advertising', line: 'Paid ads that reach the right people and pay back.' },
 ];
 
 function Work() {
   return (
     <section id="work" className="lp-sec lp-work" aria-labelledby="lp-work-title">
-      <Display id="lp-work-title">What we make</Display>
+      <Display id="lp-work-title">What we do</Display>
       <ul className="lp-work__grid">
         {WORK.map((w, i) => (
           <li key={w.art} className="lp-tile">
-            <a href="#services" onClick={go('services')} aria-label={`${w.name}: see services`}>
+            <a href="#services" onClick={go('services')}>
               <div className="lp-tile__media" data-reveal="mask">
                 <div className="lp-tile__inner" data-mask-inner>
                   <ShowcaseArt kind={w.art} />
                 </div>
-                <span className="lp-tile__tag">Format {String(i + 1).padStart(2, '0')}</span>
+                <span className="lp-tile__tag">{String(i + 1).padStart(2, '0')}</span>
               </div>
               <p className="lp-tile__cap" data-reveal>
                 <strong>{w.name}</strong> {w.line}

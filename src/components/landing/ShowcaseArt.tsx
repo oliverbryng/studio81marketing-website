@@ -1,40 +1,12 @@
 import '../../styles/showcase.css';
 
 /*
- * Showcase visuals for "What we make", drawn in HTML/CSS (no stock photos, no client work).
- * Each one shows a format Studio81 designs, branded "your brand" so nobody mistakes it for a real client.
- * Everything scales with the tile through container query units.
+ * Visuals for "What we do": one per Studio81 service, drawn in HTML/CSS (no stock photos, no client work).
+ * Everything is branded "your brand" so nobody mistakes it for a real client.
+ * Each composition scales with its tile through container query units.
  */
 
-export type ArtKind = 'poster' | 'web' | 'shop' | 'identity';
-
-function Poster() {
-  return (
-    <div className="art art--poster">
-      <div className="pst pst--back">
-        <span>81</span>
-      </div>
-      <div className="pst">
-        <span className="pst__top">
-          <i>New season</i>
-          <i>01</i>
-        </span>
-        <span className="pst__big">
-          Stop
-          <br />
-          the
-          <br />
-          scroll.
-        </span>
-        <span className="pst__row">
-          <i>Now open</i>
-          <i>yourbrand.com</i>
-        </span>
-      </div>
-      <div className="art__floor" />
-    </div>
-  );
-}
+export type ArtKind = 'web' | 'identity' | 'mail' | 'social' | 'content' | 'poster';
 
 function Web() {
   return (
@@ -76,35 +48,14 @@ function Web() {
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-function Shop() {
-  return (
-    <div className="art art--shop">
-      <div className="shp-grid">
-        {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="shp-grid__item">
-            <span />
-            <i />
-          </div>
-        ))}
-      </div>
-      <div className="shp-phone">
-        <div className="shp-phone__img">
-          <div className="shp-bottle" />
-        </div>
-        <b>Signature serum</b>
-        <small>Hydrating · 30 ml</small>
-        <div className="shp-chips">
-          <i className="is-on">30 ml</i>
-          <i>50 ml</i>
-        </div>
-        <div className="shp-btn">Add to bag</div>
-      </div>
-      <div className="shp-toast">
-        <span>✓</span> Order confirmed
+      <div className="srch">
+        <span className="srch__q">
+          <i>⌕</i> your brand
+        </span>
+        <span className="srch__hit">
+          <b>Your Brand</b>
+          <small>yourbrand.com</small>
+        </span>
       </div>
     </div>
   );
@@ -133,9 +84,114 @@ function Identity() {
   );
 }
 
+function Mail() {
+  return (
+    <div className="art art--mail">
+      <div className="inbox">
+        {['Welcome to the list', 'New in: the spring edit', 'Your guide is ready'].map((t, i) => (
+          <div key={t} className={`inbox__row${i === 1 ? ' is-new' : ''}`}>
+            <span className="inbox__dot" />
+            <b>Your Brand</b>
+            <span>{t}</span>
+          </div>
+        ))}
+      </div>
+      <div className="sign">
+        <h4>
+          Join the
+          <br />
+          list.
+        </h4>
+        <span className="sign__field">your@email.com</span>
+        <span className="sign__btn">Subscribe</span>
+      </div>
+    </div>
+  );
+}
+
+function Social() {
+  return (
+    <div className="art art--social">
+      <div className="soc-phone">
+        <div className="soc-head">
+          <span className="soc-av">yb</span>
+          <b>yourbrand</b>
+          <em>Follow</em>
+        </div>
+        <div className="soc-img">
+          <span>
+            Out
+            <br />
+            now.
+          </span>
+        </div>
+        <div className="soc-bar">
+          <i>♥</i>
+          <i>◌</i>
+          <i>➤</i>
+        </div>
+        <span className="soc-line" />
+        <span className="soc-line soc-line--short" />
+      </div>
+      <div className="soc-chip soc-chip--a">♥ New likes</div>
+      <div className="soc-chip soc-chip--b">+ New followers</div>
+    </div>
+  );
+}
+
+function Content() {
+  return (
+    <div className="art art--content">
+      <div className="cam">
+        <div className="cam__scene">
+          <div className="cam__obj" />
+        </div>
+        <span className="cam__c cam__c--tl" />
+        <span className="cam__c cam__c--tr" />
+        <span className="cam__c cam__c--bl" />
+        <span className="cam__c cam__c--br" />
+        <span className="cam__rec">
+          <i /> REC
+        </span>
+        <span className="cam__tc">00:00:12:08</span>
+        <span className="cam__fmt">4K · 24 fps</span>
+        <span className="cam__focus" />
+      </div>
+    </div>
+  );
+}
+
+function Poster() {
+  return (
+    <div className="art art--poster">
+      <div className="pst pst--back">
+        <span>81</span>
+      </div>
+      <div className="pst">
+        <span className="pst__top">
+          <i>New season</i>
+          <i>01</i>
+        </span>
+        <span className="pst__big">
+          Stop
+          <br />
+          the
+          <br />
+          scroll.
+        </span>
+        <span className="pst__row">
+          <i>Now open</i>
+          <i>yourbrand.com</i>
+        </span>
+      </div>
+      <div className="art__floor" />
+    </div>
+  );
+}
+
+const ART: Record<ArtKind, () => React.JSX.Element> = { web: Web, identity: Identity, mail: Mail, social: Social, content: Content, poster: Poster };
+
 export function ShowcaseArt({ kind }: { kind: ArtKind }) {
-  if (kind === 'poster') return <Poster />;
-  if (kind === 'web') return <Web />;
-  if (kind === 'shop') return <Shop />;
-  return <Identity />;
+  const A = ART[kind];
+  return <A />;
 }

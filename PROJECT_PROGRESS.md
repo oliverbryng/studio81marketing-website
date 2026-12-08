@@ -122,3 +122,16 @@ Older list: Real headline/positioning approval, service list (names, categories,
   frame; data-fill no longer auto-splits; deep links (/#faq) hold the hash in main.tsx until the
   page is built.
 - SEO: title and description now say "Building brands that convert" and list the services.
+
+## v15: six services and a hero without 3D (2026-12-08)
+- What we do now shows Studio81's six services in short, plain lines: Web Design & SEO,
+  Branding & Graphic Design, Newsletters & Lead Generation, Social Media Management, Content
+  Creation, Advertising. New CSS visuals for mail, social and content (ShowcaseArt.tsx).
+- Hero: the WebGL scene is gone. New `HeroStage.tsx` + `hero-stage.css`: a giant STUDIO81
+  wordmark ("81" in champagne) with the six service cards on a carousel in CSS 3D perspective
+  (reflections, a light sweep, pointer tilt, slow bob). Intro: letters rise, cards deal in while
+  the ring spins up. The pinned scroll turns the ring to each step's card (Branding,
+  Advertising, Web & SEO + Social) and fans all six out for Growth. One gsap.ticker writes the
+  transforms; paused off-screen; reduced motion swaps still steps.
+- Removed: HeroBackdrop.tsx, product.ts, nature.ts, screens.ts (a night-studio 3D version was
+  tried first and dropped). three/R3F stay for the other pages.
