@@ -152,3 +152,13 @@ Older list: Real headline/positioning approval, service list (names, categories,
 - Section titles are smaller (clamp max 9.5rem instead of 15rem).
 - New "Brands we have helped" row under Approach: six marked placeholders until Studio81 sends
   real client logos (fill BRANDS in Landing.tsx). No invented names.
+
+## v18: back to rno1.com in everything (2026-12-08)
+- Colours like rno1.com: graphite #1d1c1f (hero, Clients, footer) and black (What we do,
+  Services, FAQ), heavy grey titles #54585d (weight 800), purple #9747ff on Let's talk, light
+  card #d4d5da. No fades between sections.
+- What we do: six image placeholders (fill `img` in WORK). Clients (like RNO1 Partnerships):
+  full-width title, one line about the industries, four grey logo tiles (placeholders; fill
+  BRANDS). Services: ten names in two columns + Start a project. FAQ: plus on the left, no lines.
+  Approach removed; its values and steps are now FAQ answers.
+- Removed: ShowcaseArt.tsx, showcase.css.

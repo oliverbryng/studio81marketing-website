@@ -6,13 +6,12 @@ import { getLenis, scrollToElement, startSmoothScroll, stopSmoothScroll } from '
 import { useReveals } from '../lib/useReveals';
 import { usePageMeta } from '../lib/usePageMeta';
 import { ArrowUpRight, Logo, mailto, Plus } from '../components/landing/bits';
-import { ShowcaseArt, type ArtKind } from '../components/landing/ShowcaseArt';
 import '../styles/landing.css';
 
 const LINKS = [
   { id: 'work', label: 'Work' },
+  { id: 'clients', label: 'Clients' },
   { id: 'services', label: 'Services' },
-  { id: 'approach', label: 'Approach' },
   { id: 'ads-formula', label: 'Ads Formula' },
   { id: 'faq', label: 'FAQ' },
 ];
@@ -175,16 +174,6 @@ function Hero() {
         .from('.lp-hero__media', { opacity: 0, scale: 1.06, duration: 2.4, ease: 'power3.out' }, 0)
         .from(split.lines, { yPercent: 110, duration: 1.4, stagger: 0.08 }, 0.3)
         .from('.lp-hero__actions > *', { opacity: 0, y: 18, duration: 1.1, stagger: 0.08 }, 0.6);
-
-      // scrolling away: the film eases back and fades into the black page
-      gsap
-        .timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-        })
-        .to('.lp-hero__media', { scale: 0.94, yPercent: 8, borderRadius: 18 }, 0)
-        .to('.lp-hero__fade', { opacity: 1 }, 0)
-        .to('.lp-hero__foot', { opacity: 0, y: -40 }, 0);
     },
     { scope: root },
   );
@@ -213,7 +202,6 @@ function Hero() {
         )}
         <div className="lp-hero__shade" />
       </div>
-      <div className="lp-hero__fade" aria-hidden="true" />
 
       <div className="lp-hero__foot">
         <h1 id="lp-hero-title" className="lp-hero__title">
@@ -233,16 +221,16 @@ function Hero() {
   );
 }
 
-/* ---------------- work: what we do, one big visual per service ---------------- */
+/* ---------------- work: what we do, one big picture per service ---------------- */
 
-/** Studio81's six services (studio81marketing.com), each in one short line. */
-const WORK: { art: ArtKind; name: string; line: string }[] = [
-  { art: 'web', name: 'Web Design & SEO', line: 'Websites that get found and turn visitors into customers.' },
-  { art: 'identity', name: 'Branding & Graphic Design', line: 'A clear look that people recognise and trust.' },
-  { art: 'mail', name: 'Newsletters & Lead Generation', line: 'E-mails that win new leads and turn them into customers.' },
-  { art: 'social', name: 'Social Media Management', line: 'A clear plan that grows your audience.' },
-  { art: 'content', name: 'Content Creation', line: 'Photo and video that gets your brand noticed.' },
-  { art: 'poster', name: 'Advertising', line: 'Paid ads that reach the right people and pay back.' },
+/** Studio81's six services, each in one short line. Pictures are placeholders until Studio81 sends real ones. */
+const WORK: { name: string; line: string; img?: string }[] = [
+  { name: 'Web Design & SEO', line: 'Websites that get found and turn visitors into customers.' },
+  { name: 'Branding & Graphic Design', line: 'A clear look that people recognise and trust.' },
+  { name: 'Newsletters & Lead Generation', line: 'E-mails that win new leads and turn them into customers.' },
+  { name: 'Social Media Management', line: 'A clear plan that grows your audience.' },
+  { name: 'Content Creation', line: 'Photo and video that gets your brand noticed.' },
+  { name: 'Advertising', line: 'Paid ads that reach the right people and pay back.' },
 ];
 
 function Work() {
@@ -250,14 +238,19 @@ function Work() {
     <section id="work" className="lp-sec lp-work" aria-labelledby="lp-work-title">
       <Display id="lp-work-title">What we do</Display>
       <ul className="lp-work__grid">
-        {WORK.map((w, i) => (
-          <li key={w.art} className="lp-tile">
+        {WORK.map((w) => (
+          <li key={w.name} className="lp-tile">
             <a href="#services" onClick={go('services')}>
               <div className="lp-tile__media" data-reveal="mask">
                 <div className="lp-tile__inner" data-mask-inner>
-                  <ShowcaseArt kind={w.art} />
+                  {w.img ? (
+                    <img src={w.img} alt="" loading="lazy" />
+                  ) : (
+                    <div className="lp-ph" data-placeholder>
+                      <span>Image placeholder</span>
+                    </div>
+                  )}
                 </div>
-                <span className="lp-tile__tag">{String(i + 1).padStart(2, '0')}</span>
               </div>
               <p className="lp-tile__cap" data-reveal>
                 <strong>{w.name}</strong> {w.line}
@@ -275,131 +268,70 @@ function Work() {
   );
 }
 
-/* ---------------- services: a list you read down ---------------- */
+/* ---------------- clients: who we work with + logos (placeholders until Studio81 sends them) ---------------- */
 
-/** Studio81's ten services, each in one short line. */
-const SERVICES: { name: string; text: string }[] = [
-  { name: 'Branding', text: 'A logo and look people remember.' },
-  { name: 'Graphic design', text: 'One look on everything you put out.' },
-  { name: 'Posters & campaigns', text: 'Visuals made to be noticed.' },
-  { name: 'Paid ads', text: 'Ads that reach the right people.' },
-  { name: 'Websites & SEO', text: 'Sites that get found and sell.' },
-  { name: 'Online shops', text: 'Easy to browse, easy to buy.' },
-  { name: 'Social media', text: 'A clear plan that grows your audience.' },
-  { name: 'Content', text: 'Photo and video for every channel.' },
-  { name: 'Newsletters & leads', text: 'E-mails that turn leads into customers.' },
-  { name: 'Marketing materials', text: 'Print and promo for launches and events.' },
-];
-
-function Services() {
-  return (
-    <section id="services" className="lp-sec lp-services" aria-labelledby="lp-services-title">
-      <div className="lp-head">
-        <Display id="lp-services-title">One studio. Every channel.</Display>
-        <a className="lp-btn lp-btn--outline" href={CONSULT}>
-          <Roll>Start a project</Roll>
-        </a>
-      </div>
-      <ol className="lp-svcs">
-        {SERVICES.map((x, i) => (
-          <li key={x.name} className="lp-svc" data-reveal>
-            <span className="lp-svc__n">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{x.name}</h3>
-            <p>{x.text}</p>
-          </li>
-        ))}
-      </ol>
-      <div className="lp-industries" data-reveal>
-        <span className="lp-kicker">Industries</span>
-        <ul>
-          {industries.map((x) => (
-            <li key={x}>{x}</li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- approach ---------------- */
-
-const VALUES = [
-  { k: 'Clarity', v: 'Understood in seconds.' },
-  { k: 'Creativity', v: 'Work that stands out.' },
-  { k: 'Consistency', v: 'One brand everywhere.' },
-  { k: 'ROI', v: 'Measured in results.' },
-];
-const ROUTE = [
-  { k: 'Free call', v: 'Your brand and your goals.' },
-  { k: 'Custom quote', v: 'Only what you need.' },
-  { k: 'Build & launch', v: 'One team, start to finish.' },
-];
-
-function Approach() {
-  return (
-    <section id="approach" className="lp-sec lp-approach" aria-labelledby="lp-approach-title">
-      <div className="lp-head">
-        <Display id="lp-approach-title">Approach</Display>
-        <p className="lp-approach__lead" data-fill>
-          Marketing should sell. We connect the two.
-        </p>
-      </div>
-      <div className="lp-approach__block">
-        <h3 className="lp-kicker" data-reveal>
-          What we stand for
-        </h3>
-        <dl className="lp-mini lp-mini--4">
-          {VALUES.map((x) => (
-            <div key={x.k} data-reveal>
-              <dt>{x.k}</dt>
-              <dd>{x.v}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <div className="lp-approach__block">
-        <h3 className="lp-kicker" data-reveal>
-          How it starts
-        </h3>
-        <ol className="lp-mini lp-mini--3">
-          {ROUTE.map((x, i) => (
-            <li key={x.k} data-reveal>
-              <span>{String(i + 1).padStart(2, '0')}</span>
-              <strong>{x.k}</strong>
-              <em>{x.v}</em>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- brands: client logos (placeholder until Studio81 sends them) ---------------- */
-
-/** Fill with real client logos from Studio81 (file + name). Empty = placeholder boxes. */
+/** Fill with real client logos from Studio81 (file + name). Empty = placeholder tiles. */
 const BRANDS: { name: string; logo: string }[] = [];
 
-function Brands() {
+function Clients() {
   return (
-    <section className="lp-sec lp-brands" aria-labelledby="lp-brands-title">
-      <h2 id="lp-brands-title" className="lp-kicker" data-reveal>
-        Brands we have helped
-      </h2>
-      <ul className="lp-brands__row">
+    <section id="clients" className="lp-sec lp-clients" aria-labelledby="lp-clients-title">
+      <Display id="lp-clients-title" className="lp-display--fit">
+        Clients
+      </Display>
+      <p className="lp-clients__lead" data-reveal>
+        We work with brands in {industries.slice(0, -1).join(', ').toLowerCase()} and {industries[industries.length - 1].toLowerCase()}. Brands that want marketing that sells.
+      </p>
+      <ul className="lp-logos">
         {BRANDS.length
           ? BRANDS.map((b) => (
               <li key={b.name} data-reveal>
                 <img src={b.logo} alt={b.name} loading="lazy" />
               </li>
             ))
-          : Array.from({ length: 6 }, (_, i) => (
+          : Array.from({ length: 4 }, (_, i) => (
               <li key={i} className="is-ph" data-reveal data-placeholder>
-                Logo
+                Client logo
               </li>
             ))}
       </ul>
-      {!BRANDS.length && <p className="lp-brands__note">Placeholder · client logos coming soon</p>}
+    </section>
+  );
+}
+
+/* ---------------- services: a plain list in two columns ---------------- */
+
+const SERVICES = [
+  'Branding & Visual Identity',
+  'Graphic Design',
+  'Advertising & Posters',
+  'Paid Advertising',
+  'Website Design & SEO',
+  'Online Shops & E-commerce',
+  'Social Media Management',
+  'Content Creation',
+  'Newsletters & Lead Generation',
+  'Marketing Materials',
+];
+
+function Services() {
+  return (
+    <section id="services" className="lp-sec lp-services" aria-labelledby="lp-services-title">
+      <Display id="lp-services-title" className="lp-services__title">
+        One studio. Every channel.
+      </Display>
+      <div className="lp-services__body">
+        <ul className="lp-services__list">
+          {SERVICES.map((x) => (
+            <li key={x} data-reveal>
+              {x}
+            </li>
+          ))}
+        </ul>
+        <a className="lp-btn lp-btn--outline" href={CONSULT} data-reveal>
+          <Roll>Start a project</Roll>
+        </a>
+      </div>
     </section>
   );
 }
@@ -503,6 +435,11 @@ const FAQ: { q: string; a: string; list?: string[] }[] = [
     q: 'How do we get started?',
     a: 'Three steps:',
     list: ['A free call about your brand and goals', 'A custom quote, built around what you need', 'We build and launch'],
+  },
+  {
+    q: 'What do you stand for?',
+    a: 'Four things:',
+    list: ['Clarity: a message understood in seconds', 'Creativity: work that stands out', 'Consistency: one brand on every channel', 'ROI: measured by what it brings back'],
   },
   {
     q: 'Can you handle everything, or just one part?',
@@ -726,9 +663,8 @@ export function Landing() {
       <Hero />
       <main id="main" tabIndex={-1}>
         <Work />
+        <Clients />
         <Services />
-        <Approach />
-        <Brands />
         <Seminar />
         <Faq />
       </main>
