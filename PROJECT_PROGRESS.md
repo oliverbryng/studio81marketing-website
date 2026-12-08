@@ -179,3 +179,6 @@ Older list: Real headline/positioning approval, service list (names, categories,
 
 ## v22: white accent (2026-12-08)
 - Beige removed; the accent is white (Let's talk white with dark text, light grey on hover).
+
+## v23
+- Fix: mobilmenyn visade sidan bakom efter scroll; nu helsvart överlägg.

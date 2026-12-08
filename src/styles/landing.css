@@ -129,13 +129,13 @@ a:focus-visible .lp-roll > span { transform: translateY(-100%); }
   opacity: 0;
   transition: opacity 0.5s;
 }
-.lp-nav.is-solid {
+.lp-nav.is-solid:not(.is-open) {
   background: rgba(8, 8, 9, 0.72);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
 }
 .lp-nav.is-solid::after { opacity: 1; }
-.lp-nav.is-hidden { transform: translateY(-100%); }
+.lp-nav.is-hidden:not(.is-open) { transform: translateY(-100%); }
 .lp-nav__brand { display: block; height: clamp(36px, 3.2vw, 46px); margin-right: auto; position: relative; z-index: 2; }
 .lp-nav__links ul { display: flex; gap: clamp(18px, 2.2vw, 34px); }
 .lp-nav__links a {
@@ -193,6 +193,8 @@ a:focus-visible .lp-roll > span { transform: translateY(-100%); }
   background: #000;
 }
 .lp-menu[hidden] { display: none; }
+/* Öppen meny: nav får inte bli containing block (backdrop-filter/transform) */
+.lp-nav.is-open::after { opacity: 0; }
 .lp-menu ul { display: grid; gap: 2px; }
 .lp-menu li { animation: lp-up 0.8s var(--ease) both; animation-delay: inherit; }
 .lp-menu li a {
