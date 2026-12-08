@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { adsFormula, industries, site } from '../content/site';
+import { adsFormula, site } from '../content/site';
 import { gsap, ScrollTrigger, SplitText, useGSAP } from '../lib/gsap';
 import { motionOn, prefersReducedMotion } from '../lib/env';
 import { getLenis, scrollToElement, startSmoothScroll, stopSmoothScroll } from '../lib/scroll';
@@ -10,7 +10,6 @@ import '../styles/landing.css';
 
 const LINKS = [
   { id: 'work', label: 'Work' },
-  { id: 'clients', label: 'Clients' },
   { id: 'services', label: 'Services' },
   { id: 'ads-formula', label: 'Ads Formula' },
 ];
@@ -264,37 +263,6 @@ function Work() {
   );
 }
 
-/* ---------------- clients: who we work with + logos (placeholders until Studio81 sends them) ---------------- */
-
-/** Fill with real client logos from Studio81 (file + name). Empty = placeholder tiles. */
-const BRANDS: { name: string; logo: string }[] = [];
-
-function Clients() {
-  return (
-    <section id="clients" className="lp-sec lp-clients" aria-labelledby="lp-clients-title">
-      <Display id="lp-clients-title" className="lp-display--fit">
-        Clients
-      </Display>
-      <p className="lp-clients__lead" data-reveal>
-        We work with brands in {industries.slice(0, -1).join(', ').toLowerCase()} and {industries[industries.length - 1].toLowerCase()}. Brands that want marketing that sells.
-      </p>
-      <ul className="lp-logos">
-        {BRANDS.length
-          ? BRANDS.map((b) => (
-              <li key={b.name} data-reveal>
-                <img src={b.logo} alt={b.name} loading="lazy" />
-              </li>
-            ))
-          : Array.from({ length: 4 }, (_, i) => (
-              <li key={i} className="is-ph" data-reveal data-placeholder>
-                Client logo
-              </li>
-            ))}
-      </ul>
-    </section>
-  );
-}
-
 /* ---------------- services: a plain list in two columns ---------------- */
 
 const SERVICES = [
@@ -350,6 +318,22 @@ const SEMINAR_VIDEO = {
 
 function Seminar() {
   const card = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+
+  // Play (muted, as browsers require for autoplay) while the card is on screen; pause when it leaves.
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
   useGSAP(
     () => {
       if (!motionOn()) return;
@@ -381,10 +365,13 @@ function Seminar() {
         </Display>
         <div className="lp-card__video" data-reveal>
           <video
+            ref={video}
             src={SEMINAR_VIDEO.src}
             controls
+            muted
+            loop
             playsInline
-            preload="metadata"
+            preload="auto"
             aria-label="The Profitable Ads Formula, video"
           />
         </div>
@@ -607,7 +594,6 @@ export function Landing() {
       <Hero />
       <main id="main" tabIndex={-1}>
         <Work />
-        <Clients />
         <Services />
         <Seminar />
       </main>

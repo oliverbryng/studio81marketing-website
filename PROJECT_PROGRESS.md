@@ -194,3 +194,7 @@ Older list: Real headline/positioning approval, service list (names, categories,
 
 ## v27
 - Ads Formula-video (1080p, Wix) i seminariekortet.
+
+## v28
+- Clients-sektion borttagen (loggor kommer senare längst ner).
+- Ads Formula-video autospelar ljudlöst i vy, pausar utanför.
