@@ -135,3 +135,12 @@ Older list: Real headline/positioning approval, service list (names, categories,
   transforms; paused off-screen; reduced motion swaps still steps.
 - Removed: HeroBackdrop.tsx, product.ts, nature.ts, screens.ts (a night-studio 3D version was
   tried first and dropped). three/R3F stay for the other pages.
+
+## v16: video slot and a black/grey palette (2026-12-08)
+- Hero is now one full-screen video. Studio81 sends the film later: put it in public/video/ and
+  set HERO_VIDEO in Landing.tsx. Until then a marked placeholder shows ("Video coming soon").
+  The video plays muted in a loop only while on screen; no autoplay with reduced motion.
+  Scrolling away scales the film back and fades it into black. The pinned story and rail are gone.
+- Removed the champagne accent everywhere (accent is now #e8e8e8; the service visuals were
+  converted to greyscale). Sections fade black → grey → black instead of hard edges.
+- Removed: HeroStage.tsx, hero-stage.css.

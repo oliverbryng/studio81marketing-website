@@ -5,7 +5,6 @@ import { motionOn, prefersReducedMotion } from '../lib/env';
 import { getLenis, scrollToElement, startSmoothScroll, stopSmoothScroll } from '../lib/scroll';
 import { useReveals } from '../lib/useReveals';
 import { usePageMeta } from '../lib/usePageMeta';
-import HeroStage, { type HeroSignal } from '../components/landing/HeroStage';
 import { ArrowUpRight, Logo, mailto, Plus } from '../components/landing/bits';
 import { ShowcaseArt, type ArtKind } from '../components/landing/ShowcaseArt';
 import '../styles/landing.css';
@@ -141,152 +140,80 @@ function Nav() {
 
 /* ---------------- hero ---------------- */
 
-const STEPS = [
-  { k: 'Design', t: 'A brand people want to pick up.', d: 'Identity, packaging and label.' },
-  { k: 'Advertising', t: 'Ads that stop the scroll.', d: 'Social, print and outdoor.' },
-  { k: 'Web & social', t: 'A home online, and a voice on social.', d: 'Websites, content and posts.' },
-  { k: 'Growth', t: 'Then it grows.', d: 'More people who know it, want it and come back.' },
-];
-/** Where in the pinned scroll (0–1) the camera has arrived at each step, and the story value there. */
-const STEP_AT = [0.21, 0.45, 0.68, 0.95];
-const STEP_P = [0.225, 0.475, 0.725, 1];
-/** Which step is showing at a point of the pinned scroll (-1 = the headline). */
-const stepAt = (t: number) => (t < 0.05 ? -1 : t < 0.27 ? 0 : t < 0.52 ? 1 : t < 0.77 ? 2 : 3);
+/**
+ * The hero video. Studio81 will send the film later: put the file in public/video/ and set src
+ * (and a poster frame). Until then the hero shows a clearly marked placeholder.
+ */
+const HERO_VIDEO = { src: '', poster: '' };
 
 function Hero() {
   const root = useRef<HTMLElement>(null);
-  const media = useRef<HTMLDivElement>(null);
-  const trigger = useRef<ScrollTrigger | null>(null);
+  const video = useRef<HTMLVideoElement>(null);
   const reduced = prefersReducedMotion();
-  // /?story=0.4 freezes the scene at a point in the story (for screenshots)
-  const forced = new URLSearchParams(window.location.search).get('story');
-  const signal = useRef<HeroSignal>({ intro: reduced || forced ? 1 : 0, p: Number(forced ?? 0) }).current;
-  const [ready, setReady] = useState(false);
-  const [active, setActive] = useState(true);
-  const [step, setStep] = useState(-1);
 
+  // play only while the hero is on screen
   useEffect(() => {
     const el = root.current;
-    if (!el) return;
-    let on = true;
-    const update = () => setActive(on && document.visibilityState === 'visible');
+    const v = video.current;
+    if (!el || !v || reduced) return;
     const io = new IntersectionObserver(([e]) => {
-      on = e.isIntersecting;
-      update();
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
     });
     io.observe(el);
-    document.addEventListener('visibilitychange', update);
-    return () => {
-      io.disconnect();
-      document.removeEventListener('visibilitychange', update);
-    };
-  }, []);
+    return () => io.disconnect();
+  }, [reduced]);
 
   useGSAP(
     () => {
-      const pin = {
-        trigger: root.current,
-        start: 'top top',
-        end: () => `+=${Math.round(window.innerHeight * 3.4)}`,
-        pin: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-      };
-
-      if (reduced) {
-        // Reduced motion: no camera flight. The scroll still walks through the four steps,
-        // each one a still that swaps in with a short fade.
-        let shown = -1;
-        let tid = 0;
-        trigger.current = ScrollTrigger.create({
-          ...pin,
-          onUpdate: (self) => {
-            const i = stepAt(self.progress);
-            if (i === shown) return;
-            shown = i;
-            setStep(i);
-            const el = media.current;
-            window.clearTimeout(tid);
-            if (el) el.style.opacity = '0';
-            tid = window.setTimeout(() => {
-              signal.p = i < 0 ? 0 : STEP_P[i];
-              signal.redraw?.();
-              if (el) el.style.opacity = '';
-            }, 220);
-          },
-        });
-        return () => window.clearTimeout(tid);
-      }
-
+      if (reduced) return;
       const split = SplitText.create('.lp-hero__title', { type: 'lines', mask: 'lines' });
       gsap.set('.lp-hero__title', { visibility: 'visible' });
       gsap
         .timeline({ defaults: { ease: 'expo.out' }, delay: 0.25 })
         .from(document.querySelector('.lp-nav'), { opacity: 0, y: -14, duration: 1.1, clearProps: 'transform,opacity' }, 0)
-        .from(split.lines, { yPercent: 110, duration: 1.4, stagger: 0.08 }, 0.15)
-        .from('.lp-hero__actions > *', { opacity: 0, y: 18, duration: 1.1, stagger: 0.08 }, 0.5)
-        .from('.lp-rail', { opacity: 0, x: 16, duration: 1.1 }, 0.7);
+        .from('.lp-hero__media', { opacity: 0, scale: 1.06, duration: 2.4, ease: 'power3.out' }, 0)
+        .from(split.lines, { yPercent: 110, duration: 1.4, stagger: 0.08 }, 0.3)
+        .from('.lp-hero__actions > *', { opacity: 0, y: 18, duration: 1.1, stagger: 0.08 }, 0.6);
 
-      // The story: the hero stays pinned while the scroll drives the scene through four steps.
-      const steps = gsap.utils.toArray<HTMLElement>('.lp-story__step');
-      let shown = -1;
-      const tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          ...pin,
-          scrub: 0.6,
-          onUpdate: (self) => {
-            const i = stepAt(self.progress);
-            if (i !== shown) setStep((shown = i));
-          },
-        },
-      });
-      trigger.current = tl.scrollTrigger ?? null;
-      if (!forced) tl.to(signal, { p: 1, duration: 0.94 }, 0);
-      tl
-        .to('.lp-hero__foot', { opacity: 0, y: 24, duration: 0.05, ease: 'power1.in' }, 0.005)
-        .fromTo('.lp-story', { opacity: 0 }, { opacity: 1, duration: 0.04 }, 0.05);
-      // each caption holds while the camera arrives at its step, then hands over to the next
-      steps.forEach((el, i) => {
-        const a = i === 0 ? 0.07 : i * 0.25 + 0.04;
-        const lines = el.querySelectorAll('.lp-story__k, p, small');
-        tl.fromTo(lines, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.05, stagger: 0.012, ease: 'power3.out' }, a);
-        if (i < steps.length - 1) tl.to(lines, { opacity: 0, y: -24, duration: 0.03, stagger: 0.006, ease: 'power1.in' }, (i + 1) * 0.25 + 0.005);
-      });
-      tl.to({}, { duration: 0.06 }, 0.94);
+      // scrolling away: the film eases back and fades into the black page
+      gsap
+        .timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+        })
+        .to('.lp-hero__media', { scale: 0.94, yPercent: 8, borderRadius: 18 }, 0)
+        .to('.lp-hero__fade', { opacity: 1 }, 0)
+        .to('.lp-hero__foot', { opacity: 0, y: -40 }, 0);
     },
     { scope: root },
   );
 
-  useEffect(() => {
-    if (!ready || reduced || forced) return;
-    const tw = gsap.to(signal, { intro: 1, duration: 3.2, ease: 'power3.out' });
-    return () => {
-      tw.kill();
-    };
-  }, [ready, reduced, forced, signal]);
-
-  /** Jump to a step of the story. */
-  const goTo = (i: number) => {
-    const st = trigger.current;
-    if (!st) return;
-    const y = st.start + (st.end - st.start) * STEP_AT[i];
-    const lenis = getLenis();
-    if (lenis) lenis.scrollTo(y, { duration: 1.6 });
-    else window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
-  };
-
   return (
-    <section
-      ref={root}
-      id="top"
-      className={`lp-hero${reduced ? ' is-still' : ''}${step >= 0 ? ' is-story' : ''}`}
-      aria-labelledby="lp-hero-title"
-    >
-      <div ref={media} className={`lp-hero__media${ready ? ' is-ready' : ''}`} aria-hidden="true">
-        <HeroStage signal={signal} active={active} reduced={reduced} onReady={() => setReady(true)} />
+    <section ref={root} id="top" className="lp-hero" aria-labelledby="lp-hero-title">
+      <div className="lp-hero__media" aria-hidden={HERO_VIDEO.src ? undefined : true}>
+        {HERO_VIDEO.src ? (
+          <video
+            ref={video}
+            className="lp-hero__video"
+            src={HERO_VIDEO.src}
+            poster={HERO_VIDEO.poster || undefined}
+            muted
+            loop
+            playsInline
+            autoPlay={!reduced}
+            preload="metadata"
+          />
+        ) : (
+          <div className="lp-hero__ph">
+            <span className="lp-hero__ph-play" />
+            <span className="lp-hero__ph-label">Video coming soon</span>
+            <span className="lp-hero__ph-note">Placeholder · Studio81 hero film</span>
+          </div>
+        )}
         <div className="lp-hero__shade" />
       </div>
+      <div className="lp-hero__fade" aria-hidden="true" />
 
       <div className="lp-hero__foot">
         <h1 id="lp-hero-title" className="lp-hero__title">
@@ -302,33 +229,6 @@ function Hero() {
           </a>
         </div>
       </div>
-
-      <ol className="lp-story" aria-label="What we do">
-        {STEPS.map((s, i) => (
-          <li key={s.k} className={`lp-story__step${step === i ? ' is-on' : ''}`}>
-            <span className="lp-story__k">
-              {String(i + 1).padStart(2, '0')} / {s.k}
-            </span>
-            <p>{s.t}</p>
-            <small>{s.d}</small>
-          </li>
-        ))}
-      </ol>
-
-      <nav className="lp-rail" aria-label="Story steps">
-        {STEPS.map((s, i) => (
-          <button
-            key={s.k}
-            type="button"
-            className={step === i ? 'is-on' : step > i ? 'is-past' : ''}
-            aria-current={step === i ? 'step' : undefined}
-            onClick={() => goTo(i)}
-          >
-            <span>{String(i + 1).padStart(2, '0')}</span>
-            {s.k}
-          </button>
-        ))}
-      </nav>
     </section>
   );
 }
