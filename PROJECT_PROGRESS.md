@@ -191,3 +191,6 @@ Older list: Real headline/positioning approval, service list (names, categories,
 
 ## v26
 - "Book a free consultation" borttagen (hero + kontakt).
+
+## v27
+- Ads Formula-video (1080p, Wix) i seminariekortet.

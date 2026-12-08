@@ -629,3 +629,7 @@ a:focus-visible .lp-roll > span { transform: translateY(-100%); }
   .lp-end__col--news { grid-column: 1 / -1; }
   .lp-end__legal { flex-direction: column; align-items: flex-start; }
 }
+
+/* Ads Formula video (16:9, 1080p) */
+.lp-card__video { margin: clamp(20px, 3cqw, 40px) 0; border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+.lp-card__video video { display: block; width: 100%; height: 100%; object-fit: cover; }

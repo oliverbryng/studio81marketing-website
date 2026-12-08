@@ -343,6 +343,11 @@ const SEMINAR = {
   note: 'Educational. Results vary by business and budget.',
 };
 
+/** Studio81's own Ads Formula video, from studio81marketing.com/adsformula (1080p). */
+const SEMINAR_VIDEO = {
+  src: 'https://video.wixstatic.com/video/86781c_521b5a9932574b328bf8a7d63dbb6aec/1080p/mp4/file.mp4',
+};
+
 function Seminar() {
   const card = useRef<HTMLDivElement>(null);
   useGSAP(
@@ -374,6 +379,15 @@ function Seminar() {
         <Display id="lp-seminar-title" as="h2" className="lp-card__title">
           {adsFormula.name}
         </Display>
+        <div className="lp-card__video" data-reveal>
+          <video
+            src={SEMINAR_VIDEO.src}
+            controls
+            playsInline
+            preload="metadata"
+            aria-label="The Profitable Ads Formula, video"
+          />
+        </div>
         <div className="lp-card__grid">
           <p className="lp-card__lead" data-reveal>
             {SEMINAR.lead}
