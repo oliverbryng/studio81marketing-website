@@ -202,6 +202,3 @@ Older list: Real headline/positioning approval, service list (names, categories,
 ## v29
 - Video: ljud vid autoplay (efter första interaktion), 4K på högupplösta skärmar.
 - Secure my spot -> studio81marketing.com/adsformula.
-
-## v30
-- GitHub Pages: workflow pages.yml (base /studio81marketing-website/), BASE_URL för loggor, router basename. Pages-källa måste vara "GitHub Actions".

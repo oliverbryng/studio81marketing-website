@@ -24,7 +24,7 @@ class CanvasBoundary extends Component<{ children: ReactNode; fallback: ReactNod
 function StillMark() {
   return (
     <div className="hero__fallback" aria-hidden="true">
-      <img src={`${import.meta.env.BASE_URL}brand/studio81-logo-white.png`} alt="" width={900} height={360} />
+      <img src="/brand/studio81-logo-white.png" alt="" width={900} height={360} />
     </div>
   );
 }

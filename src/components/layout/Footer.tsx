@@ -97,7 +97,7 @@ export function Footer({ inert }: { inert?: boolean }) {
 
       <div className="footer__logo-wrap container">
         <div className="footer__logo">
-          <img src={`${import.meta.env.BASE_URL}brand/studio81-logo-white.png`} alt="Studio81 Marketing" width={1400} height={667} loading="lazy" />
+          <img src="/brand/studio81-logo-white.png" alt="Studio81 Marketing" width={1400} height={667} loading="lazy" />
         </div>
       </div>
 

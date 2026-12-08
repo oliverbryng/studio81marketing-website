@@ -76,7 +76,7 @@ export function Nav({ menuOpen, onToggleMenu, toggleRef }: Props) {
     <header ref={header} className={cls}>
       <div className="nav__inner container">
         <TLink to="/" className="nav__logo" aria-label="Studio81 Marketing — home">
-          <img src={`${import.meta.env.BASE_URL}brand/studio81-logo-white-640.png`} alt="" width={640} height={305} />
+          <img src="/brand/studio81-logo-white-640.png" alt="" width={640} height={305} />
         </TLink>
 
         <nav className="nav__links" aria-label="Main">

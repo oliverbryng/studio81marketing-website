@@ -57,7 +57,7 @@ export function Loader() {
           </span>
           <span>Entering the studio</span>
         </div>
-        <img className="loader__logo" src={`${import.meta.env.BASE_URL}brand/studio81-logo-white-640.png`} alt="" width={640} height={305} />
+        <img className="loader__logo" src="/brand/studio81-logo-white-640.png" alt="" width={640} height={305} />
         <span className="loader__count" ref={count}>
           00
         </span>
